@@ -1,5 +1,5 @@
 version = 1
-revision = 3
+revision = 5
 requires-python = ">=3.11"
 
 [[package]]
@@ -1015,7 +1015,7 @@ requires-dist = [
     { name = "starlette", marker = "extra == 'daemon'", specifier = ">=0.36,<2.0" },
     { name = "typer", specifier = ">=0.9" },
     { name = "uvicorn", extras = ["standard"], marker = "extra == 'daemon'", specifier = ">=0.27,<1.0" },
-    { name = "xrpl-py", marker = "extra == 'xrpl'", specifier = ">=2.0,<5.0" },
+    { name = "xrpl-py", marker = "extra == 'xrpl'", specifier = ">=2.0,<6.0" },
 ]
 provides-extras = ["xrpl", "daemon"]
 
