@@ -30,12 +30,12 @@ on:
   # where a docs-only PR silently skips lint/type checks (parking F-593530-015).
   pull_request:
   workflow_dispatch:
-  # Daily canary at 14:00 UTC (morning Pacific). Catches upstream drift —
-  # GH Actions runner image rotations, deprecated transitive deps, XRPL
-  # testnet endpoint changes — even when no PRs are flowing
+  # Weekly canary Mondays at 14:00 UTC (morning Pacific). Catches upstream
+  # drift — GH Actions runner image rotations, deprecated transitive deps,
+  # XRPL testnet endpoint changes — even when no PRs are flowing
   # (parking F-593530-025).
   schedule:
-    - cron: "0 14 * * *"
+    - cron: "0 14 * * 1"
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.head_ref || github.ref }}
@@ -49,7 +49,7 @@ permissions:
 jobs:
   lint-and-test:
     # Skip on schedule (canary runs the smoke instead) so we don't burn minutes
-    # repeating the same lint/test work daily.
+    # repeating the same lint/test work on the weekly canary.
     if: github.event_name != 'schedule'
     runs-on: ubuntu-latest
     # 2× headroom over observed ~5min healthy run-time; matrix overhead included.
@@ -478,9 +478,9 @@ jobs:
       - name: bash -n Stage artifact matrix
         run: python3 .github/scripts/check-publish-yml.py
 
-  # Canary CLI smoke. Runs on workflow_dispatch (manual) AND on a daily cron
-  # so we catch upstream environmental drift even when no PRs are flowing
-  # (parking F-593530-025). 14:00 UTC = morning Pacific.
+  # Canary CLI smoke. Runs on workflow_dispatch (manual) AND on a weekly cron
+  # (Mondays) so we catch upstream environmental drift even when no PRs are
+  # flowing (parking F-593530-025). 14:00 UTC = morning Pacific.
   canary:
     if: github.event_name == 'workflow_dispatch' || github.event_name == 'schedule'
     runs-on: ubuntu-latest
