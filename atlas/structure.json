@@ -29,7 +29,7 @@
           "path": ".github/PULL_REQUEST_TEMPLATE.md"
         },
         {
-          "hash": "d83a33049f6e50b7a39c8d4b72b15d1e62acaf709515bad16c75eeafbd5c74e3",
+          "hash": "0490693e6422f21f7775f783a5c2380aceb67bb1a8079b4454306199a8e16f27",
           "path": ".github/dependabot.yml"
         },
         {
@@ -152,23 +152,23 @@
           "path": ".github/scripts/stage-tauri-artifacts.sh"
         },
         {
-          "hash": "38185b86e258da0a2e293e08f9fa0aea5c6f7479f5056449fa7206f4f24e693c",
+          "hash": "1e7de38432823753de428888e15636fb4b02a41921dd1c276ee4ae6a7dba0199",
           "path": ".github/workflows/ci.yml"
         },
         {
-          "hash": "4a88aea61abf7389fa8bd6dd7e25a8115c4a6b2cdcb72ee62ed817ab4e011829",
+          "hash": "0941055c1517cdd0fd9746f090a3e224ec9d1390e1bb7c40dd6eb7492da259fd",
           "path": ".github/workflows/docker.yml"
         },
         {
-          "hash": "c520bd041ca1fc8603ab43704d8105c13169f66ba0002effa097b76c2d3c2117",
+          "hash": "602ee1e972f08fc8419d04a07b36c576ed82b220454cc7346faddec66cec97ca",
           "path": ".github/workflows/pages.yml"
         },
         {
-          "hash": "cb9b263f04ad4ece4507ddd12f2d2a40a62dcaff00e7e89f567f599d20a39811",
+          "hash": "a43fc2a20d7c254c70c5fd509b919183fb2a44f5ec7ba1b78cf51e4463d715ce",
           "path": ".github/workflows/publish.yml"
         },
         {
-          "hash": "3c3d533875c94fb9604625f5a4ce8bc4d7cd66713026e21da8ceb01ba69c2df7",
+          "hash": "a947150d1fff6a2caec0f4ac4fdbfe493cdc6814244bf4050ba545098cc3420a",
           "path": ".github/workflows/release.yml"
         }
       ],
@@ -217,19 +217,19 @@
           "path": "app/index.html"
         },
         {
-          "hash": "58c4233f8cbf4f87ca77e7d14fa9a9d6483081aa063a3acba2d252075ee3d4f4",
+          "hash": "3a56d1be33e2044f6d2aebe38100fab6fcd6ed436792126a6e48e363ef145b9b",
           "path": "app/package-lock.json"
         },
         {
-          "hash": "ed95db3cb5aed76e65fe821c0b1d1e88ca0a852934335af2396daac3ab866e03",
+          "hash": "6319b5776ab95e92a9cc6fcc09183b83c4fb2841d211d775ae54645830582eb0",
           "path": "app/package.json"
         },
         {
-          "hash": "ba6d3f798de774ed3386758b734aa48fb62c6d011f3451564a9ef6004a81f773",
+          "hash": "ec43fa715faf3f7065ce57fd02a677f15c840d616e1bd055fc2668fa5fbb2a09",
           "path": "app/src-tauri/.cargo/audit.toml"
         },
         {
-          "hash": "6389574447e01816f8606468d3921c083b8973b91ecaa583da88fc1614af18fe",
+          "hash": "505149473d7a8cacd8b378b4f014ed17b59705b3cfa7cae90c84a3448ef0252d",
           "path": "app/src-tauri/Cargo.lock"
         },
         {
@@ -670,13 +670,83 @@
           ]
         },
         {
-          "hash": "cd5bada76bb237907f8f9eaac44623c0b553a1016eec95b970d930cab19fa585",
+          "hash": "c781c799b5fbd61605e33f913f2ded22ed219e8df1190f2d47f5f06b1194a59a",
           "path": "app/src-tauri/tauri.conf.json"
         },
         {
           "hash": "496cba1ded1f6c12be093702ef525722ef285aff375755870a339df292900287",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 9,
+              "names": [
+                {
+                  "name": "render"
+                },
+                {
+                  "name": "waitFor"
+                }
+              ],
+              "purl": "pkg:npm/%40testing-library/react",
+              "specifier": "@testing-library/react",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 10,
+              "names": [
+                {
+                  "name": "MemoryRouter"
+                }
+              ],
+              "purl": "pkg:npm/react-router-dom",
+              "specifier": "react-router-dom",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 11,
+              "names": [
+                {
+                  "name": "afterEach"
+                },
+                {
+                  "name": "beforeEach"
+                },
+                {
+                  "name": "describe"
+                },
+                {
+                  "name": "expect"
+                },
+                {
+                  "name": "it"
+                },
+                {
+                  "name": "vi"
+                }
+              ],
+              "purl": "pkg:npm/vitest",
+              "specifier": "vitest",
+              "typeOnly": false
+            }
+          ],
           "importsFiles": [
             "app/src/App.tsx"
+          ],
+          "packages": [
+            {
+              "manifest": "app/package.json",
+              "purl": "pkg:npm/%40testing-library/react"
+            },
+            {
+              "manifest": "app/package.json",
+              "purl": "pkg:npm/react-router-dom"
+            },
+            {
+              "manifest": "app/package.json",
+              "purl": "pkg:npm/vitest"
+            }
           ],
           "path": "app/src/App.test.tsx",
           "testFramework": "vitest"
@@ -686,6 +756,23 @@
             "App"
           ],
           "hash": "23e53259e1caa6dedbe9bf503eb69c6bffe37ce8f20586029e1c8a4379f8223c",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 1,
+              "names": [
+                {
+                  "name": "Route"
+                },
+                {
+                  "name": "Routes"
+                }
+              ],
+              "purl": "pkg:npm/react-router-dom",
+              "specifier": "react-router-dom",
+              "typeOnly": false
+            }
+          ],
           "importsFiles": [
             "app/src/components/DaemonDisconnectedBanner.tsx",
             "app/src/components/PanicModal.tsx",
@@ -695,6 +782,12 @@
             "app/src/routes/Index.tsx",
             "app/src/routes/Settings.tsx"
           ],
+          "packages": [
+            {
+              "manifest": "app/package.json",
+              "purl": "pkg:npm/react-router-dom"
+            }
+          ],
           "path": "app/src/App.tsx"
         },
         {
@@ -703,8 +796,59 @@
         },
         {
           "hash": "631c0a960e6b55c460d5a044dcc45d1ec3fe5f730382303b362d3356865bc9f4",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 1,
+              "names": [
+                {
+                  "name": "fireEvent"
+                },
+                {
+                  "name": "render"
+                },
+                {
+                  "name": "screen"
+                }
+              ],
+              "purl": "pkg:npm/%40testing-library/react",
+              "specifier": "@testing-library/react",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 2,
+              "names": [
+                {
+                  "name": "describe"
+                },
+                {
+                  "name": "expect"
+                },
+                {
+                  "name": "it"
+                },
+                {
+                  "name": "vi"
+                }
+              ],
+              "purl": "pkg:npm/vitest",
+              "specifier": "vitest",
+              "typeOnly": false
+            }
+          ],
           "importsFiles": [
             "app/src/components/ConfirmDialog.tsx"
+          ],
+          "packages": [
+            {
+              "manifest": "app/package.json",
+              "purl": "pkg:npm/%40testing-library/react"
+            },
+            {
+              "manifest": "app/package.json",
+              "purl": "pkg:npm/vitest"
+            }
           ],
           "path": "app/src/components/ConfirmDialog.test.tsx",
           "testFramework": "vitest"
@@ -714,8 +858,31 @@
             "ConfirmDialog"
           ],
           "hash": "7f7f24c1d0dbdf8074eb6b5ceec6796bb0c469cad28c0c5c69e3ba0bcfd2b5dd",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 4,
+              "names": [
+                {
+                  "name": "useEffect"
+                },
+                {
+                  "name": "useRef"
+                }
+              ],
+              "purl": "pkg:npm/react",
+              "specifier": "react",
+              "typeOnly": false
+            }
+          ],
           "importsFiles": [
             "app/src/components/ConfirmDialog.module.css"
+          ],
+          "packages": [
+            {
+              "manifest": "app/package.json",
+              "purl": "pkg:npm/react"
+            }
           ],
           "path": "app/src/components/ConfirmDialog.tsx"
         },
@@ -725,6 +892,68 @@
         },
         {
           "hash": "f69df48483efaa6730014b6d5d75dfeec7ee1aea9ef65d65157590c5da7ce245",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 1,
+              "names": [
+                {
+                  "name": "fireEvent"
+                },
+                {
+                  "name": "render"
+                },
+                {
+                  "name": "screen"
+                },
+                {
+                  "name": "waitFor"
+                }
+              ],
+              "purl": "pkg:npm/%40testing-library/react",
+              "specifier": "@testing-library/react",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 2,
+              "names": [
+                {
+                  "name": "act"
+                }
+              ],
+              "purl": "pkg:npm/react",
+              "specifier": "react",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 3,
+              "names": [
+                {
+                  "name": "afterEach"
+                },
+                {
+                  "name": "beforeEach"
+                },
+                {
+                  "name": "describe"
+                },
+                {
+                  "name": "expect"
+                },
+                {
+                  "name": "it"
+                },
+                {
+                  "name": "vi"
+                }
+              ],
+              "purl": "pkg:npm/vitest",
+              "specifier": "vitest",
+              "typeOnly": false
+            }
+          ],
           "importOrder": [
             "app/src/hooks/useDaemon.tsx",
             "app/src/components/DaemonDisconnectedBanner.tsx"
@@ -732,6 +961,20 @@
           "importsFiles": [
             "app/src/components/DaemonDisconnectedBanner.tsx",
             "app/src/hooks/useDaemon.tsx"
+          ],
+          "packages": [
+            {
+              "manifest": "app/package.json",
+              "purl": "pkg:npm/%40testing-library/react"
+            },
+            {
+              "manifest": "app/package.json",
+              "purl": "pkg:npm/react"
+            },
+            {
+              "manifest": "app/package.json",
+              "purl": "pkg:npm/vitest"
+            }
           ],
           "path": "app/src/components/DaemonDisconnectedBanner.test.tsx",
           "testFramework": "vitest"
@@ -741,6 +984,29 @@
             "DaemonDisconnectedBanner"
           ],
           "hash": "bbdf98f418eaff554129f8b1cba2cd0421b9c5208e42314a3d3330635b00156c",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 19,
+              "names": [
+                {
+                  "name": "useCallback"
+                },
+                {
+                  "name": "useEffect"
+                },
+                {
+                  "name": "useRef"
+                },
+                {
+                  "name": "useState"
+                }
+              ],
+              "purl": "pkg:npm/react",
+              "specifier": "react",
+              "typeOnly": false
+            }
+          ],
           "importOrder": [
             "app/src/hooks/useDaemon.tsx",
             "app/src/components/DaemonDisconnectedBanner.module.css"
@@ -748,6 +1014,12 @@
           "importsFiles": [
             "app/src/components/DaemonDisconnectedBanner.module.css",
             "app/src/hooks/useDaemon.tsx"
+          ],
+          "packages": [
+            {
+              "manifest": "app/package.json",
+              "purl": "pkg:npm/react"
+            }
           ],
           "path": "app/src/components/DaemonDisconnectedBanner.tsx"
         },
@@ -757,8 +1029,53 @@
         },
         {
           "hash": "5fafe484a3258c0e5369ae59a5e9066c1f9f5a633f9803e185ec022b0d6ab638",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 1,
+              "names": [
+                {
+                  "name": "render"
+                },
+                {
+                  "name": "screen"
+                }
+              ],
+              "purl": "pkg:npm/%40testing-library/react",
+              "specifier": "@testing-library/react",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 2,
+              "names": [
+                {
+                  "name": "describe"
+                },
+                {
+                  "name": "expect"
+                },
+                {
+                  "name": "it"
+                }
+              ],
+              "purl": "pkg:npm/vitest",
+              "specifier": "vitest",
+              "typeOnly": false
+            }
+          ],
           "importsFiles": [
             "app/src/components/EmptyState.tsx"
+          ],
+          "packages": [
+            {
+              "manifest": "app/package.json",
+              "purl": "pkg:npm/%40testing-library/react"
+            },
+            {
+              "manifest": "app/package.json",
+              "purl": "pkg:npm/vitest"
+            }
           ],
           "path": "app/src/components/EmptyState.test.tsx",
           "testFramework": "vitest"
@@ -771,8 +1088,29 @@
             "PausedGameGlyph"
           ],
           "hash": "578f8d601289da502e7583f632a388e5627de1c80cfc83eeff08755f6a84b008",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 11,
+              "names": [
+                {
+                  "name": "ReactNode",
+                  "type": true
+                }
+              ],
+              "purl": "pkg:npm/react",
+              "specifier": "react",
+              "typeOnly": true
+            }
+          ],
           "importsFiles": [
             "app/src/components/EmptyState.module.css"
+          ],
+          "packages": [
+            {
+              "manifest": "app/package.json",
+              "purl": "pkg:npm/react"
+            }
           ],
           "path": "app/src/components/EmptyState.tsx"
         },
@@ -782,8 +1120,53 @@
         },
         {
           "hash": "ca04223e0f155ec4ce07d1bfdbf0cccc8f9dff0ae93e250f8bc46d7469b5e682",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 1,
+              "names": [
+                {
+                  "name": "render"
+                },
+                {
+                  "name": "screen"
+                }
+              ],
+              "purl": "pkg:npm/%40testing-library/react",
+              "specifier": "@testing-library/react",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 2,
+              "names": [
+                {
+                  "name": "describe"
+                },
+                {
+                  "name": "expect"
+                },
+                {
+                  "name": "it"
+                }
+              ],
+              "purl": "pkg:npm/vitest",
+              "specifier": "vitest",
+              "typeOnly": false
+            }
+          ],
           "importsFiles": [
             "app/src/components/EventFeed.tsx"
+          ],
+          "packages": [
+            {
+              "manifest": "app/package.json",
+              "purl": "pkg:npm/%40testing-library/react"
+            },
+            {
+              "manifest": "app/package.json",
+              "purl": "pkg:npm/vitest"
+            }
           ],
           "path": "app/src/components/EventFeed.test.tsx",
           "testFramework": "vitest"
@@ -810,8 +1193,59 @@
         },
         {
           "hash": "90943fc988aac75e3a3715122873eb437aaf311989b9b5789ac6a7453e35dab6",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 1,
+              "names": [
+                {
+                  "name": "fireEvent"
+                },
+                {
+                  "name": "render"
+                },
+                {
+                  "name": "screen"
+                }
+              ],
+              "purl": "pkg:npm/%40testing-library/react",
+              "specifier": "@testing-library/react",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 2,
+              "names": [
+                {
+                  "name": "describe"
+                },
+                {
+                  "name": "expect"
+                },
+                {
+                  "name": "it"
+                },
+                {
+                  "name": "vi"
+                }
+              ],
+              "purl": "pkg:npm/vitest",
+              "specifier": "vitest",
+              "typeOnly": false
+            }
+          ],
           "importsFiles": [
             "app/src/components/ExpandableRow.tsx"
+          ],
+          "packages": [
+            {
+              "manifest": "app/package.json",
+              "purl": "pkg:npm/%40testing-library/react"
+            },
+            {
+              "manifest": "app/package.json",
+              "purl": "pkg:npm/vitest"
+            }
           ],
           "path": "app/src/components/ExpandableRow.test.tsx",
           "testFramework": "vitest"
@@ -821,8 +1255,29 @@
             "ExpandableRow"
           ],
           "hash": "90b7d0c485ffacaf2124611f70f402bbfbfa02d2df1f5b27912ca7bf877a8ea8",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 4,
+              "names": [
+                {
+                  "name": "ReactNode",
+                  "type": true
+                }
+              ],
+              "purl": "pkg:npm/react",
+              "specifier": "react",
+              "typeOnly": true
+            }
+          ],
           "importsFiles": [
             "app/src/components/ExpandableRow.module.css"
+          ],
+          "packages": [
+            {
+              "manifest": "app/package.json",
+              "purl": "pkg:npm/react"
+            }
           ],
           "path": "app/src/components/ExpandableRow.tsx"
         },
@@ -832,8 +1287,53 @@
         },
         {
           "hash": "67a89e7ded1d845d8ba0ce3884d993fd1545bbaca533e0edcf819599b3f5eb49",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 1,
+              "names": [
+                {
+                  "name": "render"
+                },
+                {
+                  "name": "screen"
+                }
+              ],
+              "purl": "pkg:npm/%40testing-library/react",
+              "specifier": "@testing-library/react",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 2,
+              "names": [
+                {
+                  "name": "describe"
+                },
+                {
+                  "name": "expect"
+                },
+                {
+                  "name": "it"
+                }
+              ],
+              "purl": "pkg:npm/vitest",
+              "specifier": "vitest",
+              "typeOnly": false
+            }
+          ],
           "importsFiles": [
             "app/src/components/LoadingSpinner.tsx"
+          ],
+          "packages": [
+            {
+              "manifest": "app/package.json",
+              "purl": "pkg:npm/%40testing-library/react"
+            },
+            {
+              "manifest": "app/package.json",
+              "purl": "pkg:npm/vitest"
+            }
           ],
           "path": "app/src/components/LoadingSpinner.test.tsx",
           "testFramework": "vitest"
@@ -854,6 +1354,59 @@
         },
         {
           "hash": "89b34e8b6c8850206044cc899249457ed11bce468c6b6aa7ff0b5d6aebecf4cf",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 11,
+              "names": [
+                {
+                  "name": "act"
+                },
+                {
+                  "name": "fireEvent"
+                },
+                {
+                  "name": "render"
+                },
+                {
+                  "name": "screen"
+                },
+                {
+                  "name": "waitFor"
+                }
+              ],
+              "purl": "pkg:npm/%40testing-library/react",
+              "specifier": "@testing-library/react",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 12,
+              "names": [
+                {
+                  "name": "afterEach"
+                },
+                {
+                  "name": "beforeEach"
+                },
+                {
+                  "name": "describe"
+                },
+                {
+                  "name": "expect"
+                },
+                {
+                  "name": "it"
+                },
+                {
+                  "name": "vi"
+                }
+              ],
+              "purl": "pkg:npm/vitest",
+              "specifier": "vitest",
+              "typeOnly": false
+            }
+          ],
           "importOrder": [
             "app/src/types/daemon.ts",
             "app/src/components/PanicModal.tsx"
@@ -865,6 +1418,16 @@
           "names": [
             "app/src-tauri/src/commands.rs",
             "app/src-tauri/src/lib.rs"
+          ],
+          "packages": [
+            {
+              "manifest": "app/package.json",
+              "purl": "pkg:npm/%40testing-library/react"
+            },
+            {
+              "manifest": "app/package.json",
+              "purl": "pkg:npm/vitest"
+            }
           ],
           "path": "app/src/components/PanicModal.test.tsx",
           "testFramework": "vitest"
@@ -886,6 +1449,38 @@
             }
           ],
           "hash": "7ccd386a5e0d0f5780508f1ecacad2ccfc95d26113fcdf64d226647301ffcb04",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 19,
+              "names": [
+                {
+                  "name": "useEffect"
+                },
+                {
+                  "name": "useRef"
+                },
+                {
+                  "name": "useState"
+                }
+              ],
+              "purl": "pkg:npm/react",
+              "specifier": "react",
+              "typeOnly": false
+            },
+            {
+              "form": "dynamic",
+              "line": 34,
+              "names": [
+                {
+                  "name": "*"
+                }
+              ],
+              "purl": "pkg:npm/%40tauri-apps/api",
+              "specifier": "@tauri-apps/api/event",
+              "typeOnly": false
+            }
+          ],
           "importOrder": [
             "app/src/types/daemon.ts",
             "app/src/components/PanicModal.module.css"
@@ -893,6 +1488,16 @@
           "importsFiles": [
             "app/src/components/PanicModal.module.css",
             "app/src/types/daemon.ts"
+          ],
+          "packages": [
+            {
+              "manifest": "app/package.json",
+              "purl": "pkg:npm/%40tauri-apps/api"
+            },
+            {
+              "manifest": "app/package.json",
+              "purl": "pkg:npm/react"
+            }
           ],
           "path": "app/src/components/PanicModal.tsx"
         },
@@ -902,8 +1507,53 @@
         },
         {
           "hash": "97f7be0ef15c3182a5a131d08e2f3e13f92f04f56a41e8305004c1bfa79a3c04",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 1,
+              "names": [
+                {
+                  "name": "render"
+                },
+                {
+                  "name": "screen"
+                }
+              ],
+              "purl": "pkg:npm/%40testing-library/react",
+              "specifier": "@testing-library/react",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 2,
+              "names": [
+                {
+                  "name": "describe"
+                },
+                {
+                  "name": "expect"
+                },
+                {
+                  "name": "it"
+                }
+              ],
+              "purl": "pkg:npm/vitest",
+              "specifier": "vitest",
+              "typeOnly": false
+            }
+          ],
           "importsFiles": [
             "app/src/components/Pill.tsx"
+          ],
+          "packages": [
+            {
+              "manifest": "app/package.json",
+              "purl": "pkg:npm/%40testing-library/react"
+            },
+            {
+              "manifest": "app/package.json",
+              "purl": "pkg:npm/vitest"
+            }
           ],
           "path": "app/src/components/Pill.test.tsx",
           "testFramework": "vitest"
@@ -924,6 +1574,41 @@
         },
         {
           "hash": "866ddff4b75bdf6618825f3ae6f76b2ecb0318f37e63033799651c3d4c8a7297",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 1,
+              "names": [
+                {
+                  "name": "render"
+                },
+                {
+                  "name": "screen"
+                }
+              ],
+              "purl": "pkg:npm/%40testing-library/react",
+              "specifier": "@testing-library/react",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 2,
+              "names": [
+                {
+                  "name": "describe"
+                },
+                {
+                  "name": "expect"
+                },
+                {
+                  "name": "it"
+                }
+              ],
+              "purl": "pkg:npm/vitest",
+              "specifier": "vitest",
+              "typeOnly": false
+            }
+          ],
           "importOrder": [
             "app/src/types/game.ts",
             "app/src/components/PlayerCard.tsx"
@@ -931,6 +1616,16 @@
           "importsFiles": [
             "app/src/components/PlayerCard.tsx",
             "app/src/types/game.ts"
+          ],
+          "packages": [
+            {
+              "manifest": "app/package.json",
+              "purl": "pkg:npm/%40testing-library/react"
+            },
+            {
+              "manifest": "app/package.json",
+              "purl": "pkg:npm/vitest"
+            }
           ],
           "path": "app/src/components/PlayerCard.test.tsx",
           "testFramework": "vitest"
@@ -956,8 +1651,50 @@
         },
         {
           "hash": "e40af8a17138fb24bf3a57240dcd127e66ac2db3340f154a1063476d0c6d4d71",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 1,
+              "names": [
+                {
+                  "name": "render"
+                }
+              ],
+              "purl": "pkg:npm/%40testing-library/react",
+              "specifier": "@testing-library/react",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 2,
+              "names": [
+                {
+                  "name": "describe"
+                },
+                {
+                  "name": "expect"
+                },
+                {
+                  "name": "it"
+                }
+              ],
+              "purl": "pkg:npm/vitest",
+              "specifier": "vitest",
+              "typeOnly": false
+            }
+          ],
           "importsFiles": [
             "app/src/components/RoundTimeline.tsx"
+          ],
+          "packages": [
+            {
+              "manifest": "app/package.json",
+              "purl": "pkg:npm/%40testing-library/react"
+            },
+            {
+              "manifest": "app/package.json",
+              "purl": "pkg:npm/vitest"
+            }
           ],
           "path": "app/src/components/RoundTimeline.test.tsx",
           "testFramework": "vitest"
@@ -974,8 +1711,68 @@
         },
         {
           "hash": "f41e2fc16e91f36f1f2093c3126ff90afbc431c520501588bf4eb74c01fcb0bd",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 1,
+              "names": [
+                {
+                  "name": "act"
+                },
+                {
+                  "name": "render"
+                },
+                {
+                  "name": "screen"
+                },
+                {
+                  "name": "waitFor"
+                }
+              ],
+              "purl": "pkg:npm/%40testing-library/react",
+              "specifier": "@testing-library/react",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 2,
+              "names": [
+                {
+                  "name": "afterEach"
+                },
+                {
+                  "name": "beforeEach"
+                },
+                {
+                  "name": "describe"
+                },
+                {
+                  "name": "expect"
+                },
+                {
+                  "name": "it"
+                },
+                {
+                  "name": "vi"
+                }
+              ],
+              "purl": "pkg:npm/vitest",
+              "specifier": "vitest",
+              "typeOnly": false
+            }
+          ],
           "importsFiles": [
             "app/src/hooks/useDaemon.tsx"
+          ],
+          "packages": [
+            {
+              "manifest": "app/package.json",
+              "purl": "pkg:npm/%40testing-library/react"
+            },
+            {
+              "manifest": "app/package.json",
+              "purl": "pkg:npm/vitest"
+            }
           ],
           "path": "app/src/hooks/useDaemon.test.tsx",
           "testFramework": "vitest"
@@ -1023,26 +1820,145 @@
             }
           ],
           "hash": "3a61c3eca622e94ed3a8a5e54239d6d90f06c80d0370f0776882f1c58e26dfd1",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 6,
+              "names": [
+                {
+                  "name": "ReactNode",
+                  "type": true
+                },
+                {
+                  "name": "createContext"
+                },
+                {
+                  "name": "useCallback"
+                },
+                {
+                  "name": "useContext"
+                },
+                {
+                  "name": "useEffect"
+                },
+                {
+                  "name": "useState"
+                }
+              ],
+              "purl": "pkg:npm/react",
+              "specifier": "react",
+              "typeOnly": false
+            }
+          ],
           "importsFiles": [
             "app/src/lib/errorFormat.ts",
             "app/src/lib/invoke.ts",
             "app/src/types/daemon.ts"
           ],
+          "packages": [
+            {
+              "manifest": "app/package.json",
+              "purl": "pkg:npm/react"
+            }
+          ],
           "path": "app/src/hooks/useDaemon.tsx"
         },
         {
           "hash": "6e70658e31464adc4fdbc020a21bc805670b19008194f968131bef8ad5c7d6c0",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 5,
+              "names": [
+                {
+                  "name": "act"
+                },
+                {
+                  "name": "render"
+                },
+                {
+                  "name": "waitFor"
+                }
+              ],
+              "purl": "pkg:npm/%40testing-library/react",
+              "specifier": "@testing-library/react",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 6,
+              "names": [
+                {
+                  "name": "afterEach"
+                },
+                {
+                  "name": "beforeEach"
+                },
+                {
+                  "name": "describe"
+                },
+                {
+                  "name": "expect"
+                },
+                {
+                  "name": "it"
+                },
+                {
+                  "name": "vi"
+                }
+              ],
+              "purl": "pkg:npm/vitest",
+              "specifier": "vitest",
+              "typeOnly": false
+            }
+          ],
           "importsFiles": [
             "app/src/hooks/useDaemon.tsx",
             "app/src/hooks/useDaemonEvents.ts"
+          ],
+          "packages": [
+            {
+              "manifest": "app/package.json",
+              "purl": "pkg:npm/%40testing-library/react"
+            },
+            {
+              "manifest": "app/package.json",
+              "purl": "pkg:npm/vitest"
+            }
           ],
           "path": "app/src/hooks/useDaemonEvents.hook.test.tsx",
           "testFramework": "vitest"
         },
         {
           "hash": "999ac85ca50b27769cf0351b7a77694629cdd527ab9209c313c0ba335e976e62",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 1,
+              "names": [
+                {
+                  "name": "describe"
+                },
+                {
+                  "name": "expect"
+                },
+                {
+                  "name": "it"
+                }
+              ],
+              "purl": "pkg:npm/vitest",
+              "specifier": "vitest",
+              "typeOnly": false
+            }
+          ],
           "importsFiles": [
             "app/src/hooks/useDaemonEvents.ts"
+          ],
+          "packages": [
+            {
+              "manifest": "app/package.json",
+              "purl": "pkg:npm/vitest"
+            }
           ],
           "path": "app/src/hooks/useDaemonEvents.test.ts",
           "testFramework": "vitest"
@@ -1075,6 +1991,23 @@
             }
           ],
           "hash": "41c61cc37bbdac24c7b7bc1bd689191dab5b8a0c67e88aa77f39505f894b8291",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 16,
+              "names": [
+                {
+                  "name": "useEffect"
+                },
+                {
+                  "name": "useRef"
+                }
+              ],
+              "purl": "pkg:npm/react",
+              "specifier": "react",
+              "typeOnly": false
+            }
+          ],
           "importOrder": [
             "app/src/types/daemon.ts",
             "app/src/hooks/useDaemon.tsx"
@@ -1083,10 +2016,63 @@
             "app/src/hooks/useDaemon.tsx",
             "app/src/types/daemon.ts"
           ],
+          "packages": [
+            {
+              "manifest": "app/package.json",
+              "purl": "pkg:npm/react"
+            }
+          ],
           "path": "app/src/hooks/useDaemonEvents.ts"
         },
         {
           "hash": "c0c9b91d5a7a7394e8a22ec4dea1d036f43bae480fe6f9ca444e24ccddad6efc",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 1,
+              "names": [
+                {
+                  "name": "act"
+                },
+                {
+                  "name": "renderHook"
+                },
+                {
+                  "name": "waitFor"
+                }
+              ],
+              "purl": "pkg:npm/%40testing-library/react",
+              "specifier": "@testing-library/react",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 2,
+              "names": [
+                {
+                  "name": "afterEach"
+                },
+                {
+                  "name": "beforeEach"
+                },
+                {
+                  "name": "describe"
+                },
+                {
+                  "name": "expect"
+                },
+                {
+                  "name": "it"
+                },
+                {
+                  "name": "vi"
+                }
+              ],
+              "purl": "pkg:npm/vitest",
+              "specifier": "vitest",
+              "typeOnly": false
+            }
+          ],
           "importOrder": [
             "app/src/types/daemon.ts",
             "app/src/types/game.ts",
@@ -1096,6 +2082,16 @@
             "app/src/hooks/useGameState.ts",
             "app/src/types/daemon.ts",
             "app/src/types/game.ts"
+          ],
+          "packages": [
+            {
+              "manifest": "app/package.json",
+              "purl": "pkg:npm/%40testing-library/react"
+            },
+            {
+              "manifest": "app/package.json",
+              "purl": "pkg:npm/vitest"
+            }
           ],
           "path": "app/src/hooks/useGameState.test.tsx",
           "testFramework": "vitest"
@@ -1113,6 +2109,29 @@
             }
           ],
           "hash": "f8b15d9e77393697649fa3b0bd2dae54676d9f9895ee1bd0177169daf5d03a82",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 6,
+              "names": [
+                {
+                  "name": "useCallback"
+                },
+                {
+                  "name": "useEffect"
+                },
+                {
+                  "name": "useRef"
+                },
+                {
+                  "name": "useState"
+                }
+              ],
+              "purl": "pkg:npm/react",
+              "specifier": "react",
+              "typeOnly": false
+            }
+          ],
           "importOrder": [
             "app/src/lib/daemonClient.ts",
             "app/src/types/daemon.ts",
@@ -1127,12 +2146,75 @@
             "app/src/types/daemon.ts",
             "app/src/types/game.ts"
           ],
+          "packages": [
+            {
+              "manifest": "app/package.json",
+              "purl": "pkg:npm/react"
+            }
+          ],
           "path": "app/src/hooks/useGameState.ts"
         },
         {
           "hash": "b66ad60e76503c73ba9716cde31fdd58e5012cc07462363dd7904ce69b36a283",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 3,
+              "names": [
+                {
+                  "name": "act"
+                },
+                {
+                  "name": "renderHook"
+                },
+                {
+                  "name": "waitFor"
+                }
+              ],
+              "purl": "pkg:npm/%40testing-library/react",
+              "specifier": "@testing-library/react",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 4,
+              "names": [
+                {
+                  "name": "afterEach"
+                },
+                {
+                  "name": "beforeEach"
+                },
+                {
+                  "name": "describe"
+                },
+                {
+                  "name": "expect"
+                },
+                {
+                  "name": "it"
+                },
+                {
+                  "name": "vi"
+                }
+              ],
+              "purl": "pkg:npm/vitest",
+              "specifier": "vitest",
+              "typeOnly": false
+            }
+          ],
           "importsFiles": [
             "app/src/hooks/useVerifyFlow.ts"
+          ],
+          "packages": [
+            {
+              "manifest": "app/package.json",
+              "purl": "pkg:npm/%40testing-library/react"
+            },
+            {
+              "manifest": "app/package.json",
+              "purl": "pkg:npm/vitest"
+            }
           ],
           "path": "app/src/hooks/useVerifyFlow.test.tsx",
           "testFramework": "vitest"
@@ -1171,6 +2253,26 @@
             }
           ],
           "hash": "711a8738d648b8c1e813bb23221cad5958862c8b482fc10e1d9ee84dfa83de9e",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 14,
+              "names": [
+                {
+                  "name": "useCallback"
+                },
+                {
+                  "name": "useRef"
+                },
+                {
+                  "name": "useState"
+                }
+              ],
+              "purl": "pkg:npm/react",
+              "specifier": "react",
+              "typeOnly": false
+            }
+          ],
           "importOrder": [
             "app/src/lib/daemonClient.ts",
             "app/src/hooks/useDaemon.tsx"
@@ -1179,10 +2281,45 @@
             "app/src/hooks/useDaemon.tsx",
             "app/src/lib/daemonClient.ts"
           ],
+          "packages": [
+            {
+              "manifest": "app/package.json",
+              "purl": "pkg:npm/react"
+            }
+          ],
           "path": "app/src/hooks/useVerifyFlow.ts"
         },
         {
           "hash": "7de66c8158d05fa27080cfdc927e04a1615d20af63db5688a449bd26340fb4ec",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 1,
+              "names": [
+                {
+                  "name": "afterEach"
+                },
+                {
+                  "name": "beforeEach"
+                },
+                {
+                  "name": "describe"
+                },
+                {
+                  "name": "expect"
+                },
+                {
+                  "name": "it"
+                },
+                {
+                  "name": "vi"
+                }
+              ],
+              "purl": "pkg:npm/vitest",
+              "specifier": "vitest",
+              "typeOnly": false
+            }
+          ],
           "importOrder": [
             "app/src/types/daemon.ts",
             "app/src/lib/daemonClient.ts"
@@ -1190,6 +2327,12 @@
           "importsFiles": [
             "app/src/lib/daemonClient.ts",
             "app/src/types/daemon.ts"
+          ],
+          "packages": [
+            {
+              "manifest": "app/package.json",
+              "purl": "pkg:npm/vitest"
+            }
           ],
           "path": "app/src/lib/daemonClient.test.ts",
           "testFramework": "vitest"
@@ -1249,8 +2392,34 @@
         },
         {
           "hash": "ab9dd83766261d46fa091183428eb2c9fa68c37039db067f25b0dd1462401b96",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 1,
+              "names": [
+                {
+                  "name": "describe"
+                },
+                {
+                  "name": "expect"
+                },
+                {
+                  "name": "it"
+                }
+              ],
+              "purl": "pkg:npm/vitest",
+              "specifier": "vitest",
+              "typeOnly": false
+            }
+          ],
           "importsFiles": [
             "app/src/lib/errorFormat.ts"
+          ],
+          "packages": [
+            {
+              "manifest": "app/package.json",
+              "purl": "pkg:npm/vitest"
+            }
           ],
           "path": "app/src/lib/errorFormat.test.ts",
           "testFramework": "vitest"
@@ -1277,15 +2446,61 @@
             "getDaemonConfig"
           ],
           "hash": "b93f4d38451ab5bbef6e78cb96b4feb7108254a5bd7a7223b7fa98345c4fdcdd",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 5,
+              "names": [
+                {
+                  "name": "invoke"
+                }
+              ],
+              "purl": "pkg:npm/%40tauri-apps/api",
+              "specifier": "@tauri-apps/api/core",
+              "typeOnly": false
+            }
+          ],
           "importsFiles": [
             "app/src/types/daemon.ts"
+          ],
+          "packages": [
+            {
+              "manifest": "app/package.json",
+              "purl": "pkg:npm/%40tauri-apps/api"
+            }
           ],
           "path": "app/src/lib/invoke.ts"
         },
         {
           "hash": "76094924ac009501fbeebf69ac375d8ef25086a6f393c781fbe2ab8743e39247",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 1,
+              "names": [
+                {
+                  "name": "describe"
+                },
+                {
+                  "name": "expect"
+                },
+                {
+                  "name": "it"
+                }
+              ],
+              "purl": "pkg:npm/vitest",
+              "specifier": "vitest",
+              "typeOnly": false
+            }
+          ],
           "importsFiles": [
             "app/src/lib/url.ts"
+          ],
+          "packages": [
+            {
+              "manifest": "app/package.json",
+              "purl": "pkg:npm/vitest"
+            }
           ],
           "path": "app/src/lib/url.test.ts",
           "testFramework": "vitest"
@@ -1306,8 +2521,34 @@
         },
         {
           "hash": "2050945d8b59082836eccf93207ef5985021300dbbc50bc22d2b7da8fb223905",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 1,
+              "names": [
+                {
+                  "name": "describe"
+                },
+                {
+                  "name": "expect"
+                },
+                {
+                  "name": "it"
+                }
+              ],
+              "purl": "pkg:npm/vitest",
+              "specifier": "vitest",
+              "typeOnly": false
+            }
+          ],
           "importsFiles": [
             "app/src/lib/verifyDisplay.ts"
+          ],
+          "packages": [
+            {
+              "manifest": "app/package.json",
+              "purl": "pkg:npm/vitest"
+            }
           ],
           "path": "app/src/lib/verifyDisplay.test.ts",
           "testFramework": "vitest"
@@ -1333,6 +2574,44 @@
             }
           ],
           "hash": "bdead5f71ffc84454a053f19f79144c127c307a6098285f5b2fa8c53b1a461c2",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 1,
+              "names": [
+                {
+                  "name": "default"
+                }
+              ],
+              "purl": "pkg:npm/react",
+              "specifier": "react",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 2,
+              "names": [
+                {
+                  "name": "default"
+                }
+              ],
+              "purl": "pkg:npm/react-dom",
+              "specifier": "react-dom/client",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 3,
+              "names": [
+                {
+                  "name": "BrowserRouter"
+                }
+              ],
+              "purl": "pkg:npm/react-router-dom",
+              "specifier": "react-router-dom",
+              "typeOnly": false
+            }
+          ],
           "importOrder": [
             "app/src/App.tsx",
             "app/src/styles/theme.css",
@@ -1343,6 +2622,20 @@
             "app/src/styles/globals.css",
             "app/src/styles/theme.css"
           ],
+          "packages": [
+            {
+              "manifest": "app/package.json",
+              "purl": "pkg:npm/react"
+            },
+            {
+              "manifest": "app/package.json",
+              "purl": "pkg:npm/react-dom"
+            },
+            {
+              "manifest": "app/package.json",
+              "purl": "pkg:npm/react-router-dom"
+            }
+          ],
           "path": "app/src/main.tsx"
         },
         {
@@ -1351,9 +2644,88 @@
         },
         {
           "hash": "39dc778df3691ae652d9392538367ba94fa201680e7d0872d679ba948c656640",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 1,
+              "names": [
+                {
+                  "name": "act"
+                },
+                {
+                  "name": "fireEvent"
+                },
+                {
+                  "name": "render"
+                },
+                {
+                  "name": "screen"
+                },
+                {
+                  "name": "waitFor"
+                }
+              ],
+              "purl": "pkg:npm/%40testing-library/react",
+              "specifier": "@testing-library/react",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 2,
+              "names": [
+                {
+                  "name": "afterEach"
+                },
+                {
+                  "name": "beforeEach"
+                },
+                {
+                  "name": "describe"
+                },
+                {
+                  "name": "expect"
+                },
+                {
+                  "name": "it"
+                },
+                {
+                  "name": "vi"
+                }
+              ],
+              "purl": "pkg:npm/vitest",
+              "specifier": "vitest",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 18,
+              "names": [
+                {
+                  "name": "MemoryRouter"
+                }
+              ],
+              "purl": "pkg:npm/react-router-dom",
+              "specifier": "react-router-dom",
+              "typeOnly": false
+            }
+          ],
           "importsFiles": [
             "app/src/hooks/useDaemon.tsx",
             "app/src/routes/Audit.tsx"
+          ],
+          "packages": [
+            {
+              "manifest": "app/package.json",
+              "purl": "pkg:npm/%40testing-library/react"
+            },
+            {
+              "manifest": "app/package.json",
+              "purl": "pkg:npm/react-router-dom"
+            },
+            {
+              "manifest": "app/package.json",
+              "purl": "pkg:npm/vitest"
+            }
           ],
           "path": "app/src/routes/Audit.test.tsx",
           "testFramework": "vitest"
@@ -1386,6 +2758,44 @@
             }
           ],
           "hash": "d07cf99cbdb7d21312ef87eea1dcf1e7a707b28551db69aeb9446f5a2d394b37",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 10,
+              "names": [
+                {
+                  "name": "useCallback"
+                },
+                {
+                  "name": "useEffect"
+                },
+                {
+                  "name": "useMemo"
+                },
+                {
+                  "name": "useRef"
+                },
+                {
+                  "name": "useState"
+                }
+              ],
+              "purl": "pkg:npm/react",
+              "specifier": "react",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 11,
+              "names": [
+                {
+                  "name": "Link"
+                }
+              ],
+              "purl": "pkg:npm/react-router-dom",
+              "specifier": "react-router-dom",
+              "typeOnly": false
+            }
+          ],
           "importOrder": [
             "app/src/components/EmptyState.tsx",
             "app/src/components/EventFeed.tsx",
@@ -1418,6 +2828,16 @@
             "app/src/routes/Audit.module.css",
             "app/src/types/daemon.ts"
           ],
+          "packages": [
+            {
+              "manifest": "app/package.json",
+              "purl": "pkg:npm/react"
+            },
+            {
+              "manifest": "app/package.json",
+              "purl": "pkg:npm/react-router-dom"
+            }
+          ],
           "path": "app/src/routes/Audit.tsx"
         },
         {
@@ -1426,9 +2846,82 @@
         },
         {
           "hash": "da2b97cc6b1ed8cf925d466e1cbd6e0addb4f24d30f152c76184b2c65974939b",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 1,
+              "names": [
+                {
+                  "name": "render"
+                },
+                {
+                  "name": "screen"
+                },
+                {
+                  "name": "waitFor"
+                }
+              ],
+              "purl": "pkg:npm/%40testing-library/react",
+              "specifier": "@testing-library/react",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 2,
+              "names": [
+                {
+                  "name": "afterEach"
+                },
+                {
+                  "name": "beforeEach"
+                },
+                {
+                  "name": "describe"
+                },
+                {
+                  "name": "expect"
+                },
+                {
+                  "name": "it"
+                },
+                {
+                  "name": "vi"
+                }
+              ],
+              "purl": "pkg:npm/vitest",
+              "specifier": "vitest",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 18,
+              "names": [
+                {
+                  "name": "MemoryRouter"
+                }
+              ],
+              "purl": "pkg:npm/react-router-dom",
+              "specifier": "react-router-dom",
+              "typeOnly": false
+            }
+          ],
           "importsFiles": [
             "app/src/hooks/useDaemon.tsx",
             "app/src/routes/Game.tsx"
+          ],
+          "packages": [
+            {
+              "manifest": "app/package.json",
+              "purl": "pkg:npm/%40testing-library/react"
+            },
+            {
+              "manifest": "app/package.json",
+              "purl": "pkg:npm/react-router-dom"
+            },
+            {
+              "manifest": "app/package.json",
+              "purl": "pkg:npm/vitest"
+            }
           ],
           "path": "app/src/routes/Game.test.tsx",
           "testFramework": "vitest"
@@ -1438,6 +2931,38 @@
             "Game"
           ],
           "hash": "2e5255bb25891e56259ea3114ec614e90a062d4b23fae16196c08d14cc49b6e3",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 11,
+              "names": [
+                {
+                  "name": "useCallback"
+                },
+                {
+                  "name": "useEffect"
+                },
+                {
+                  "name": "useState"
+                }
+              ],
+              "purl": "pkg:npm/react",
+              "specifier": "react",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 12,
+              "names": [
+                {
+                  "name": "Link"
+                }
+              ],
+              "purl": "pkg:npm/react-router-dom",
+              "specifier": "react-router-dom",
+              "typeOnly": false
+            }
+          ],
           "importOrder": [
             "app/src/components/EmptyState.tsx",
             "app/src/components/EventFeed.tsx",
@@ -1464,6 +2989,16 @@
             "app/src/routes/Game.module.css",
             "app/src/types/daemon.ts"
           ],
+          "packages": [
+            {
+              "manifest": "app/package.json",
+              "purl": "pkg:npm/react"
+            },
+            {
+              "manifest": "app/package.json",
+              "purl": "pkg:npm/react-router-dom"
+            }
+          ],
           "path": "app/src/routes/Game.tsx"
         },
         {
@@ -1472,9 +3007,82 @@
         },
         {
           "hash": "7fd4afd2c4713c7f6dc79d500912692872fe2f49140c4e19a5364be21407de20",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 1,
+              "names": [
+                {
+                  "name": "render"
+                },
+                {
+                  "name": "screen"
+                },
+                {
+                  "name": "waitFor"
+                }
+              ],
+              "purl": "pkg:npm/%40testing-library/react",
+              "specifier": "@testing-library/react",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 2,
+              "names": [
+                {
+                  "name": "afterEach"
+                },
+                {
+                  "name": "beforeEach"
+                },
+                {
+                  "name": "describe"
+                },
+                {
+                  "name": "expect"
+                },
+                {
+                  "name": "it"
+                },
+                {
+                  "name": "vi"
+                }
+              ],
+              "purl": "pkg:npm/vitest",
+              "specifier": "vitest",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 18,
+              "names": [
+                {
+                  "name": "MemoryRouter"
+                }
+              ],
+              "purl": "pkg:npm/react-router-dom",
+              "specifier": "react-router-dom",
+              "typeOnly": false
+            }
+          ],
           "importsFiles": [
             "app/src/hooks/useDaemon.tsx",
             "app/src/routes/Index.tsx"
+          ],
+          "packages": [
+            {
+              "manifest": "app/package.json",
+              "purl": "pkg:npm/%40testing-library/react"
+            },
+            {
+              "manifest": "app/package.json",
+              "purl": "pkg:npm/react-router-dom"
+            },
+            {
+              "manifest": "app/package.json",
+              "purl": "pkg:npm/vitest"
+            }
           ],
           "path": "app/src/routes/Index.test.tsx",
           "testFramework": "vitest"
@@ -1484,6 +3092,35 @@
             "Index"
           ],
           "hash": "5515e73d9df538ed99e1a01e4c7cf050694c61cd1d6e005ec92351c1c1a22d49",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 5,
+              "names": [
+                {
+                  "name": "useEffect"
+                },
+                {
+                  "name": "useState"
+                }
+              ],
+              "purl": "pkg:npm/react",
+              "specifier": "react",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 6,
+              "names": [
+                {
+                  "name": "Link"
+                }
+              ],
+              "purl": "pkg:npm/react-router-dom",
+              "specifier": "react-router-dom",
+              "typeOnly": false
+            }
+          ],
           "importOrder": [
             "app/src/components/EmptyState.tsx",
             "app/src/components/LoadingSpinner.tsx",
@@ -1504,6 +3141,16 @@
             "app/src/routes/Index.module.css",
             "app/src/types/daemon.ts"
           ],
+          "packages": [
+            {
+              "manifest": "app/package.json",
+              "purl": "pkg:npm/react"
+            },
+            {
+              "manifest": "app/package.json",
+              "purl": "pkg:npm/react-router-dom"
+            }
+          ],
           "path": "app/src/routes/Index.tsx"
         },
         {
@@ -1512,9 +3159,88 @@
         },
         {
           "hash": "ee1cbc80675d90ee5d0932a59acfb43c8be8149362f09f0afdaf09a1eacd583f",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 1,
+              "names": [
+                {
+                  "name": "act"
+                },
+                {
+                  "name": "fireEvent"
+                },
+                {
+                  "name": "render"
+                },
+                {
+                  "name": "screen"
+                },
+                {
+                  "name": "waitFor"
+                }
+              ],
+              "purl": "pkg:npm/%40testing-library/react",
+              "specifier": "@testing-library/react",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 2,
+              "names": [
+                {
+                  "name": "afterEach"
+                },
+                {
+                  "name": "beforeEach"
+                },
+                {
+                  "name": "describe"
+                },
+                {
+                  "name": "expect"
+                },
+                {
+                  "name": "it"
+                },
+                {
+                  "name": "vi"
+                }
+              ],
+              "purl": "pkg:npm/vitest",
+              "specifier": "vitest",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 19,
+              "names": [
+                {
+                  "name": "MemoryRouter"
+                }
+              ],
+              "purl": "pkg:npm/react-router-dom",
+              "specifier": "react-router-dom",
+              "typeOnly": false
+            }
+          ],
           "importsFiles": [
             "app/src/hooks/useDaemon.tsx",
             "app/src/routes/Settings.tsx"
+          ],
+          "packages": [
+            {
+              "manifest": "app/package.json",
+              "purl": "pkg:npm/%40testing-library/react"
+            },
+            {
+              "manifest": "app/package.json",
+              "purl": "pkg:npm/react-router-dom"
+            },
+            {
+              "manifest": "app/package.json",
+              "purl": "pkg:npm/vitest"
+            }
           ],
           "path": "app/src/routes/Settings.test.tsx",
           "testFramework": "vitest"
@@ -1546,6 +3272,38 @@
             }
           ],
           "hash": "2aecff3a8b46c1d7030cb4d49bea16add33ac11a1dcbb8cf6dcc606c85054c6f",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 15,
+              "names": [
+                {
+                  "name": "useCallback"
+                },
+                {
+                  "name": "useEffect"
+                },
+                {
+                  "name": "useState"
+                }
+              ],
+              "purl": "pkg:npm/react",
+              "specifier": "react",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 16,
+              "names": [
+                {
+                  "name": "Link"
+                }
+              ],
+              "purl": "pkg:npm/react-router-dom",
+              "specifier": "react-router-dom",
+              "typeOnly": false
+            }
+          ],
           "importOrder": [
             "app/src/components/ConfirmDialog.tsx",
             "app/src/components/EmptyState.tsx",
@@ -1568,6 +3326,16 @@
             "app/src/routes/Settings.module.css",
             "app/src/types/daemon.ts"
           ],
+          "packages": [
+            {
+              "manifest": "app/package.json",
+              "purl": "pkg:npm/react"
+            },
+            {
+              "manifest": "app/package.json",
+              "purl": "pkg:npm/react-router-dom"
+            }
+          ],
           "path": "app/src/routes/Settings.tsx"
         },
         {
@@ -1576,6 +3344,32 @@
         },
         {
           "hash": "3d63fc24981603aa5ba4389b463d8840056b822c935c5d6cab9db2c80143b0cc",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 14,
+              "names": [
+                {
+                  "name": "describe"
+                },
+                {
+                  "name": "expect"
+                },
+                {
+                  "name": "it"
+                }
+              ],
+              "purl": "pkg:npm/vitest",
+              "specifier": "vitest",
+              "typeOnly": false
+            }
+          ],
+          "packages": [
+            {
+              "manifest": "app/package.json",
+              "purl": "pkg:npm/vitest"
+            }
+          ],
           "path": "app/src/styles/globals.test.ts",
           "testFramework": "vitest"
         },
@@ -1585,9 +3379,35 @@
         },
         {
           "hash": "c6ba0d3b46f35b623d61674314f7e6a0901de5aeddfadfe8b8b72437b6125f94",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 10,
+              "names": [
+                {
+                  "name": "describe"
+                },
+                {
+                  "name": "expect"
+                },
+                {
+                  "name": "it"
+                }
+              ],
+              "purl": "pkg:npm/vitest",
+              "specifier": "vitest",
+              "typeOnly": false
+            }
+          ],
           "importsFiles": [
             "app/src/routes/Audit.tsx",
             "app/src/types/daemon.ts"
+          ],
+          "packages": [
+            {
+              "manifest": "app/package.json",
+              "purl": "pkg:npm/vitest"
+            }
           ],
           "path": "app/src/test/anchor-status-wire-shape.test.ts",
           "testFramework": "vitest"
@@ -1605,18 +3425,67 @@
             "makeGameState"
           ],
           "hash": "1c74730cb9d2350882ff9f1425f0bb880630468ae1983602413399bb5d644f75",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 11,
+              "names": [
+                {
+                  "name": "http"
+                },
+                {
+                  "name": "HttpResponse"
+                }
+              ],
+              "purl": "pkg:npm/msw",
+              "specifier": "msw",
+              "typeOnly": false
+            }
+          ],
           "importsFiles": [
             "app/src/types/game.ts"
+          ],
+          "packages": [
+            {
+              "manifest": "app/package.json",
+              "purl": "pkg:npm/msw"
+            }
           ],
           "path": "app/src/test/msw-handlers.ts"
         },
         {
           "hash": "d9e8f695fa545a96607c1ceea3caa11a768c1cb34ed3d9948e6f303dc2cd5ea6",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 6,
+              "names": [
+                {
+                  "name": "describe"
+                },
+                {
+                  "name": "expect"
+                },
+                {
+                  "name": "it"
+                }
+              ],
+              "purl": "pkg:npm/vitest",
+              "specifier": "vitest",
+              "typeOnly": false
+            }
+          ],
           "importsFiles": [
             "app/src/types/daemon.ts"
           ],
           "names": [
             "app/src/routes/Audit.tsx"
+          ],
+          "packages": [
+            {
+              "manifest": "app/package.json",
+              "purl": "pkg:npm/vitest"
+            }
           ],
           "path": "app/src/test/proofs-wire-shape.test.ts",
           "testFramework": "vitest"
@@ -1631,12 +3500,38 @@
         },
         {
           "hash": "3d3d58d642df394ef365947c40f79e1a9417ba0cbe83015c4dec1ff0258fcf74",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 7,
+              "names": [
+                {
+                  "name": "describe"
+                },
+                {
+                  "name": "expect"
+                },
+                {
+                  "name": "it"
+                }
+              ],
+              "purl": "pkg:npm/vitest",
+              "specifier": "vitest",
+              "typeOnly": false
+            }
+          ],
           "importsFiles": [
             "app/src/types/daemon.ts"
           ],
           "names": [
             "app/src-tauri/src/commands.rs",
             "app/src-tauri/src/lib.rs"
+          ],
+          "packages": [
+            {
+              "manifest": "app/package.json",
+              "purl": "pkg:npm/vitest"
+            }
           ],
           "path": "app/src/types/daemon.test.ts",
           "testFramework": "vitest"
@@ -1658,6 +3553,42 @@
         },
         {
           "hash": "b55b56f7055aebd32e31c19c9623c3130100342cf70af6b82be7b160e717f8f2",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 2,
+              "names": [
+                {
+                  "name": "default"
+                }
+              ],
+              "purl": "pkg:npm/%40vitejs/plugin-react",
+              "specifier": "@vitejs/plugin-react",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 3,
+              "names": [
+                {
+                  "name": "defineConfig"
+                }
+              ],
+              "purl": "pkg:npm/vite",
+              "specifier": "vite",
+              "typeOnly": false
+            }
+          ],
+          "packages": [
+            {
+              "manifest": "app/package.json",
+              "purl": "pkg:npm/%40vitejs/plugin-react"
+            },
+            {
+              "manifest": "app/package.json",
+              "purl": "pkg:npm/vite"
+            }
+          ],
           "path": "app/vite.config.ts"
         }
       ],
@@ -1941,6 +3872,26 @@
             }
           ],
           "hash": "5fdab57d6e5f5894f5087d8bb00651dc276af9f1c35536ea46ce822c59a50301",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 15,
+              "names": [
+                {
+                  "name": "default"
+                }
+              ],
+              "purl": "pkg:npm/puppeteer-core",
+              "specifier": "puppeteer-core",
+              "typeOnly": false
+            }
+          ],
+          "packages": [
+            {
+              "manifest": null,
+              "purl": "pkg:npm/puppeteer-core"
+            }
+          ],
           "path": "assets/print/source/render.mjs"
         },
         {
@@ -2686,6 +4637,26 @@
             }
           ],
           "hash": "35f4f974f4b2bcd44da73963347f8952e341f83909e4498227d4e26b98f66f0d",
+          "importNames": [
+            {
+              "form": "require",
+              "line": 13,
+              "names": [
+                {
+                  "name": "*"
+                }
+              ],
+              "purl": "pkg:npm/react",
+              "specifier": "react",
+              "typeOnly": false
+            }
+          ],
+          "packages": [
+            {
+              "manifest": null,
+              "purl": "pkg:npm/react"
+            }
+          ],
           "path": "assets/print/source/vendor/react-dom.production.min.js"
         },
         {
@@ -2873,6 +4844,214 @@
           "path": "docs/print-and-play.md"
         },
         {
+          "hash": "c22aa4c0cfb1a2b42e8e6822cf48f98b537be51e6e38faa7c68aa80d98d18c24",
+          "path": "docs/receipts/2.4.0-reset-live-check-1016c26/README.md"
+        },
+        {
+          "hash": "27f0c541e0a77d7364656740876e469ee9367119d4824ccde00871d6ee57829e",
+          "path": "docs/receipts/2.4.0-reset-live-check-1016c26/raw/00_preflight.txt"
+        },
+        {
+          "hash": "df102148ea1ce5e3817b9737545124722bb8babcaa90ff3a294b49e2062b6fba",
+          "path": "docs/receipts/2.4.0-reset-live-check-1016c26/raw/00_snapshot.txt"
+        },
+        {
+          "hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "path": "docs/receipts/2.4.0-reset-live-check-1016c26/raw/01_old_new.err"
+        },
+        {
+          "hash": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+          "path": "docs/receipts/2.4.0-reset-live-check-1016c26/raw/01_old_new.exit"
+        },
+        {
+          "hash": "f1e90fe13f285862e337e3e22465d8e029261d1d5f62c19086464caae0c0dbdb",
+          "path": "docs/receipts/2.4.0-reset-live-check-1016c26/raw/01_old_new.out"
+        },
+        {
+          "hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "path": "docs/receipts/2.4.0-reset-live-check-1016c26/raw/02_old_end_round.err"
+        },
+        {
+          "hash": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+          "path": "docs/receipts/2.4.0-reset-live-check-1016c26/raw/02_old_end_round.exit"
+        },
+        {
+          "hash": "fdfadb4c154a7b596b33053e919511ae629e89d6ac8ac2e9df5c41abbaddafd1",
+          "path": "docs/receipts/2.4.0-reset-live-check-1016c26/raw/02_old_end_round.out"
+        },
+        {
+          "hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "path": "docs/receipts/2.4.0-reset-live-check-1016c26/raw/03_old_wallet.err"
+        },
+        {
+          "hash": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+          "path": "docs/receipts/2.4.0-reset-live-check-1016c26/raw/03_old_wallet.exit"
+        },
+        {
+          "hash": "9a9f80a51f66cd4d3a683b02c7c57d6bf011a6ad1ac369c92b3e8b0afc5dd923",
+          "path": "docs/receipts/2.4.0-reset-live-check-1016c26/raw/03_old_wallet.out"
+        },
+        {
+          "hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "path": "docs/receipts/2.4.0-reset-live-check-1016c26/raw/04_old_anchor.err"
+        },
+        {
+          "hash": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+          "path": "docs/receipts/2.4.0-reset-live-check-1016c26/raw/04_old_anchor.exit"
+        },
+        {
+          "hash": "004ff29fa6fb559e633a9b157fc304c12bfdfb6a4b9ff6e758280ec227c31c18",
+          "path": "docs/receipts/2.4.0-reset-live-check-1016c26/raw/04_old_anchor.out"
+        },
+        {
+          "hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "path": "docs/receipts/2.4.0-reset-live-check-1016c26/raw/05_verify_old_proof.err"
+        },
+        {
+          "hash": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+          "path": "docs/receipts/2.4.0-reset-live-check-1016c26/raw/05_verify_old_proof.exit"
+        },
+        {
+          "hash": "bc9bf8ab9709acf576772cc1c41eeae4c0521c96b90a4e29b06e5513aadcf872",
+          "path": "docs/receipts/2.4.0-reset-live-check-1016c26/raw/05_verify_old_proof.out"
+        },
+        {
+          "hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "path": "docs/receipts/2.4.0-reset-live-check-1016c26/raw/06_reanchor_nothing_lost.err"
+        },
+        {
+          "hash": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+          "path": "docs/receipts/2.4.0-reset-live-check-1016c26/raw/06_reanchor_nothing_lost.exit"
+        },
+        {
+          "hash": "13e163c655bece7dc85cecb574efd196990183ebbf3315cbc57206cef47acc83",
+          "path": "docs/receipts/2.4.0-reset-live-check-1016c26/raw/06_reanchor_nothing_lost.out"
+        },
+        {
+          "hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "path": "docs/receipts/2.4.0-reset-live-check-1016c26/raw/07_verify_after_reset_tx_present.err"
+        },
+        {
+          "hash": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+          "path": "docs/receipts/2.4.0-reset-live-check-1016c26/raw/07_verify_after_reset_tx_present.exit"
+        },
+        {
+          "hash": "bc9bf8ab9709acf576772cc1c41eeae4c0521c96b90a4e29b06e5513aadcf872",
+          "path": "docs/receipts/2.4.0-reset-live-check-1016c26/raw/07_verify_after_reset_tx_present.out"
+        },
+        {
+          "hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "path": "docs/receipts/2.4.0-reset-live-check-1016c26/raw/08_other_new.err"
+        },
+        {
+          "hash": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+          "path": "docs/receipts/2.4.0-reset-live-check-1016c26/raw/08_other_new.exit"
+        },
+        {
+          "hash": "4f79ed7e2d0037b4ed31d3b4072c2fcfb51194da6430b35dca5ff0619036bb4b",
+          "path": "docs/receipts/2.4.0-reset-live-check-1016c26/raw/08_other_new.out"
+        },
+        {
+          "hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "path": "docs/receipts/2.4.0-reset-live-check-1016c26/raw/09_other_end_round.err"
+        },
+        {
+          "hash": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+          "path": "docs/receipts/2.4.0-reset-live-check-1016c26/raw/09_other_end_round.exit"
+        },
+        {
+          "hash": "8829771748ecdd937504213bb4dcbb4d2bf957ce46f47754cdb6a65147c92cf0",
+          "path": "docs/receipts/2.4.0-reset-live-check-1016c26/raw/09_other_end_round.out"
+        },
+        {
+          "hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "path": "docs/receipts/2.4.0-reset-live-check-1016c26/raw/10_verify_after_reset_other_hash.err"
+        },
+        {
+          "hash": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+          "path": "docs/receipts/2.4.0-reset-live-check-1016c26/raw/10_verify_after_reset_other_hash.exit"
+        },
+        {
+          "hash": "c85fcc9df910135de04d063caf419a552291d12e4c7cbeb88862f2608375f2ba",
+          "path": "docs/receipts/2.4.0-reset-live-check-1016c26/raw/10_verify_after_reset_other_hash.out"
+        },
+        {
+          "hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "path": "docs/receipts/2.4.0-reset-live-check-1016c26/raw/11_verify_absent_before_reset.err"
+        },
+        {
+          "hash": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+          "path": "docs/receipts/2.4.0-reset-live-check-1016c26/raw/11_verify_absent_before_reset.exit"
+        },
+        {
+          "hash": "c85fcc9df910135de04d063caf419a552291d12e4c7cbeb88862f2608375f2ba",
+          "path": "docs/receipts/2.4.0-reset-live-check-1016c26/raw/11_verify_absent_before_reset.out"
+        },
+        {
+          "hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "path": "docs/receipts/2.4.0-reset-live-check-1016c26/raw/12_verify_absent_after_reset.err"
+        },
+        {
+          "hash": "1121cfccd5913f0a63fec40a6ffd44ea64f9dc135c66634ba001d10bcf4302a2",
+          "path": "docs/receipts/2.4.0-reset-live-check-1016c26/raw/12_verify_absent_after_reset.exit"
+        },
+        {
+          "hash": "ac5bc49d0c1f6b976edc12b7ac2fef5b3361cdd07c01485b5a4669a1957cbe16",
+          "path": "docs/receipts/2.4.0-reset-live-check-1016c26/raw/12_verify_absent_after_reset.out"
+        },
+        {
+          "hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "path": "docs/receipts/2.4.0-reset-live-check-1016c26/raw/13_record_absent_txid.err"
+        },
+        {
+          "hash": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+          "path": "docs/receipts/2.4.0-reset-live-check-1016c26/raw/13_record_absent_txid.exit"
+        },
+        {
+          "hash": "808dddea80df5ff19e232ef9b7fc23a1e39a9046feef926c7afa50a60684f3ab",
+          "path": "docs/receipts/2.4.0-reset-live-check-1016c26/raw/13_record_absent_txid.out"
+        },
+        {
+          "hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "path": "docs/receipts/2.4.0-reset-live-check-1016c26/raw/14_reanchor_lost.err"
+        },
+        {
+          "hash": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+          "path": "docs/receipts/2.4.0-reset-live-check-1016c26/raw/14_reanchor_lost.exit"
+        },
+        {
+          "hash": "4d7c18bb79abc7bf51a6822cf5896812daa36e5242b5a9f9364ecf23259acb0f",
+          "path": "docs/receipts/2.4.0-reset-live-check-1016c26/raw/14_reanchor_lost.out"
+        },
+        {
+          "hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "path": "docs/receipts/2.4.0-reset-live-check-1016c26/raw/15_verify_reanchored.err"
+        },
+        {
+          "hash": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+          "path": "docs/receipts/2.4.0-reset-live-check-1016c26/raw/15_verify_reanchored.exit"
+        },
+        {
+          "hash": "b017d0ce9578175b2ac39296916684413544741361cc43b93b0a51c05deb26e2",
+          "path": "docs/receipts/2.4.0-reset-live-check-1016c26/raw/15_verify_reanchored.out"
+        },
+        {
+          "hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "path": "docs/receipts/2.4.0-reset-live-check-1016c26/raw/16_reanchor_again.err"
+        },
+        {
+          "hash": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+          "path": "docs/receipts/2.4.0-reset-live-check-1016c26/raw/16_reanchor_again.exit"
+        },
+        {
+          "hash": "13e163c655bece7dc85cecb574efd196990183ebbf3315cbc57206cef47acc83",
+          "path": "docs/receipts/2.4.0-reset-live-check-1016c26/raw/16_reanchor_again.out"
+        },
+        {
+          "hash": "290803479edf7cf83ff7b45e65753b7a79e9e840f662ee59efc740a5bbda972a",
+          "path": "docs/receipts/2.4.0-reset-live-check-1016c26/raw/17_anchors_after.json"
+        },
+        {
           "hash": "1fdbbee0dff75b120738f88e6839d1bd20eb9fb461000101e70d58642577ba8b",
           "path": "docs/roadmap.md"
         },
@@ -2983,14 +5162,34 @@
         },
         {
           "hash": "57b0f257a32a9801bac1712b97b69a77026acb35998866a9e3904cedff8ed007",
+          "importNames": [
+            {
+              "form": "require",
+              "line": 18,
+              "names": [
+                {
+                  "name": "*"
+                }
+              ],
+              "purl": "pkg:npm/%40mcptoolshop/npm-launcher",
+              "specifier": "@mcptoolshop/npm-launcher/bin/mcptoolshop-launch.js",
+              "typeOnly": false
+            }
+          ],
+          "packages": [
+            {
+              "manifest": "npm/package.json",
+              "purl": "pkg:npm/%40mcptoolshop/npm-launcher"
+            }
+          ],
           "path": "npm/bin/sovereignty.js"
         },
         {
-          "hash": "e6e823cafceb150be7a5a14b01dbc2b6dfbd5306cbe674a09bf974e7a48ebbd5",
+          "hash": "dd212661386e407c2a472dcd5b4dfcfd2ec4279075644ede8adbecc9a738f327",
           "path": "npm/package-lock.json"
         },
         {
-          "hash": "a6f5bdd639167863af81c255bff85dc4a3859289367b68d4360ad84d1d6e4408",
+          "hash": "0f15d109b201fb468e0569b410a88216be2cc24dbe463a85c792020c8e74f8d1",
           "path": "npm/package.json"
         },
         {
@@ -3045,11 +5244,11 @@
           "path": "BUILD.md"
         },
         {
-          "hash": "b7eb17f5ff8bbf4c8f9735fdb5e067db05678024ae64b0008ea39c62e89c7e20",
+          "hash": "bece8fc8321245105d27878b97c8f0b20d6108f3be287b8064140ed50dad27d7",
           "path": "CHANGELOG.md"
         },
         {
-          "hash": "a92a79549257fb43b239b2bcd6a9b6347e48184e6077b4015f3f60bb14f2692b",
+          "hash": "7dd473d004d9cbc8637a58d9e6208d7961427072de8a7955de986a465997640b",
           "path": "CLAUDE.md"
         },
         {
@@ -3065,35 +5264,35 @@
           "path": "LICENSE"
         },
         {
-          "hash": "9d72b7eec1ddcede7b6159cb7c9b57889eb6b683953069599be972d4777a30ed",
+          "hash": "8249ff4278f7bff108d691e7f7e1557d6f05288892c1baf205c617260dce15ee",
           "path": "README.es.md"
         },
         {
-          "hash": "6b6e47e0ea0fe26f847b6165ad9ed07f1b4670c87457344e5b20e0dbc7bd1495",
+          "hash": "d7beb791288ce053bcd871779e4320c32b6dec3deb00cf064d89dac893224833",
           "path": "README.fr.md"
         },
         {
-          "hash": "45dfb867d9390bc87768d915bedcad902941fc9934e23cea814271dfce0c065d",
+          "hash": "2a2a229d7986199d726dd44bd8be4354a017595c0ba417a69620e5ab276e6e72",
           "path": "README.hi.md"
         },
         {
-          "hash": "dc6d19e6802d62eae6acb6c448fd3a1966c3925336e74e4ed0a7e73ada51e324",
+          "hash": "a46372d5611a2c8dca56e4ae270514f5e45861cd96d3f687dd7c1dcf36b8321d",
           "path": "README.it.md"
         },
         {
-          "hash": "ad9d6dc517d6de188839d242b681b5be3ed170b5c03823de7feb3ee7776d2966",
+          "hash": "ba6574b9b1da65f2a637559b3e684e777d8d17c155f57187a143c936d995813b",
           "path": "README.ja.md"
         },
         {
-          "hash": "c718807f1f4193c1fb362ac01d18b64c39d5812be4c2fc2dab94f6154340e9fa",
+          "hash": "a5790e77d95e9451fe1e576669f1400a7642059d93cc75dd3189987d521a3d4a",
           "path": "README.md"
         },
         {
-          "hash": "506a6cbc7f6dc55e3f067e12befa86853049884fbe4477c3253b5b90bb871112",
+          "hash": "b2d1302ebfda0392132db34874149ecfa2e279a7c50bfc69bd8a9e06458a17bb",
           "path": "README.pt-BR.md"
         },
         {
-          "hash": "604f4f0fa417d4c58d4a37fd2a5c3fd95c13c3a5416f8d961126a0a6db5e7528",
+          "hash": "ab6a5261da0a4f1d67cb87692812725b5984a53eb30656370b4690a2999dd7e9",
           "path": "README.zh.md"
         },
         {
@@ -3117,11 +5316,11 @@
           "path": "compose.yaml"
         },
         {
-          "hash": "102bbb6d96ffbf276a2d4fe1b0e4648cd2d466e28d02a73f9e592415ddc44ea0",
+          "hash": "f7f0a3515f01a6006238c197eaf3216eb7528bbe78a286ce98a61de35609b67f",
           "path": "pyproject.toml"
         },
         {
-          "hash": "e479e5c8a4d8e98c30530b677409ed35e039024473f4a582822b1bb8cd0de074",
+          "hash": "311e9ad439f212c43a24e17c95c2c4e38cb0b713ffe07c20edaab0cdbe3fa014",
           "path": "uv.lock"
         }
       ],
@@ -3176,14 +5375,66 @@
       "files": [
         {
           "hash": "f8b6c756d9001bcfb70b787ac2664e3597807b56df9870f9d9c11a77772117a7",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 2,
+              "names": [
+                {
+                  "name": "defineConfig"
+                }
+              ],
+              "purl": "pkg:npm/astro",
+              "specifier": "astro/config",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 3,
+              "names": [
+                {
+                  "name": "default"
+                }
+              ],
+              "purl": "pkg:npm/%40astrojs/starlight",
+              "specifier": "@astrojs/starlight",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 4,
+              "names": [
+                {
+                  "name": "default"
+                }
+              ],
+              "purl": "pkg:npm/%40tailwindcss/vite",
+              "specifier": "@tailwindcss/vite",
+              "typeOnly": false
+            }
+          ],
+          "packages": [
+            {
+              "manifest": "site/package.json",
+              "purl": "pkg:npm/%40astrojs/starlight"
+            },
+            {
+              "manifest": "site/package.json",
+              "purl": "pkg:npm/%40tailwindcss/vite"
+            },
+            {
+              "manifest": "site/package.json",
+              "purl": "pkg:npm/astro"
+            }
+          ],
           "path": "site/astro.config.mjs"
         },
         {
-          "hash": "79b129c7431d7b4b4357e93170145fa2edcf65f9b8cfb26f08da932e70f7db9e",
+          "hash": "212472a8e42518407de214f5b42e7b0d0ea9fa40e5cc7ac151f80da142c00914",
           "path": "site/package-lock.json"
         },
         {
-          "hash": "226793926caf039b4d9969d918e65ef05b03d139341d37bddbb5487dd1d4679b",
+          "hash": "8a7b10efa7ec3dfd40721ff7a1b18a771287f19dfbce5321da362da589d127b1",
           "path": "site/package.json"
         },
         {
@@ -3217,6 +5468,38 @@
         {
           "constantOnly": true,
           "hash": "ee756dfba4122d2acc94a39b2555d9f200fff56a87a8c0b10f9cd01df26a8b62",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 2,
+              "names": [
+                {
+                  "name": "docsLoader"
+                }
+              ],
+              "purl": "pkg:npm/%40astrojs/starlight",
+              "specifier": "@astrojs/starlight/loaders",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 3,
+              "names": [
+                {
+                  "name": "docsSchema"
+                }
+              ],
+              "purl": "pkg:npm/%40astrojs/starlight",
+              "specifier": "@astrojs/starlight/schema",
+              "typeOnly": false
+            }
+          ],
+          "packages": [
+            {
+              "manifest": "site/package.json",
+              "purl": "pkg:npm/%40astrojs/starlight"
+            }
+          ],
           "path": "site/src/content.config.ts"
         },
         {
@@ -3232,7 +5515,7 @@
           "path": "site/src/content/docs/handbook/docker.md"
         },
         {
-          "hash": "4d65c4f1f6aadc25297a67b095c65446387a66e96ddf0d083bcf0e3a20cb26fe",
+          "hash": "96b3a50ed52a77c217548431d1b27a366e1da6eab83b25fee19f4d0828ba36b9",
           "path": "site/src/content/docs/handbook/getting-started.md"
         },
         {
@@ -3264,6 +5547,80 @@
             }
           ],
           "hash": "f8190ef4a5ea119b49d367dc87cc0794a184a6fb39615920ae6d1a9445187d6b",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 4,
+              "names": [
+                {
+                  "name": "default"
+                }
+              ],
+              "purl": "pkg:npm/%40mcptoolshop/site-theme",
+              "specifier": "@mcptoolshop/site-theme/components/Hero.astro",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 5,
+              "names": [
+                {
+                  "name": "default"
+                }
+              ],
+              "purl": "pkg:npm/%40mcptoolshop/site-theme",
+              "specifier": "@mcptoolshop/site-theme/components/Section.astro",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 6,
+              "names": [
+                {
+                  "name": "default"
+                }
+              ],
+              "purl": "pkg:npm/%40mcptoolshop/site-theme",
+              "specifier": "@mcptoolshop/site-theme/components/FeatureGrid.astro",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 7,
+              "names": [
+                {
+                  "name": "default"
+                }
+              ],
+              "purl": "pkg:npm/%40mcptoolshop/site-theme",
+              "specifier": "@mcptoolshop/site-theme/components/DataTable.astro",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 8,
+              "names": [
+                {
+                  "name": "default"
+                }
+              ],
+              "purl": "pkg:npm/%40mcptoolshop/site-theme",
+              "specifier": "@mcptoolshop/site-theme/components/CodeCardGrid.astro",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 9,
+              "names": [
+                {
+                  "name": "default"
+                }
+              ],
+              "purl": "pkg:npm/%40mcptoolshop/site-theme",
+              "specifier": "@mcptoolshop/site-theme/components/ApiList.astro",
+              "typeOnly": false
+            }
+          ],
           "importOrder": [
             "site/src/styles/global.css",
             "site/src/components/BaseLayout.astro",
@@ -3274,11 +5631,38 @@
             "site/src/site-config.ts",
             "site/src/styles/global.css"
           ],
+          "packages": [
+            {
+              "manifest": "site/package.json",
+              "purl": "pkg:npm/%40mcptoolshop/site-theme"
+            }
+          ],
           "path": "site/src/pages/index.astro"
         },
         {
           "constantOnly": true,
           "hash": "23306c1cae1b5d939722d5327bea8b368687cc1ed6e7be23456c708880d39dcf",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 1,
+              "names": [
+                {
+                  "name": "SiteConfig",
+                  "type": true
+                }
+              ],
+              "purl": "pkg:npm/%40mcptoolshop/site-theme",
+              "specifier": "@mcptoolshop/site-theme",
+              "typeOnly": true
+            }
+          ],
+          "packages": [
+            {
+              "manifest": "site/package.json",
+              "purl": "pkg:npm/%40mcptoolshop/site-theme"
+            }
+          ],
           "path": "site/src/site-config.ts"
         },
         {
@@ -9947,7 +12331,7 @@
       "externals": 5,
       "files": [
         {
-          "hash": "b064afa4d6bf37c6bc3082dc11e99b760ccc349e994fcbd38096574320308c13",
+          "hash": "930b3600f5a8c67dc31b632a88d03440ef6980a50bf9e202af4a9f1ac406ce0d",
           "importsFiles": [
             "sov_daemon/lifecycle.py"
           ],
@@ -13834,6 +16218,7 @@
             "sov_engine/io_utils.py"
           ],
           "path": "tests/test_active_game_resolution.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -13854,6 +16239,7 @@
             "sov_transport/xrpl.py"
           ],
           "path": "tests/test_anchor_batch.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -13885,6 +16271,7 @@
             "sov_transport/xrpl_internals.py"
           ],
           "path": "tests/test_anchor_cli.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -13900,7 +16287,8 @@
           "names": [
             "sov_cli/main.py"
           ],
-          "path": "tests/test_anchor_contract.py"
+          "path": "tests/test_anchor_contract.py",
+          "pytestStyle": true
         },
         {
           "exports": [
@@ -13924,6 +16312,7 @@
             "sov_transport/xrpl_internals.py"
           ],
           "path": "tests/test_anchors_json_shape.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -13952,6 +16341,7 @@
             "sov_engine/io_utils.py"
           ],
           "path": "tests/test_backend_amend_wave6.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -13975,7 +16365,8 @@
             "sov_cli/errors.py",
             "sov_cli/main.py"
           ],
-          "path": "tests/test_backtick_rendering.py"
+          "path": "tests/test_backtick_rendering.py",
+          "pytestStyle": true
         },
         {
           "exports": [
@@ -13998,6 +16389,7 @@
             "sov_transport/xrpl_internals.py"
           ],
           "path": "tests/test_bridge_amend_wave11.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -14027,6 +16419,7 @@
             "sov_transport/xrpl.py"
           ],
           "path": "tests/test_cli_amend_wave9.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -14045,7 +16438,8 @@
             "sov_cli/__init__.py",
             "sov_cli/main.py"
           ],
-          "path": "tests/test_cli_empty_states.py"
+          "path": "tests/test_cli_empty_states.py",
+          "pytestStyle": true
         },
         {
           "exports": [
@@ -14171,6 +16565,7 @@
             "sov_engine/serialize.py"
           ],
           "path": "tests/test_cli_endgame_commands.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -14293,6 +16688,7 @@
             "sov_engine/rules/town_hall.py"
           ],
           "path": "tests/test_cli_gameplay_commands.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -14304,6 +16700,7 @@
             "sov_cli/main.py"
           ],
           "path": "tests/test_cli_help_no_placeholders.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -14349,6 +16746,7 @@
             "sov_engine/serialize.py"
           ],
           "path": "tests/test_cli_integration.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -14503,6 +16901,7 @@
             "sov_transport/xrpl.py"
           ],
           "path": "tests/test_cli_ops_commands.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -14529,7 +16928,8 @@
           "names": [
             "sov_daemon/server.py"
           ],
-          "path": "tests/test_daemon_amend_wave11.py"
+          "path": "tests/test_daemon_amend_wave11.py",
+          "pytestStyle": true
         },
         {
           "exports": [
@@ -14570,6 +16970,7 @@
             "sov_transport/xrpl_async.py"
           ],
           "path": "tests/test_daemon_amend_wave7.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -14619,6 +17020,7 @@
             "app/src/types/daemon.ts"
           ],
           "path": "tests/test_daemon_amend_wave9.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -14635,6 +17037,7 @@
             "sov_daemon/server.py"
           ],
           "path": "tests/test_daemon_auth.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -14649,6 +17052,7 @@
             "sov_daemon/lifecycle.py"
           ],
           "path": "tests/test_daemon_container_host.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -14663,6 +17067,7 @@
             "sov_daemon/server.py"
           ],
           "path": "tests/test_daemon_cors.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -14695,6 +17100,7 @@
             "sov_engine/proof.py"
           ],
           "path": "tests/test_daemon_endpoints.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -14728,6 +17134,7 @@
             "tests/test_cli_integration.py"
           ],
           "path": "tests/test_daemon_lifecycle.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -14806,6 +17213,7 @@
             "sov_daemon/log_fields.py"
           ],
           "path": "tests/test_daemon_lifecycle_coverage.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -14823,6 +17231,7 @@
             "sov_daemon/server.py"
           ],
           "path": "tests/test_daemon_readonly.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -14838,6 +17247,7 @@
             "sov_transport/xrpl_internals.py"
           ],
           "path": "tests/test_daemon_seed_leak.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -14956,6 +17366,7 @@
             "sov_transport/xrpl_internals.py"
           ],
           "path": "tests/test_daemon_server_coverage.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -14978,6 +17389,7 @@
             "sov_daemon/server.py"
           ],
           "path": "tests/test_daemon_sse.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -15003,6 +17415,7 @@
             "app/src/types/daemon.ts"
           ],
           "path": "tests/test_daemon_types_ts_in_sync.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -15029,6 +17442,7 @@
             "sov_transport/base.py"
           ],
           "path": "tests/test_daemon_verify_endpoint.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -15047,6 +17461,7 @@
             "tests/test_daemon_endpoints.py"
           ],
           "path": "tests/test_daemon_wallet_file.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -15066,7 +17481,8 @@
             "sov_engine/models.py",
             "sov_engine/rules/campfire.py"
           ],
-          "path": "tests/test_deals.py"
+          "path": "tests/test_deals.py",
+          "pytestStyle": true
         },
         {
           "exports": [
@@ -15089,7 +17505,8 @@
             "sov_cli/__init__.py",
             "sov_cli/main.py"
           ],
-          "path": "tests/test_doctor_summary.py"
+          "path": "tests/test_doctor_summary.py",
+          "pytestStyle": true
         },
         {
           "exports": [
@@ -15160,6 +17577,7 @@
             "sov_engine/rules/campfire.py"
           ],
           "path": "tests/test_engine.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -15172,6 +17590,7 @@
             "sov_cli/errors.py"
           ],
           "path": "tests/test_error_hints_have_commands.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -15202,7 +17621,8 @@
           "importsFiles": [
             "sov_cli/errors.py"
           ],
-          "path": "tests/test_errors.py"
+          "path": "tests/test_errors.py",
+          "pytestStyle": true
         },
         {
           "exports": [
@@ -15216,6 +17636,7 @@
             "sov_cli/errors.py"
           ],
           "path": "tests/test_errors_hint_backticks.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -15227,7 +17648,8 @@
           "names": [
             "sov_cli/errors.py"
           ],
-          "path": "tests/test_errors_registry_no_inline_codes.py"
+          "path": "tests/test_errors_registry_no_inline_codes.py",
+          "pytestStyle": true
         },
         {
           "exports": [
@@ -15244,6 +17666,7 @@
             "sov_transport/xrpl_testnet.py"
           ],
           "path": "tests/test_fund_dev_wallet.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -15257,7 +17680,8 @@
             "sov_engine/io_utils.py",
             "tests/test_anchor_cli.py"
           ],
-          "path": "tests/test_game_end_final_hash.py"
+          "path": "tests/test_game_end_final_hash.py",
+          "pytestStyle": true
         },
         {
           "exports": [
@@ -15269,6 +17693,7 @@
             "sov_engine/models.py"
           ],
           "path": "tests/test_game_types_ts_in_sync.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -15288,6 +17713,7 @@
             "sov_engine/serialize.py"
           ],
           "path": "tests/test_load_proof_errors.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -15317,6 +17743,7 @@
             "sov_engine/serialize.py"
           ],
           "path": "tests/test_log_contracts.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -15348,7 +17775,8 @@
             "sov_engine/rules/market_day.py",
             "sov_engine/serialize.py"
           ],
-          "path": "tests/test_market_day.py"
+          "path": "tests/test_market_day.py",
+          "pytestStyle": true
         },
         {
           "exports": [
@@ -15363,7 +17791,8 @@
           "importsFiles": [
             "sov_engine/models.py"
           ],
-          "path": "tests/test_models.py"
+          "path": "tests/test_models.py",
+          "pytestStyle": true
         },
         {
           "exports": [
@@ -15395,6 +17824,7 @@
             "sov_engine/io_utils.py"
           ],
           "path": "tests/test_multi_save.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -15440,7 +17870,7 @@
             "test_verify_reports_a_reset_anchor_with_exit_3",
             "test_which_proofs_an_announced_reset_covers"
           ],
-          "hash": "4930347a24d016aec7b5048ea116569079cf8390c6255cfff8d24e45056f18ca",
+          "hash": "7e487d161f3c929cf975f266605346b51d73dbdee094f315ad6fdc0730793513",
           "importOrder": [
             "sov_cli/errors.py",
             "sov_cli/main.py",
@@ -15466,6 +17896,7 @@
             "tests/test_transport_coverage.py"
           ],
           "path": "tests/test_network_reset_verdict.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -15473,7 +17904,8 @@
             "test_npm_launcher_version_matches_pyproject"
           ],
           "hash": "6bdddd9ecedbda25cd9336806aa8fde0d93f6a07bbb24c36435529cf4e153766",
-          "path": "tests/test_npm_launcher_in_sync.py"
+          "path": "tests/test_npm_launcher_in_sync.py",
+          "pytestStyle": true
         },
         {
           "exports": [
@@ -15493,6 +17925,7 @@
             "sov_engine/io_utils.py"
           ],
           "path": "tests/test_pending_anchors.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -15596,6 +18029,7 @@
             "sov_transport/xrpl_internals.py"
           ],
           "path": "tests/test_persistence_coverage.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -15621,6 +18055,7 @@
             "sov_transport/xrpl_internals.py"
           ],
           "path": "tests/test_proof_anchor_status.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -15657,6 +18092,7 @@
             "sov_engine/serialize.py"
           ],
           "path": "tests/test_proofs.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -15664,7 +18100,8 @@
             "test_linux_bundles_deb_and_appimage"
           ],
           "hash": "c0824a093aa4fb3ede980025229c248c9a4277182300f5e45248dcce75d6ba36",
-          "path": "tests/test_publish_linux_bundles.py"
+          "path": "tests/test_publish_linux_bundles.py",
+          "pytestStyle": true
         },
         {
           "exports": [
@@ -15677,6 +18114,7 @@
             "sov_cli/main.py"
           ],
           "path": "tests/test_readme_examples.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -15702,7 +18140,7 @@
             "test_rounds_sharing_one_transaction_ask_the_ledger_once",
             "test_the_help_and_the_reset_hint_name_the_command"
           ],
-          "hash": "bda121ab29c5c7ccc75c16dba8d31feefe0eb2b0c109afe70ebd9f223ccc1e5c",
+          "hash": "36ba7e012ad76601a9aee27fd3f93981debac2091754139e6705b967be0ceb97",
           "importOrder": [
             "sov_cli/errors.py",
             "sov_cli/main.py",
@@ -15724,6 +18162,7 @@
             "tests/test_cli_ops_commands.py"
           ],
           "path": "tests/test_reanchor_cli.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -15824,6 +18263,7 @@
             "sov_engine/rules/treaty_table.py"
           ],
           "path": "tests/test_rules_coverage.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -15840,6 +18280,7 @@
             "sov_engine/schemas.py"
           ],
           "path": "tests/test_schema_reader.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -15854,6 +18295,7 @@
             "sov_engine/schemas.py"
           ],
           "path": "tests/test_schema_version_error_has_hint.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -15869,6 +18311,7 @@
             "sov_cli/main.py"
           ],
           "path": "tests/test_share_codes.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -15884,6 +18327,7 @@
             "sov_engine/io_utils.py"
           ],
           "path": "tests/test_sov_games_cli.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -15899,7 +18343,8 @@
           "importsFiles": [
             "sov_cli/main.py"
           ],
-          "path": "tests/test_sov_play_alias.py"
+          "path": "tests/test_sov_play_alias.py",
+          "pytestStyle": true
         },
         {
           "exports": [
@@ -15916,6 +18361,7 @@
             "sov_engine/io_utils.py"
           ],
           "path": "tests/test_sov_resume_cli.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -15930,7 +18376,8 @@
             "sov_engine/hashing.py",
             "sov_engine/io_utils.py"
           ],
-          "path": "tests/test_sov_undo.py"
+          "path": "tests/test_sov_undo.py",
+          "pytestStyle": true
         },
         {
           "exports": [
@@ -15941,7 +18388,22 @@
             "test_updater_plugin_is_the_only_new_native_updater_dep"
           ],
           "hash": "b549c78b4a8ef268846a0d616b5935a8a0e9bdac5402a2fb75405b03390c770e",
-          "path": "tests/test_tauri_updater_secrets.py"
+          "path": "tests/test_tauri_updater_secrets.py",
+          "pytestStyle": true
+        },
+        {
+          "exports": [
+            "mismatches",
+            "pairs",
+            "test_plugins_are_paired_and_unpaired_crates_are_skipped",
+            "test_tauri_crates_and_npm_packages_share_major_minor",
+            "test_the_comparison",
+            "test_the_core_pair_is_checked"
+          ],
+          "hash": "2241776e36cd04472989275e4c63728e4a2ca44683dce1d8125dec5b31ce8a9d",
+          "path": "tests/test_tauri_versions_in_step.py",
+          "pytestStyle": true,
+          "testFramework": "pytest"
         },
         {
           "exports": [
@@ -15983,7 +18445,8 @@
             "sov_engine/rules/town_hall.py",
             "sov_engine/serialize.py"
           ],
-          "path": "tests/test_town_hall.py"
+          "path": "tests/test_town_hall.py",
+          "pytestStyle": true
         },
         {
           "exports": [
@@ -15994,7 +18457,8 @@
           "importsFiles": [
             "sov_transport/null.py"
           ],
-          "path": "tests/test_transport.py"
+          "path": "tests/test_transport.py",
+          "pytestStyle": true
         },
         {
           "exports": [
@@ -16083,6 +18547,7 @@
             "sov_transport/xrpl_internals.py"
           ],
           "path": "tests/test_transport_coverage.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -16116,7 +18581,8 @@
             "sov_engine/rules/treaty_table.py",
             "sov_engine/serialize.py"
           ],
-          "path": "tests/test_treaty_table.py"
+          "path": "tests/test_treaty_table.py",
+          "pytestStyle": true
         },
         {
           "exports": [
@@ -16137,6 +18603,7 @@
             "sov_engine/io_utils.py"
           ],
           "path": "tests/test_v1_migration.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -16152,6 +18619,7 @@
             "sov_engine/io_utils.py"
           ],
           "path": "tests/test_validate_game_id.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -16167,6 +18635,7 @@
             "sov_cli/main.py"
           ],
           "path": "tests/test_version.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -16178,6 +18647,7 @@
             "sov_cli/main.py"
           ],
           "path": "tests/test_version_frozen_fallback.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -16194,7 +18664,8 @@
           "names": [
             "sov_cli/errors.py"
           ],
-          "path": "tests/test_version_in_sync.py"
+          "path": "tests/test_version_in_sync.py",
+          "pytestStyle": true
         },
         {
           "exports": [
@@ -16217,7 +18688,8 @@
             "sov_engine/models.py",
             "sov_engine/rules/campfire.py"
           ],
-          "path": "tests/test_vouchers.py"
+          "path": "tests/test_vouchers.py",
+          "pytestStyle": true
         },
         {
           "exports": [
@@ -16233,6 +18705,7 @@
             "sov_engine/wallet_seed.py"
           ],
           "path": "tests/test_wallet_keychain.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -16271,6 +18744,7 @@
             "sov_transport/xrpl_internals.py"
           ],
           "path": "tests/test_xrpl_amend_regressions.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -16294,6 +18768,7 @@
             "sov_transport/xrpl_internals.py"
           ],
           "path": "tests/test_xrpl_async_integration.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -16335,6 +18810,7 @@
             "sov_transport/xrpl_internals.py"
           ],
           "path": "tests/test_xrpl_async_transport.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -16357,6 +18833,7 @@
             "sov_transport/xrpl_testnet.py"
           ],
           "path": "tests/test_xrpl_integration.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -16408,6 +18885,7 @@
             "sov_transport/xrpl_internals.py"
           ],
           "path": "tests/test_xrpl_internals.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -16447,6 +18925,7 @@
             "sov_transport/xrpl.py"
           ],
           "path": "tests/test_xrpl_transport.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -16474,6 +18953,7 @@
             "sov_transport/xrpl_testnet.py"
           ],
           "path": "tests/test_xrpl_transport_legacy.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         }
       ],
@@ -16912,7 +19392,7 @@
         {
           "boundary": "tests",
           "depth": 0,
-          "files": 84
+          "files": 85
         }
       ],
       "readers": [],
@@ -17197,7 +19677,7 @@
       "tests": [
         {
           "config": "pyproject.toml",
-          "files": 84,
+          "files": 85,
           "job": "lint-and-test",
           "runner": "pytest",
           "step": "Run tests"
@@ -18631,10 +21111,10 @@
       "to": "sov_transport"
     }
   ],
-  "engine": "1.26.0",
+  "engine": "1.28.0",
   "generatedFrom": {
-    "commit": "fc1d04269cea3fee90a48b16bcc81cad29067e07",
-    "tracked": 429
+    "commit": "eb6c5e619b497a9cca5bfa7e078d53496a91150a",
+    "tracked": 482
   },
   "landings": [
     {
@@ -18813,6 +21293,18 @@
     {
       "readers": [
         {
+          "by": "tests/test_tauri_versions_in_step.py",
+          "call": "read_text",
+          "confidence": "ast",
+          "fromTests": true
+        }
+      ],
+      "target": "app/package-lock.json",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
           "by": "app/src/routes/Index.tsx",
           "call": "import",
           "confidence": "ast"
@@ -18847,6 +21339,12 @@
       "readers": [
         {
           "by": "tests/test_tauri_updater_secrets.py",
+          "call": "read_text",
+          "confidence": "ast",
+          "fromTests": true
+        },
+        {
+          "by": "tests/test_tauri_versions_in_step.py",
           "call": "read_text",
           "confidence": "ast",
           "fromTests": true
@@ -19837,10 +22335,291 @@
       "writers": []
     }
   ],
+  "manifests": [
+    {
+      "name": "sovereignty-app",
+      "path": "app/package.json",
+      "private": true,
+      "role": "installed",
+      "roleFrom": "door CI, job tauri-and-frontend, step Install frontend deps: npm ci in app",
+      "version": "2.4.1"
+    },
+    {
+      "name": "@mcptoolshop/sovereignty",
+      "path": "npm/package.json",
+      "role": "installed",
+      "roleFrom": "door npm launcher, job publish, step Install and test: npm ci in npm",
+      "version": "2.4.1"
+    },
+    {
+      "name": "site",
+      "path": "site/package.json",
+      "private": true,
+      "role": "installed",
+      "roleFrom": "door Deploy site to GitHub Pages, job build, step Install site dependencies: npm ci in site",
+      "version": "0.0.1"
+    }
+  ],
   "overlaps": [],
+  "packageDependencies": [
+    {
+      "field": "dependencies",
+      "kind": "registry",
+      "manifest": "app/package.json",
+      "name": "@tauri-apps/api",
+      "purl": "pkg:npm/%40tauri-apps/api",
+      "range": "^2.12.3",
+      "version": "2.12.3",
+      "versionFrom": "app/package-lock.json"
+    },
+    {
+      "field": "dependencies",
+      "kind": "registry",
+      "manifest": "app/package.json",
+      "name": "@tauri-apps/plugin-updater",
+      "purl": "pkg:npm/%40tauri-apps/plugin-updater",
+      "range": "^2.10.1",
+      "version": "2.10.1",
+      "versionFrom": "app/package-lock.json"
+    },
+    {
+      "field": "dependencies",
+      "kind": "registry",
+      "manifest": "app/package.json",
+      "name": "react",
+      "purl": "pkg:npm/react",
+      "range": "^19.2.8",
+      "version": "19.2.8",
+      "versionFrom": "app/package-lock.json"
+    },
+    {
+      "field": "dependencies",
+      "kind": "registry",
+      "manifest": "app/package.json",
+      "name": "react-dom",
+      "purl": "pkg:npm/react-dom",
+      "range": "^19.2.8",
+      "version": "19.2.8",
+      "versionFrom": "app/package-lock.json"
+    },
+    {
+      "field": "dependencies",
+      "kind": "registry",
+      "manifest": "app/package.json",
+      "name": "react-router-dom",
+      "purl": "pkg:npm/react-router-dom",
+      "range": "^7.18.5",
+      "version": "7.18.5",
+      "versionFrom": "app/package-lock.json"
+    },
+    {
+      "field": "devDependencies",
+      "kind": "registry",
+      "manifest": "app/package.json",
+      "name": "@biomejs/biome",
+      "purl": "pkg:npm/%40biomejs/biome",
+      "range": "^1.9.0",
+      "version": "1.9.4",
+      "versionFrom": "app/package-lock.json"
+    },
+    {
+      "field": "devDependencies",
+      "kind": "registry",
+      "manifest": "app/package.json",
+      "name": "@tauri-apps/cli",
+      "purl": "pkg:npm/%40tauri-apps/cli",
+      "range": "^2.11.4",
+      "version": "2.11.4",
+      "versionFrom": "app/package-lock.json"
+    },
+    {
+      "field": "devDependencies",
+      "kind": "registry",
+      "manifest": "app/package.json",
+      "name": "@testing-library/react",
+      "purl": "pkg:npm/%40testing-library/react",
+      "range": "^16.3.3",
+      "version": "16.3.3",
+      "versionFrom": "app/package-lock.json"
+    },
+    {
+      "field": "devDependencies",
+      "kind": "registry",
+      "manifest": "app/package.json",
+      "name": "@types/node",
+      "purl": "pkg:npm/%40types/node",
+      "range": "^24.19.2",
+      "version": "24.19.2",
+      "versionFrom": "app/package-lock.json"
+    },
+    {
+      "field": "devDependencies",
+      "kind": "registry",
+      "manifest": "app/package.json",
+      "name": "@types/react",
+      "purl": "pkg:npm/%40types/react",
+      "range": "^19.2.18",
+      "version": "19.2.18",
+      "versionFrom": "app/package-lock.json"
+    },
+    {
+      "field": "devDependencies",
+      "kind": "registry",
+      "manifest": "app/package.json",
+      "name": "@types/react-dom",
+      "purl": "pkg:npm/%40types/react-dom",
+      "range": "^19.2.7",
+      "version": "19.2.7",
+      "versionFrom": "app/package-lock.json"
+    },
+    {
+      "field": "devDependencies",
+      "kind": "registry",
+      "manifest": "app/package.json",
+      "name": "@vitejs/plugin-react",
+      "purl": "pkg:npm/%40vitejs/plugin-react",
+      "range": "^4.3.0",
+      "version": "4.7.0",
+      "versionFrom": "app/package-lock.json"
+    },
+    {
+      "field": "devDependencies",
+      "kind": "registry",
+      "manifest": "app/package.json",
+      "name": "@vitest/coverage-v8",
+      "purl": "pkg:npm/%40vitest/coverage-v8",
+      "range": "^5.1.0",
+      "version": "5.1.0",
+      "versionFrom": "app/package-lock.json"
+    },
+    {
+      "field": "devDependencies",
+      "kind": "registry",
+      "manifest": "app/package.json",
+      "name": "happy-dom",
+      "purl": "pkg:npm/happy-dom",
+      "range": "^21.0.4",
+      "version": "21.0.4",
+      "versionFrom": "app/package-lock.json"
+    },
+    {
+      "field": "devDependencies",
+      "kind": "registry",
+      "manifest": "app/package.json",
+      "name": "msw",
+      "purl": "pkg:npm/msw",
+      "range": "^2.15.0",
+      "version": "2.15.0",
+      "versionFrom": "app/package-lock.json"
+    },
+    {
+      "field": "devDependencies",
+      "kind": "registry",
+      "manifest": "app/package.json",
+      "name": "typescript",
+      "purl": "pkg:npm/typescript",
+      "range": "^5.7.0",
+      "version": "5.9.3",
+      "versionFrom": "app/package-lock.json"
+    },
+    {
+      "field": "devDependencies",
+      "kind": "registry",
+      "manifest": "app/package.json",
+      "name": "vite",
+      "purl": "pkg:npm/vite",
+      "range": "^6.0.0",
+      "version": "6.4.6",
+      "versionFrom": "app/package-lock.json"
+    },
+    {
+      "field": "devDependencies",
+      "kind": "registry",
+      "manifest": "app/package.json",
+      "name": "vitest",
+      "purl": "pkg:npm/vitest",
+      "range": "^5.1.0",
+      "version": "5.1.0",
+      "versionFrom": "app/package-lock.json"
+    },
+    {
+      "field": "dependencies",
+      "kind": "registry",
+      "manifest": "npm/package.json",
+      "name": "@mcptoolshop/npm-launcher",
+      "purl": "pkg:npm/%40mcptoolshop/npm-launcher",
+      "range": "^1.0.0",
+      "version": "1.1.1",
+      "versionFrom": "npm/package-lock.json"
+    },
+    {
+      "field": "dependencies",
+      "kind": "registry",
+      "manifest": "site/package.json",
+      "name": "@astrojs/starlight",
+      "purl": "pkg:npm/%40astrojs/starlight",
+      "range": "^0.42.10",
+      "version": "0.42.10",
+      "versionFrom": "site/package-lock.json"
+    },
+    {
+      "field": "dependencies",
+      "kind": "registry",
+      "manifest": "site/package.json",
+      "name": "@mcptoolshop/site-theme",
+      "purl": "pkg:npm/%40mcptoolshop/site-theme",
+      "range": "^2.2.0",
+      "version": "2.2.0",
+      "versionFrom": "site/package-lock.json"
+    },
+    {
+      "field": "dependencies",
+      "kind": "registry",
+      "manifest": "site/package.json",
+      "name": "@tailwindcss/vite",
+      "purl": "pkg:npm/%40tailwindcss/vite",
+      "range": "^4.2.4",
+      "version": "4.3.3",
+      "versionFrom": "site/package-lock.json"
+    },
+    {
+      "field": "dependencies",
+      "kind": "registry",
+      "manifest": "site/package.json",
+      "name": "astro",
+      "purl": "pkg:npm/astro",
+      "range": "^7.4.10",
+      "version": "7.4.10",
+      "versionFrom": "site/package-lock.json"
+    },
+    {
+      "field": "dependencies",
+      "kind": "registry",
+      "manifest": "site/package.json",
+      "name": "tailwindcss",
+      "purl": "pkg:npm/tailwindcss",
+      "range": "^4.2.4",
+      "version": "4.3.3",
+      "versionFrom": "site/package-lock.json"
+    }
+  ],
+  "packageFacts": 1,
+  "packagesPublished": [
+    {
+      "doors": [
+        "npm launcher"
+      ],
+      "how": "named by the publish",
+      "manifest": "npm/package.json",
+      "name": "@mcptoolshop/sovereignty",
+      "purl": "pkg:npm/%40mcptoolshop/sovereignty",
+      "repository": "https://github.com/mcp-tool-shop-org/sovereignty",
+      "version": "2.4.1"
+    }
+  ],
   "submodules": [],
   "symlinks": [],
-  "testFiles": 121,
+  "testFiles": 122,
   "unassigned": [],
   "unseen": [
     {

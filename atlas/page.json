@@ -98,30 +98,48 @@
   ],
   "changes": {
     "fileCounts": {
-      "added": 3,
-      "changed": 18,
+      "added": 53,
+      "assigned": 0,
+      "changed": 31,
       "moved": 0,
       "parts": 8,
-      "removed": 0
+      "removed": 0,
+      "unassigned": 0
     },
     "items": [
       {
+        "kind": "landing",
+        "sentence": "app/package-lock.json is now read by tests/test_tauri_versions_in_step.py.",
+        "subjects": [
+          "app/package-lock.json",
+          "tests/test_tauri_versions_in_step.py"
+        ]
+      },
+      {
+        "kind": "landing",
+        "sentence": "app/src-tauri/Cargo.lock is now also read by tests/test_tauri_versions_in_step.py.",
+        "subjects": [
+          "app/src-tauri/Cargo.lock",
+          "tests/test_tauri_versions_in_step.py"
+        ]
+      },
+      {
         "kind": "counts",
-        "sentence": "Nothing structural changed since 2026-11-12; 3 files added and 18 changed content.",
+        "sentence": "53 files added and 31 changed content, across 8 parts.",
         "subjects": []
       }
     ],
     "since": {
-      "commit": "e036125535b29ae968f6b6f29867083351918254",
-      "generatedAt": "2026-11-12T07:22:48.784Z"
+      "commit": "fc1d04269cea3fee90a48b16bcc81cad29067e07",
+      "generatedAt": "2026-11-13T16:13:01.413Z"
     },
-    "unchanged": true
+    "unchanged": false
   },
   "changesTogether": [
     {
       "a": "site/src/site-config.ts",
       "b": "sov_daemon/__init__.py",
-      "either": 9,
+      "either": 10,
       "partLabels": [
         "the site",
         "sov_daemon"
@@ -139,9 +157,9 @@
     "Window: 180 days; a pair counts from 3 shared commits, since 1 source file reaches 10 revisions; the floor rises to 10 when 25 do."
   ],
   "changesTogetherWithTests": 0,
-  "commit": "fc1d04269cea3fee90a48b16bcc81cad29067e07",
+  "commit": "eb6c5e619b497a9cca5bfa7e078d53496a91150a",
   "defaultBranch": "main",
-  "derived": "14 parts, mostly Python (124 files), TypeScript (61), JavaScript (21), CSS (19), Rust (6), shell (5), HTML (4) and Astro (2). Work enters through 8 doors; the busiest is CI, which reaches 11 parts. It publishes to PyPI, @mcptoolshop/sovereignty to npm, and a container image. It deploys a site to GitHub Pages. People run sov and sovereignty. People install the sov-tauri-shell desktop app.",
+  "derived": "14 parts, mostly Python (125 files), TypeScript (61), JavaScript (21), CSS (19), Rust (6), shell (5), HTML (4) and Astro (2). Work enters through 8 doors; the busiest is CI, which reaches 11 parts. It publishes to PyPI, @mcptoolshop/sovereignty to npm, and a container image. It deploys a site to GitHub Pages. People run sov and sovereignty. People install the sov-tauri-shell desktop app.",
   "doors": [
     {
       "checks": [],
@@ -188,7 +206,7 @@
             "app/src/",
             "app/vite.config.ts"
           ],
-          "runsMore": 148,
+          "runsMore": 149,
           "when": "except on a schedule"
         }
       ],
@@ -250,7 +268,7 @@
         {
           "boundary": "tests",
           "depth": 0,
-          "files": 84
+          "files": 85
         }
       ],
       "runs": [],
@@ -610,7 +628,7 @@
       "to": "sov_transport"
     }
   ],
-  "engine": "1.26.0",
+  "engine": "1.28.0",
   "generated": [
     {
       "place": "assets/print/source/print-bundle.js",
@@ -619,7 +637,7 @@
       ]
     }
   ],
-  "generatedAt": "2026-11-13T16:13:01.413Z",
+  "generatedAt": "2026-12-05T18:42:10.562Z",
   "limits": [
     "37 import sites name a declared dependency that shares its name with a local module (xrpl); they are read as the dependency, which is not in this repository.",
     "3 imports could not be resolved: `assets/print/source/render.mjs` imports `puppeteer-core`, which is not declared; `assets/print/source/vendor/react-dom.production.min.js` imports `react`, which is not declared; `sov_cli/main.py` imports a path built at run time.",
@@ -670,7 +688,7 @@
   ],
   "summary": null,
   "summaryFrom": null,
-  "testFiles": 121,
+  "testFiles": 122,
   "testedBy": {
     "app": 32,
     "assets": 0,

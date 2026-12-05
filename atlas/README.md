@@ -1,18 +1,20 @@
 # sovereignty: how it works
 
-Mapped at 2026-11-13 from commit fc1d042 by Atlas 1.26.0.
+Mapped at 2026-12-05 from commit eb6c5e6 by Atlas 1.28.0.
 
 ## What this is
 
-14 parts, mostly Python (124 files), TypeScript (61), JavaScript (21), CSS (19), Rust (6), shell (5), HTML (4) and Astro (2). Work enters through 8 doors; the busiest is CI, which reaches 11 parts. It publishes to PyPI, @mcptoolshop/sovereignty to npm, and a container image. It deploys a site to GitHub Pages. People run sov and sovereignty. People install the sov-tauri-shell desktop app.
+14 parts, mostly Python (125 files), TypeScript (61), JavaScript (21), CSS (19), Rust (6), shell (5), HTML (4) and Astro (2). Work enters through 8 doors; the busiest is CI, which reaches 11 parts. It publishes to PyPI, @mcptoolshop/sovereignty to npm, and a container image. It deploys a site to GitHub Pages. People run sov and sovereignty. People install the sov-tauri-shell desktop app.
 
-## What changed since 2026-11-12 (e036125)
+## What changed since 2026-11-13 (fc1d042)
 
-Nothing structural changed since 2026-11-12; 3 files added and 18 changed content.
+- app/package-lock.json is now read by tests/test_tauri_versions_in_step.py.
+- app/src-tauri/Cargo.lock is now also read by tests/test_tauri_versions_in_step.py.
+- 53 files added and 31 changed content, across 8 parts.
 
 ## What comes in
 
-1. **CI.** On a pull request; on a push touching 12 paths; on a schedule (`0 14 * * *`); or by hand. On a schedule or by hand, it runs sov_daemon/__init__.py. Except on a schedule, it runs .github/scripts/check-publish-yml.py, scripts/check-theme-tokens.sh, scripts/check-voice.sh and 148 more; checks .pip-audit-ignore, sov_cli/, sov_daemon/ and 30 more.
+1. **CI.** On a pull request; on a push touching 12 paths; on a schedule (`0 14 * * *`); or by hand. On a schedule or by hand, it runs sov_daemon/__init__.py. Except on a schedule, it runs .github/scripts/check-publish-yml.py, scripts/check-theme-tokens.sh, scripts/check-voice.sh and 149 more; checks .pip-audit-ignore, sov_cli/, sov_daemon/ and 30 more.
 2. **Container image.** When a release is published; or by hand. Runs docker/entrypoint.sh, sov_cli/main.py and sov_daemon/__main__.py; checks sov_cli/, sov_daemon/, sov_engine/ and 8 more; packs LICENSE, README.md, docker/healthcheck.py and 1 more into an image.
 3. **Release.** When a release is published; or by hand. Runs .github/scripts/generate-latest-json.py, .github/scripts/stage-tauri-artifacts.sh, app/src-tauri/build.rs and 59 more; builds sov_cli/__main__.py and app/src-tauri/src/main.rs; checks sov_cli/, sov_daemon/, sov_engine/ and 9 more.
 4. **Deploy site to GitHub Pages.** On a pull request touching 2 paths; on a push to main touching 2 paths; or by hand. Runs site/astro.config.mjs and site/src/.
@@ -24,7 +26,7 @@ Nothing structural changed since 2026-11-12; 3 files added and 18 changed conten
 ## What happens through CI
 
 1. On a schedule or by hand, it runs sov_daemon/__init__.py.
-2. Except on a schedule, it runs .github/scripts/check-publish-yml.py, scripts/check-theme-tokens.sh, scripts/check-voice.sh and 148 more; checks .pip-audit-ignore, sov_cli/, sov_daemon/ and 30 more.
+2. Except on a schedule, it runs .github/scripts/check-publish-yml.py, scripts/check-theme-tokens.sh, scripts/check-voice.sh and 149 more; checks .pip-audit-ignore, sov_cli/, sov_daemon/ and 30 more.
 3. It writes to app/src-tauri/gen/schemas, which is not tracked.
 4. It uploads coverage to Codecov.
 5. It scans for secrets with TruffleHog.
@@ -64,7 +66,7 @@ scripts holds only shell files, which this map does not read, so what uses it ca
 
 ## What tends to change together
 
-- **site/src/site-config.ts** and **sov_daemon/__init__.py** changed together in 6 of 9 commits, though neither part imports the other.
+- **site/src/site-config.ts** and **sov_daemon/__init__.py** changed together in 6 of 10 commits, though neither part imports the other.
 
 Confidence is low: fewer than 25 source files reach 10 revisions in the window.
 
