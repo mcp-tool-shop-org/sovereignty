@@ -296,6 +296,18 @@ def test_the_reset_error_says_it_cannot_be_checked_and_is_not_a_pass() -> None:
 # ── sov verify --tx ───────────────────────────────────────────────────
 
 
+def _make_pre_reset_proof(cwd: Path) -> Path:
+    """Create a valid round proof stamped before the 2026-11-25 reset."""
+
+    class _FixedDatetime(datetime):
+        @classmethod
+        def now(cls, tz: Any = None) -> datetime:
+            return BEFORE_RESET
+
+    with patch("sov_engine.hashing.datetime", _FixedDatetime):
+        return _make_proof(cwd)
+
+
 def _not_found_factory(*, exists: bool | None) -> MagicMock:
     factory = _transport_factory()
     transport = factory.return_value
@@ -305,7 +317,7 @@ def _not_found_factory(*, exists: bool | None) -> MagicMock:
 
 
 def test_verify_reports_a_reset_anchor_with_exit_3(cwd: Path, after_reset: None) -> None:
-    proof = _make_proof(cwd)
+    proof = _make_pre_reset_proof(cwd)
     factory = _not_found_factory(exists=False)
     with patch("sov_transport.xrpl.XRPLTransport", factory):
         result = runner.invoke(app, ["verify", str(proof), "--tx", "TXOLD"])
@@ -322,7 +334,7 @@ def test_verify_reports_a_reset_anchor_with_exit_3(cwd: Path, after_reset: None)
 
 
 def test_verify_on_devnet_names_devnet(cwd: Path, after_reset: None) -> None:
-    proof = _make_proof(cwd)
+    proof = _make_pre_reset_proof(cwd)
     with patch("sov_transport.xrpl.XRPLTransport", _not_found_factory(exists=False)):
         result = runner.invoke(app, ["verify", str(proof), "--tx", "TXOLD", "--network", "devnet"])
     assert result.exit_code == 3, result.output
@@ -333,7 +345,7 @@ def test_verify_on_devnet_names_devnet(cwd: Path, after_reset: None) -> None:
 def test_verify_keeps_the_mismatch_when_the_tx_is_there_or_unknown(
     cwd: Path, after_reset: None, exists: bool | None
 ) -> None:
-    proof = _make_proof(cwd)
+    proof = _make_pre_reset_proof(cwd)
     with patch("sov_transport.xrpl.XRPLTransport", _not_found_factory(exists=exists)):
         result = runner.invoke(app, ["verify", str(proof), "--tx", "TXNEW"])
     assert result.exit_code == 1
@@ -341,8 +353,11 @@ def test_verify_keeps_the_mismatch_when_the_tx_is_there_or_unknown(
     assert "Anchor mismatch" in out and "can no longer be checked" not in out
 
 
-def test_verify_before_the_reset_is_a_mismatch_as_it_always_was(cwd: Path) -> None:
-    proof = _make_proof(cwd)
+def test_verify_before_the_reset_is_a_mismatch_as_it_always_was(
+    cwd: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setattr("sov_transport.resets._now", lambda: BEFORE_RESET)
+    proof = _make_pre_reset_proof(cwd)
     factory = _not_found_factory(exists=False)
     with patch("sov_transport.xrpl.XRPLTransport", factory):
         result = runner.invoke(app, ["verify", str(proof), "--tx", "TXOLD"])
@@ -352,7 +367,7 @@ def test_verify_before_the_reset_is_a_mismatch_as_it_always_was(cwd: Path) -> No
 
 
 def test_verify_on_mainnet_is_never_a_reset(cwd: Path, after_reset: None) -> None:
-    proof = _make_proof(cwd)
+    proof = _make_pre_reset_proof(cwd)
     with patch("sov_transport.xrpl.XRPLTransport", _not_found_factory(exists=False)):
         result = runner.invoke(app, ["verify", str(proof), "--tx", "TXOLD", "--network", "mainnet"])
     assert result.exit_code == 1
