@@ -1,6 +1,7 @@
 # Only the Python package sources and build metadata enter the image.
 *
 !pyproject.toml
+!uv.lock
 !README.md
 !LICENSE
 !sov_engine/

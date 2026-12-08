@@ -123,7 +123,7 @@ def _load_proof(proof_path: Path) -> dict[str, Any]:
     try:
         text = proof_path.read_text(encoding="utf-8")
         proof = json.loads(text)
-    except (OSError, json.JSONDecodeError) as exc:
+    except (OSError, UnicodeDecodeError, json.JSONDecodeError) as exc:
         raise ProofFormatError(
             f"Could not read proof file {rendered_path}: {type(exc).__name__}: {exc}. "
             f"Regenerate with `sov end-round` from the original save, "
@@ -222,7 +222,7 @@ def _read_anchors(game_id: str) -> dict[str, str]:
     try:
         raw = path.read_text(encoding="utf-8")
         data = json.loads(raw)
-    except (OSError, json.JSONDecodeError) as exc:
+    except (OSError, UnicodeDecodeError, json.JSONDecodeError) as exc:
         logger.warning(
             "anchors.read.malformed path=%s exc=%s detail=%s "
             "(treating as empty; proof_anchor_status will degrade to MISSING)",
@@ -361,7 +361,7 @@ def read_anchors_file(path: Path) -> dict[str, str]:
         return {}
     try:
         data = json.loads(path.read_text(encoding="utf-8"))
-    except (OSError, json.JSONDecodeError):
+    except (OSError, UnicodeDecodeError, json.JSONDecodeError):
         return {}
     if not isinstance(data, dict):
         return {}

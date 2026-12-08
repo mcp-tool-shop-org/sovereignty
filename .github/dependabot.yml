@@ -1,89 +1,85 @@
-# Dependabot config: keep SHA-pinned third-party Actions and runtime/dev
-# dependencies fresh across pip, github-actions, site npm, app npm, and
-# the Tauri cargo crate (W4CIDOCS-002 / F-d7957259).
+# Dependabot config: keep dependency-update-tool visibility across all
+# ecosystems while suppressing routine automated PR spam
+# (`open-pull-requests-limit: 0`; Dependabot security alerts remain active).
 version: 2
 updates:
   - package-ecosystem: "github-actions"
     directory: "/"
     schedule:
       interval: "monthly"
-    open-pull-requests-limit: 3
+    open-pull-requests-limit: 0
     commit-message:
       prefix: "ci"
     labels:
       - "dependencies"
       - "github-actions"
 
-  # Python project (pyproject.toml + uv.lock at repo root). Dependabot's pip
-  # ecosystem reads pyproject.toml; uv-managed lock updates land via the
-  # locked spec adjustment + `uv sync --frozen` in CI.
+  # Python project (pyproject.toml + uv.lock at repo root).
   - package-ecosystem: "pip"
     directory: "/"
     schedule:
       interval: "monthly"
-    open-pull-requests-limit: 3
+    open-pull-requests-limit: 0
     commit-message:
       prefix: "deps"
     labels:
       - "dependencies"
       - "python"
-    # Group dev-only bumps so we can auto-merge low-risk dev-tool churn
-    # in a future Stage B-2 pass without burying runtime upgrades.
-    groups:
-      dev-dependencies:
-        dependency-type: "development"
-        # Majors get a PR each (2026-11-14): grouped majors made #98, five
-        # breaking upgrades in one PR that could only be closed.
-        update-types:
-          - "minor"
-          - "patch"
+
+  # Container base images in root Dockerfile.
+  - package-ecosystem: "docker"
+    directory: "/"
+    schedule:
+      interval: "monthly"
+    open-pull-requests-limit: 0
+    commit-message:
+      prefix: "deps"
+    labels:
+      - "dependencies"
+      - "docker"
 
   # Astro/Starlight handbook site lives under /site with its own package.json.
   - package-ecosystem: "npm"
     directory: "/site"
     schedule:
       interval: "monthly"
-    open-pull-requests-limit: 3
+    open-pull-requests-limit: 0
     commit-message:
       prefix: "deps"
     labels:
       - "dependencies"
       - "javascript"
-    groups:
-      dev-dependencies:
-        dependency-type: "development"
-        # Majors get a PR each (2026-11-14): grouped majors made #98, five
-        # breaking upgrades in one PR that could only be closed.
-        update-types:
-          - "minor"
-          - "patch"
 
   # Desktop app (React 19 + Vite 6 + @tauri-apps/*) lives under /app.
   - package-ecosystem: "npm"
     directory: "/app"
     schedule:
       interval: "monthly"
-    open-pull-requests-limit: 3
+    open-pull-requests-limit: 0
     commit-message:
       prefix: "deps"
     labels:
       - "dependencies"
       - "javascript"
-    groups:
-      dev-dependencies:
-        dependency-type: "development"
-        # Majors get a PR each (2026-11-14): grouped majors made #98, five
-        # breaking upgrades in one PR that could only be closed.
-        update-types:
-          - "minor"
-          - "patch"
+
+  # npx binary launcher package at /npm.
+  - package-ecosystem: "npm"
+    directory: "/npm"
+    schedule:
+      interval: "monthly"
+    open-pull-requests-limit: 0
+    commit-message:
+      prefix: "deps"
+    labels:
+      - "dependencies"
+      - "javascript"
 
   # Tauri shell crate at /app/src-tauri.
   - package-ecosystem: "cargo"
     directory: "/app/src-tauri"
     schedule:
       interval: "monthly"
-    open-pull-requests-limit: 3
+    open-pull-requests-limit: 0
     commit-message:
       prefix: "deps"
     labels:

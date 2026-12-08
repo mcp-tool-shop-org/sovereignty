@@ -29,7 +29,7 @@
           "path": ".github/PULL_REQUEST_TEMPLATE.md"
         },
         {
-          "hash": "0490693e6422f21f7775f783a5c2380aceb67bb1a8079b4454306199a8e16f27",
+          "hash": "2d30b5a8fdedb28ddfc81c049351c8da986b503673c5983b5260718cd9e3cd07",
           "path": ".github/dependabot.yml"
         },
         {
@@ -60,8 +60,6 @@
           "sequences": []
         },
         {
-          "entry": "main",
-          "entryRule": 1,
           "exports": [
             "generate_latest_json",
             "main"
@@ -78,98 +76,35 @@
             }
           ],
           "hash": "76223c3d894b1300067bbaacbb1a88241857dbd6bf83d8b0ef06cde2a5fc421c",
-          "path": ".github/scripts/generate-latest-json.py",
-          "sequences": [
-            {
-              "calls": [
-                {
-                  "line": 14,
-                  "name": "read_text",
-                  "target": null
-                }
-              ],
-              "exported": false,
-              "invokedAtTopLevel": false,
-              "isDefaultExport": false,
-              "name": "_read_sig"
-            },
-            {
-              "calls": [
-                {
-                  "line": 34,
-                  "name": "removeprefix",
-                  "target": null
-                },
-                {
-                  "line": 14,
-                  "name": "read_text",
-                  "target": null,
-                  "via": "_read_sig"
-                },
-                {
-                  "branch": "not platforms",
-                  "line": 84,
-                  "name": "glob",
-                  "target": null
-                }
-              ],
-              "exported": true,
-              "invokedAtTopLevel": false,
-              "isDefaultExport": false,
-              "name": "generate_latest_json"
-            },
-            {
-              "calls": [
-                {
-                  "line": 34,
-                  "name": "removeprefix",
-                  "target": null,
-                  "via": "generate_latest_json"
-                },
-                {
-                  "line": 14,
-                  "name": "read_text",
-                  "target": null,
-                  "via": "_read_sig"
-                },
-                {
-                  "branch": "not platforms",
-                  "line": 84,
-                  "name": "glob",
-                  "target": null,
-                  "via": "generate_latest_json"
-                }
-              ],
-              "exported": true,
-              "invokedAtTopLevel": true,
-              "isDefaultExport": false,
-              "name": "main"
-            }
-          ]
+          "path": ".github/scripts/generate-latest-json.py"
         },
         {
           "hash": "d7d6344970844aa1a3bdc399aed357fd306271971071ec0cc6151152939d82dc",
           "path": ".github/scripts/stage-tauri-artifacts.sh"
         },
         {
-          "hash": "1e7de38432823753de428888e15636fb4b02a41921dd1c276ee4ae6a7dba0199",
+          "hash": "c9c076a15561115c68e912eea826c1a3159181e12e290add718664cb564b9917",
           "path": ".github/workflows/ci.yml"
         },
         {
-          "hash": "0941055c1517cdd0fd9746f090a3e224ec9d1390e1bb7c40dd6eb7492da259fd",
+          "hash": "012231ede7d84b2eaf664056d9c874946ef62b84908849b27273649b6821b220",
           "path": ".github/workflows/docker.yml"
         },
         {
-          "hash": "602ee1e972f08fc8419d04a07b36c576ed82b220454cc7346faddec66cec97ca",
+          "hash": "26a0f402a0751bab514e04e81394aaa3b896d23132795a63031648faa621d161",
           "path": ".github/workflows/pages.yml"
         },
         {
-          "hash": "a43fc2a20d7c254c70c5fd509b919183fb2a44f5ec7ba1b78cf51e4463d715ce",
+          "hash": "10de0c15664f55f532e69e06d5a474c27832dd11349577915980d379058cdae1",
           "path": ".github/workflows/publish.yml"
         },
         {
-          "hash": "a947150d1fff6a2caec0f4ac4fdbfe493cdc6814244bf4050ba545098cc3420a",
+          "hash": "dc97f8b485f47564925a67a2182f8f2c69bfac859efce87eed3c86d57ef88ba2",
           "path": ".github/workflows/release.yml"
+        },
+        {
+          "hash": "e3348d36f5c3e3fe4d1fadfa94b743d162f89929c6bc226c6dce8d4a85825474",
+          "path": ".github/workflows/scorecard.yml"
         }
       ],
       "globs": [
@@ -217,11 +152,11 @@
           "path": "app/index.html"
         },
         {
-          "hash": "3a56d1be33e2044f6d2aebe38100fab6fcd6ed436792126a6e48e363ef145b9b",
+          "hash": "2f0c82ed8e2a8851dcf9768c3f76a5fec2b98229b8987350eaa7e0f193540684",
           "path": "app/package-lock.json"
         },
         {
-          "hash": "6319b5776ab95e92a9cc6fcc09183b83c4fb2841d211d775ae54645830582eb0",
+          "hash": "f14e197783d2fa52ba5eb3bc558fc9d684395b073c5137135cace245d4a4e45a",
           "path": "app/package.json"
         },
         {
@@ -229,7 +164,7 @@
           "path": "app/src-tauri/.cargo/audit.toml"
         },
         {
-          "hash": "505149473d7a8cacd8b378b4f014ed17b59705b3cfa7cae90c84a3448ef0252d",
+          "hash": "8a20d7e46d7ee8df044ad8ce50184cc2817b72679d240db59e155084bc33d0bb",
           "path": "app/src-tauri/Cargo.lock"
         },
         {
@@ -452,6 +387,10 @@
         {
           "hash": "08c1d17d99c741986df9c2fc15d38f263f037e5a624109dd6ca66dbbd8b05ffd",
           "path": "app/src-tauri/icons/ios/AppIcon-83.5x83.5@2x.png"
+        },
+        {
+          "hash": "89d633b16cc63589f910b14c964a2abb5708cc8a20fb1586a061db600f0e6e0b",
+          "path": "app/src-tauri/osv-scanner.toml"
         },
         {
           "exports": [
@@ -5147,6 +5086,155 @@
       "dynamicSpawns": 0,
       "dynamicSpawnsInTests": 0,
       "dynamicWrites": 0,
+      "entryPoints": [],
+      "externals": 0,
+      "files": [
+        {
+          "hash": "b1e703b087e9c96e972ea18f3deab4c5017ae04d43db984a1ad542409301dd7b",
+          "path": "fuzz/corpus/auth_and_schemas/01_bearer_header.seed"
+        },
+        {
+          "hash": "d87071343d340ea9025b47899ab05f6f4c4c5a2baa5a74da811e3261fc6a0b1b",
+          "path": "fuzz/corpus/auth_and_schemas/02_wrong_scheme.seed"
+        },
+        {
+          "hash": "14f28c03a57d882331fe94f5e2afda9d2292d8c519997195fe420d23c7c598d8",
+          "path": "fuzz/corpus/auth_and_schemas/03_future_schema.seed"
+        },
+        {
+          "hash": "e7ac3d19aa5c1ed0218ee387df7f4c971b7530ee5b72f4d3247c986eb2cb0600",
+          "path": "fuzz/corpus/proof_and_hashing/01_minimal_envelope.seed"
+        },
+        {
+          "hash": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+          "path": "fuzz/corpus/proof_and_hashing/02_non_object_json.seed"
+        },
+        {
+          "hash": "fe517a9417511aff7a2da8bef19d62e1d3f2d7ca3ddbe9c21601cce9504b5d68",
+          "path": "fuzz/corpus/proof_and_hashing/03_anchors_wrapped.seed"
+        },
+        {
+          "hash": "c0bf2c4003fc865fc8a744124bc6d1e21051b3936b8237af0c0a5b1a3dd56050",
+          "path": "fuzz/corpus/share_codes_and_ids/01_valid_share_code.seed"
+        },
+        {
+          "hash": "d0a5104dfc8895509f17a36756966395d0ab037e90ffb74f5d641442f013c007",
+          "path": "fuzz/corpus/share_codes_and_ids/02_path_traversal.seed"
+        },
+        {
+          "hash": "0f949fb3c4f26792a259a658eb762e6656e104954c98b4ee0a3ea46add9b8e9c",
+          "path": "fuzz/corpus/share_codes_and_ids/03_overlong_game_id.seed"
+        },
+        {
+          "exports": [
+            "TestOneInput",
+            "check_auth_and_schemas"
+          ],
+          "failurePaths": [
+            {
+              "in": "_run_checks",
+              "kind": "except",
+              "line": 135
+            }
+          ],
+          "hash": "387e80f334cddd66f973f96675736b1b6cad6274e5fc8ebeb73ce4d350a22670",
+          "importsFiles": [
+            "fuzz/fuzz_common.py",
+            "sov_daemon/auth.py",
+            "sov_engine/schemas.py"
+          ],
+          "path": "fuzz/fuzz_auth_and_schemas.py"
+        },
+        {
+          "exports": [
+            "instrument",
+            "main"
+          ],
+          "failurePaths": [
+            {
+              "kind": "except",
+              "line": 38
+            }
+          ],
+          "hash": "db3b9a18481ba51cb6a0c1945d0d148a7d911b5bf59f76a143c71a83b0913eb2",
+          "path": "fuzz/fuzz_common.py"
+        },
+        {
+          "exports": [
+            "TestOneInput",
+            "check_proof_and_hashing"
+          ],
+          "failurePaths": [
+            {
+              "in": "_run_checks",
+              "kind": "except",
+              "line": 115
+            },
+            {
+              "in": "_run_checks",
+              "kind": "except",
+              "line": 122
+            }
+          ],
+          "hash": "614bf34319abb7df57138dd729651128714fc91ae8621ae4229729ae018d8dd5",
+          "importsFiles": [
+            "fuzz/fuzz_common.py",
+            "sov_cli/errors.py",
+            "sov_engine/hashing.py",
+            "sov_engine/proof.py",
+            "sov_engine/serialize.py"
+          ],
+          "path": "fuzz/fuzz_proof_and_hashing.py"
+        },
+        {
+          "exports": [
+            "TestOneInput",
+            "check_share_codes_and_ids"
+          ],
+          "failurePaths": [
+            {
+              "in": "check_share_codes_and_ids",
+              "kind": "except",
+              "line": 64
+            }
+          ],
+          "hash": "6058cfc34ca800ddb3a7b28c1b138cd3edc440b0e66a213361611fd78dfcd572",
+          "importsFiles": [
+            "fuzz/fuzz_common.py",
+            "sov_cli/main.py",
+            "sov_engine/io_utils.py"
+          ],
+          "path": "fuzz/fuzz_share_codes_and_ids.py"
+        }
+      ],
+      "globs": [
+        "fuzz/**"
+      ],
+      "importConfidence": "full",
+      "name": "fuzz",
+      "origin": "authored",
+      "outsidePlaces": [
+        {
+          "reads": 0,
+          "where": [
+            "caller"
+          ],
+          "writes": 7
+        }
+      ],
+      "outsideWrites": 7,
+      "role": "test",
+      "testRunners": [
+        "pytest"
+      ],
+      "testedBy": 1,
+      "unresolvedSites": 0
+    },
+    {
+      "dynamicReads": 0,
+      "dynamicSpawns": 0,
+      "dynamicSpawnsInTests": 0,
+      "dynamicWrites": 0,
       "entryPoints": [
         "npm/bin/sovereignty.js"
       ],
@@ -5224,7 +5312,7 @@
       "externals": 0,
       "files": [
         {
-          "hash": "1fa0c4a87ad051c199b134d76ebc0fbd9e255ff6ba1d4c9e18e5ba861ca9fe25",
+          "hash": "ed7fcac76b345b3249873502717278f2dedc40b9de3f7820ee549f7e4fcbae06",
           "path": ".dockerignore"
         },
         {
@@ -5236,7 +5324,7 @@
           "path": ".gitignore"
         },
         {
-          "hash": "f6b2bebf8d5efd999d71b061e376a8e929bea94482420384840f4b9e9e4ed0ff",
+          "hash": "1b448d6e9805ef79c42b1f78112c283af9fd4b750b78dfcfdd3128b8001fb3fa",
           "path": ".pip-audit-ignore"
         },
         {
@@ -5256,7 +5344,7 @@
           "path": "CONTRIBUTING.md"
         },
         {
-          "hash": "7de2cad5c397940221d0ed09772ac262101f93fd0885b079eef2276b7658dd93",
+          "hash": "1a2a387f53fb4357321f754271872152d1be6bfa407e69d3e9107993a9bbf975",
           "path": "Dockerfile"
         },
         {
@@ -5284,7 +5372,7 @@
           "path": "README.ja.md"
         },
         {
-          "hash": "a5790e77d95e9451fe1e576669f1400a7642059d93cc75dd3189987d521a3d4a",
+          "hash": "91a51b12c4c132ee15d1107d075e31164c4410cf65d7e36f8f03991750656931",
           "path": "README.md"
         },
         {
@@ -5316,11 +5404,11 @@
           "path": "compose.yaml"
         },
         {
-          "hash": "f7f0a3515f01a6006238c197eaf3216eb7528bbe78a286ce98a61de35609b67f",
+          "hash": "d12e5e7a73776b1744a8ec0e64c1a6b29c63a6878e56030e11f5f9f2d75689e1",
           "path": "pyproject.toml"
         },
         {
-          "hash": "311e9ad439f212c43a24e17c95c2c4e38cb0b713ffe07c20edaab0cdbe3fa014",
+          "hash": "ece2da56d1f29516635b79e1e8e0a20acb6a109a7ecbbb04c7e88c503dfc11de",
           "path": "uv.lock"
         }
       ],
@@ -5430,11 +5518,11 @@
           "path": "site/astro.config.mjs"
         },
         {
-          "hash": "212472a8e42518407de214f5b42e7b0d0ea9fa40e5cc7ac151f80da142c00914",
+          "hash": "5c6716409e52b8ad50f8cd941c2f8a3ac767b12dab3da3521859a61a1f5e4645",
           "path": "site/package-lock.json"
         },
         {
-          "hash": "8a7b10efa7ec3dfd40721ff7a1b18a771287f19dfbce5321da362da589d127b1",
+          "hash": "5ed2949a5b27aac7abb3330284fbef0b99e2eb47fef610f1b0a1cf80683c4639",
           "path": "site/package.json"
         },
         {
@@ -12307,7 +12395,7 @@
       "testRunners": [
         "pytest"
       ],
-      "testedBy": 45,
+      "testedBy": 46,
       "unresolvedNamed": [
         {
           "path": "sov_cli/main.py",
@@ -13142,7 +13230,7 @@
       "testRunners": [
         "pytest"
       ],
-      "testedBy": 42,
+      "testedBy": 43,
       "unresolvedSites": 0
     },
     {
@@ -13285,20 +13373,25 @@
             {
               "in": "verify_proof",
               "kind": "raise",
-              "line": 105
+              "line": 104
             },
             {
               "in": "verify_proof",
               "kind": "raise",
-              "line": 112
+              "line": 108
             },
             {
               "in": "verify_proof",
               "kind": "raise",
-              "line": 117
+              "line": 115
+            },
+            {
+              "in": "verify_proof",
+              "kind": "raise",
+              "line": 120
             }
           ],
-          "hash": "2f240545e63048ca697e08f7e4e4e8b809e80214a5c6c35adb8ca5afb6b7ce41",
+          "hash": "8655f5cadf525b85330a59d7d1c7e14e8e6dc37da0adf52ce6f0bcab9f453aa3",
           "importsFiles": [
             "sov_cli/errors.py",
             "sov_engine/io_utils.py",
@@ -13403,8 +13496,16 @@
                   }
                 },
                 {
+                  "branch": "not isinstance(proof, dict)",
+                  "line": 104,
+                  "name": "ProofFormatError",
+                  "target": {
+                    "file": "sov_cli/errors.py"
+                  }
+                },
+                {
                   "branch": "version is None or version == 1",
-                  "line": 105,
+                  "line": 108,
                   "name": "ProofFormatError",
                   "target": {
                     "file": "sov_cli/errors.py"
@@ -13412,7 +13513,7 @@
                 },
                 {
                   "branch": "version != PROOF_VERSION",
-                  "line": 112,
+                  "line": 115,
                   "name": "ProofFormatError",
                   "target": {
                     "file": "sov_cli/errors.py"
@@ -13420,7 +13521,7 @@
                 },
                 {
                   "branch": "\"envelope_hash\" not in proof",
-                  "line": 117,
+                  "line": 120,
                   "name": "ProofFormatError",
                   "target": {
                     "file": "sov_cli/errors.py"
@@ -13573,7 +13674,7 @@
               "line": 758
             }
           ],
-          "hash": "9a0c2365608cde3c67997122c59ec96036439e7e1eeb1ef23427167e1e352cc8",
+          "hash": "c7d8bfb3b95fcb1e5c2d8544dc45b8f03dbac84ae1aae5837ee07d0f6a4723ff",
           "importsFiles": [
             "sov_engine/proof.py",
             "sov_engine/schemas.py"
@@ -13947,7 +14048,7 @@
               "line": 364
             }
           ],
-          "hash": "9af3b874e553790102c73ff98782ca7310c3e7817ceff76a1c6fb75b60250c4c",
+          "hash": "028cabe43fa57aac9f1a20275135ad99292b55bf741b15d98f9eaf56398311c7",
           "importsFiles": [
             "sov_cli/errors.py",
             "sov_engine/io_utils.py",
@@ -15690,7 +15791,7 @@
       "testRunners": [
         "pytest"
       ],
-      "testedBy": 64,
+      "testedBy": 65,
       "unresolvedSites": 0
     },
     {
@@ -16173,7 +16274,7 @@
       "testRunners": [
         "pytest"
       ],
-      "testedBy": 58,
+      "testedBy": 59,
       "unresolvedSites": 0
     },
     {
@@ -17671,6 +17772,28 @@
         },
         {
           "exports": [
+            "test_fuzz_auth_and_schemas_corpus_and_random",
+            "test_fuzz_proof_and_hashing_corpus_and_random",
+            "test_fuzz_share_codes_and_ids_corpus_and_random",
+            "test_proof_and_anchor_readers_reject_invalid_utf8_cleanly",
+            "test_validate_game_id_rejects_unicode_digits_and_traversal"
+          ],
+          "hash": "bd58babd47043a75871486850f2db294fa193a2c78a797e639afaeb23515b230",
+          "importsFiles": [
+            "fuzz/fuzz_auth_and_schemas.py",
+            "fuzz/fuzz_proof_and_hashing.py",
+            "fuzz/fuzz_share_codes_and_ids.py",
+            "sov_cli/errors.py",
+            "sov_engine/hashing.py",
+            "sov_engine/io_utils.py",
+            "sov_engine/proof.py"
+          ],
+          "path": "tests/test_fuzz_corpus.py",
+          "pytestStyle": true,
+          "testFramework": "pytest"
+        },
+        {
+          "exports": [
             "test_game_end_final_proof_verifies"
           ],
           "hash": "42c9e0ece8a76b6c97ad0153dcbb232e1a6b80c0d19922162c0294e33c5ddf28",
@@ -18973,7 +19096,7 @@
   ],
   "doors": [
     {
-      "checksCount": 11,
+      "checksCount": 12,
       "commands": [
         {
           "dir": "",
@@ -19163,7 +19286,6 @@
           "dir": "",
           "job": "security",
           "programs": [
-            "python3",
             "read",
             "uv",
             "uvx"
@@ -19322,16 +19444,7 @@
         }
       ],
       "landings": [],
-      "mentions": [
-        {
-          "job": "security",
-          "path": "pyproject.toml"
-        },
-        {
-          "job": "security",
-          "path": "uv.lock"
-        }
-      ],
+      "mentions": [],
       "name": "CI",
       "permissions": [
         "contents:read",
@@ -19358,6 +19471,11 @@
           "boundary": "docker",
           "depth": 0,
           "files": 1
+        },
+        {
+          "boundary": "fuzz",
+          "depth": 0,
+          "files": 4
         },
         {
           "boundary": "root",
@@ -19392,7 +19510,7 @@
         {
           "boundary": "tests",
           "depth": 0,
-          "files": 85
+          "files": 86
         }
       ],
       "readers": [],
@@ -19577,6 +19695,19 @@
           }
         },
         {
+          "directory": true,
+          "job": "lint-and-test",
+          "matched": true,
+          "path": "fuzz/",
+          "runKind": "checks",
+          "via": "ruff",
+          "when": {
+            "except": [
+              "schedule"
+            ]
+          }
+        },
+        {
           "job": "tauri-and-frontend",
           "path": "scripts/check-theme-tokens.sh",
           "runKind": "executes",
@@ -19661,7 +19792,7 @@
           }
         }
       ],
-      "runsCount": 23,
+      "runsCount": 24,
       "secrets": [],
       "sends": {
         "deploysPages": false,
@@ -19677,7 +19808,7 @@
       "tests": [
         {
           "config": "pyproject.toml",
-          "files": 85,
+          "files": 86,
           "job": "lint-and-test",
           "runner": "pytest",
           "step": "Run tests"
@@ -19717,8 +19848,10 @@
           "paths": [
             ".github/workflows/**",
             "BUILD.md",
+            "Dockerfile",
             "app/**",
             "atlas/**",
+            "fuzz/**",
             "pyproject.toml",
             "scripts/**",
             "sov_cli/**",
@@ -19730,7 +19863,7 @@
           ]
         },
         {
-          "cron": "0 14 * * *",
+          "cron": "0 14 * * 1",
           "event": "schedule"
         },
         {
@@ -19783,7 +19916,7 @@
       "usesWorkflowToken": false
     },
     {
-      "checksCount": 8,
+      "checksCount": 9,
       "commands": [
         {
           "dir": "",
@@ -19856,7 +19989,7 @@
         {
           "boundary": "root",
           "depth": 0,
-          "files": 3
+          "files": 4
         },
         {
           "boundary": "sov_cli",
@@ -19918,6 +20051,7 @@
         {
           "directory": true,
           "job": "image",
+          "packed": true,
           "path": "sov_cli/",
           "runKind": "checks",
           "via": "docker build Dockerfile"
@@ -19931,6 +20065,7 @@
         {
           "directory": true,
           "job": "image",
+          "packed": true,
           "path": "sov_daemon/",
           "runKind": "checks",
           "via": "docker build Dockerfile"
@@ -19944,6 +20079,7 @@
         {
           "directory": true,
           "job": "image",
+          "packed": true,
           "path": "sov_engine/",
           "runKind": "checks",
           "via": "docker build Dockerfile"
@@ -19951,12 +20087,20 @@
         {
           "directory": true,
           "job": "image",
+          "packed": true,
           "path": "sov_transport/",
+          "runKind": "checks",
+          "via": "docker build Dockerfile"
+        },
+        {
+          "job": "image",
+          "packed": true,
+          "path": "uv.lock",
           "runKind": "checks",
           "via": "docker build Dockerfile"
         }
       ],
-      "runsCount": 11,
+      "runsCount": 12,
       "secrets": [
         "GITHUB_TOKEN"
       ],
@@ -20187,7 +20331,7 @@
           "job": "publish",
           "programs": [
             "echo",
-            "python"
+            "uv"
           ],
           "step": "Verify version matches tag"
         },
@@ -20195,15 +20339,7 @@
           "dir": "",
           "job": "publish",
           "programs": [
-            "pip"
-          ],
-          "step": "Install build tools"
-        },
-        {
-          "dir": "",
-          "job": "publish",
-          "programs": [
-            "python"
+            "uv"
           ],
           "step": "Build package"
         },
@@ -20228,12 +20364,12 @@
             "ls",
             "mktemp",
             "ok",
-            "pip",
             "pwd",
             "python",
             "rm",
             "source",
             "sov",
+            "uv",
             "warn"
           ],
           "step": "Smoke test built wheel in fresh venv"
@@ -20308,31 +20444,33 @@
         },
         {
           "dir": "",
-          "job": "upload-cli-binaries",
+          "job": "stage-draft-release",
           "programs": [
             "cat",
             "cd",
+            "cp",
+            "echo",
+            "ls",
+            "mkdir",
+            "python3",
             "sha256sum"
           ],
-          "step": "Generate checksums"
+          "step": "Generate latest.json and checksums"
         },
         {
           "dir": "",
-          "job": "upload-tauri-binaries",
+          "job": "stage-draft-release",
           "programs": [
-            "python3"
+            "awk",
+            "cp",
+            "echo",
+            "gh",
+            "ls",
+            "mktemp",
+            "printf",
+            "rm"
           ],
-          "step": "Generate latest.json"
-        },
-        {
-          "dir": "",
-          "job": "upload-tauri-binaries",
-          "programs": [
-            "cat",
-            "cd",
-            "sha256sum"
-          ],
-          "step": "Generate checksums"
+          "step": "Stage Sigstore bundle and create or update DRAFT GitHub Release"
         }
       ],
       "elsewhere": [],
@@ -20370,19 +20508,6 @@
                 "libc": "glibc",
                 "os": "linux"
               }
-            }
-          ],
-          "setup": [
-            {
-              "ranges": [
-                {
-                  "from": "3.12",
-                  "range": ">=3.12.0 <3.13.0-0"
-                }
-              ],
-              "step": "Set up Python",
-              "uses": "actions/setup-python",
-              "version": "3.12"
             }
           ]
         },
@@ -20469,23 +20594,7 @@
         },
         {
           "basis": "declared",
-          "name": "upload-cli-binaries",
-          "runsOn": [
-            {
-              "labels": [
-                "ubuntu-latest"
-              ],
-              "platform": {
-                "cpu": "x64",
-                "libc": "glibc",
-                "os": "linux"
-              }
-            }
-          ]
-        },
-        {
-          "basis": "declared",
-          "name": "upload-tauri-binaries",
+          "name": "stage-draft-release",
           "runsOn": [
             {
               "labels": [
@@ -20503,8 +20612,20 @@
       "landings": [],
       "mentions": [
         {
+          "job": "stage-draft-release",
+          "path": ".github/scripts/generate-latest-json.py"
+        },
+        {
+          "job": "stage-draft-release",
+          "path": "CHANGELOG.md"
+        },
+        {
           "job": "publish",
           "path": "pyproject.toml"
+        },
+        {
+          "job": "publish",
+          "path": "uv.lock"
         }
       ],
       "name": "Release",
@@ -20519,7 +20640,7 @@
         {
           "boundary": ".github",
           "depth": 0,
-          "files": 2
+          "files": 1
         },
         {
           "boundary": "app",
@@ -20549,11 +20670,6 @@
       ],
       "readers": [],
       "runs": [
-        {
-          "job": "upload-tauri-binaries",
-          "path": ".github/scripts/generate-latest-json.py",
-          "runKind": "executes"
-        },
         {
           "job": "build-tauri-binaries",
           "path": ".github/scripts/stage-tauri-artifacts.sh",
@@ -20631,7 +20747,7 @@
           "via": "build pyproject.toml"
         }
       ],
-      "runsCount": 12,
+      "runsCount": 11,
       "secrets": [
         "TAURI_SIGNING_PRIVATE_KEY",
         "TAURI_SIGNING_PRIVATE_KEY_PASSWORD"
@@ -20652,7 +20768,7 @@
         "publishesTo": [
           "pypi"
         ],
-        "releases": false
+        "releases": true
       },
       "stages": [],
       "tests": [
@@ -20664,9 +20780,9 @@
       ],
       "triggers": [
         {
-          "event": "release",
-          "types": [
-            "published"
+          "event": "push",
+          "tags": [
+            "v*"
           ]
         },
         {
@@ -20699,14 +20815,12 @@
         "actions/checkout",
         "actions/download-artifact",
         "actions/setup-node",
-        "actions/setup-python",
         "actions/upload-artifact",
         "astral-sh/setup-uv",
         "dtolnay/rust-toolchain",
-        "pypa/gh-action-pypi-publish",
-        "softprops/action-gh-release"
+        "pypa/gh-action-pypi-publish"
       ],
-      "usesWorkflowToken": false
+      "usesWorkflowToken": true
     },
     {
       "checksCount": 0,
@@ -20886,6 +21000,75 @@
       "usesWorkflowToken": true
     },
     {
+      "checksCount": 0,
+      "commands": [],
+      "elsewhere": [],
+      "file": ".github/workflows/scorecard.yml",
+      "jobs": [
+        {
+          "basis": "declared",
+          "name": "analysis",
+          "runsOn": [
+            {
+              "labels": [
+                "ubuntu-latest"
+              ],
+              "platform": {
+                "cpu": "x64",
+                "libc": "glibc",
+                "os": "linux"
+              }
+            }
+          ]
+        }
+      ],
+      "landings": [],
+      "mentions": [],
+      "name": "OpenSSF Scorecard",
+      "permissions": [
+        "actions:read",
+        "contents:read",
+        "id-token:write",
+        "security-events:write"
+      ],
+      "pushes": false,
+      "reach": [],
+      "readers": [],
+      "runs": [],
+      "runsCount": 0,
+      "secrets": [],
+      "sends": {
+        "deploysPages": false,
+        "dispatchesTo": [],
+        "opensIssues": false,
+        "opensIssuesOnFailure": false,
+        "opensPullRequests": false,
+        "publishes": false,
+        "publishesTo": [],
+        "releases": false
+      },
+      "stages": [],
+      "triggers": [
+        {
+          "event": "branch_protection_rule"
+        },
+        {
+          "cron": "19 12 * * 6",
+          "event": "schedule"
+        },
+        {
+          "event": "workflow_dispatch"
+        }
+      ],
+      "uses": [
+        "actions/checkout",
+        "actions/upload-artifact",
+        "github/codeql-action/upload-sarif",
+        "ossf/scorecard-action"
+      ],
+      "usesWorkflowToken": false
+    },
+    {
       "app": "desktop",
       "checksCount": 0,
       "commands": [],
@@ -21047,6 +21230,21 @@
       "to": "sov_engine"
     },
     {
+      "from": "fuzz",
+      "kind": "file",
+      "to": "sov_cli"
+    },
+    {
+      "from": "fuzz",
+      "kind": "file",
+      "to": "sov_daemon"
+    },
+    {
+      "from": "fuzz",
+      "kind": "file",
+      "to": "sov_engine"
+    },
+    {
       "from": "sov_cli",
       "kind": "file",
       "to": "sov_daemon"
@@ -21085,6 +21283,12 @@
       "from": "sov_engine",
       "kind": "file",
       "to": "sov_transport"
+    },
+    {
+      "from": "tests",
+      "fromTests": true,
+      "kind": "file",
+      "to": "fuzz"
     },
     {
       "from": "tests",
@@ -21113,8 +21317,8 @@
   ],
   "engine": "1.28.0",
   "generatedFrom": {
-    "commit": "eb6c5e619b497a9cca5bfa7e078d53496a91150a",
-    "tracked": 482
+    "commit": "eb7acc9b888838ac777b58574285fe911b010d2c",
+    "tracked": 498
   },
   "landings": [
     {
@@ -21123,6 +21327,10 @@
           "by": ".github/scripts/check-publish-yml.py",
           "call": "literal",
           "confidence": "ast"
+        },
+        {
+          "by": ".github/workflows/publish.yml",
+          "confidence": "config"
         }
       ],
       "target": ".github/scripts/generate-latest-json.py",
@@ -21175,6 +21383,10 @@
     },
     {
       "readers": [
+        {
+          "by": ".github/workflows/publish.yml",
+          "confidence": "config"
+        },
         {
           "by": "tests/test_version.py",
           "call": "read_text",
@@ -22048,10 +22260,6 @@
     {
       "readers": [
         {
-          "by": ".github/workflows/ci.yml",
-          "confidence": "config"
-        },
-        {
           "by": ".github/workflows/publish.yml",
           "confidence": "config"
         },
@@ -22327,7 +22535,7 @@
     {
       "readers": [
         {
-          "by": ".github/workflows/ci.yml",
+          "by": ".github/workflows/publish.yml",
           "confidence": "config"
         }
       ],
@@ -22368,8 +22576,8 @@
       "manifest": "app/package.json",
       "name": "@tauri-apps/api",
       "purl": "pkg:npm/%40tauri-apps/api",
-      "range": "^2.12.3",
-      "version": "2.12.3",
+      "range": "^2.13.0",
+      "version": "2.13.0",
       "versionFrom": "app/package-lock.json"
     },
     {
@@ -22378,8 +22586,8 @@
       "manifest": "app/package.json",
       "name": "@tauri-apps/plugin-updater",
       "purl": "pkg:npm/%40tauri-apps/plugin-updater",
-      "range": "^2.10.1",
-      "version": "2.10.1",
+      "range": "^2.14.1",
+      "version": "2.14.1",
       "versionFrom": "app/package-lock.json"
     },
     {
@@ -22428,8 +22636,8 @@
       "manifest": "app/package.json",
       "name": "@tauri-apps/cli",
       "purl": "pkg:npm/%40tauri-apps/cli",
-      "range": "^2.11.4",
-      "version": "2.11.4",
+      "range": "^2.13.0",
+      "version": "2.13.0",
       "versionFrom": "app/package-lock.json"
     },
     {
@@ -22448,8 +22656,8 @@
       "manifest": "app/package.json",
       "name": "@types/node",
       "purl": "pkg:npm/%40types/node",
-      "range": "^24.19.2",
-      "version": "24.19.2",
+      "range": "^26.6.11",
+      "version": "26.6.11",
       "versionFrom": "app/package-lock.json"
     },
     {
@@ -22488,8 +22696,8 @@
       "manifest": "app/package.json",
       "name": "@vitest/coverage-v8",
       "purl": "pkg:npm/%40vitest/coverage-v8",
-      "range": "^5.1.0",
-      "version": "5.1.0",
+      "range": "^5.1.2",
+      "version": "5.1.2",
       "versionFrom": "app/package-lock.json"
     },
     {
@@ -22538,8 +22746,8 @@
       "manifest": "app/package.json",
       "name": "vitest",
       "purl": "pkg:npm/vitest",
-      "range": "^5.1.0",
-      "version": "5.1.0",
+      "range": "^5.1.2",
+      "version": "5.1.2",
       "versionFrom": "app/package-lock.json"
     },
     {
@@ -22578,8 +22786,8 @@
       "manifest": "site/package.json",
       "name": "@tailwindcss/vite",
       "purl": "pkg:npm/%40tailwindcss/vite",
-      "range": "^4.2.4",
-      "version": "4.3.3",
+      "range": "^4.3.5",
+      "version": "4.3.5",
       "versionFrom": "site/package-lock.json"
     },
     {
@@ -22588,8 +22796,8 @@
       "manifest": "site/package.json",
       "name": "astro",
       "purl": "pkg:npm/astro",
-      "range": "^7.4.10",
-      "version": "7.4.10",
+      "range": "^7.4.14",
+      "version": "7.4.14",
       "versionFrom": "site/package-lock.json"
     },
     {
@@ -22598,8 +22806,8 @@
       "manifest": "site/package.json",
       "name": "tailwindcss",
       "purl": "pkg:npm/tailwindcss",
-      "range": "^4.2.4",
-      "version": "4.3.3",
+      "range": "^4.3.5",
+      "version": "4.3.5",
       "versionFrom": "site/package-lock.json"
     }
   ],
@@ -22619,7 +22827,7 @@
   ],
   "submodules": [],
   "symlinks": [],
-  "testFiles": 122,
+  "testFiles": 123,
   "unassigned": [],
   "unseen": [
     {

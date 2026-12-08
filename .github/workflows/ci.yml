@@ -19,9 +19,11 @@ on:
       - "sov_cli/**"
       - "sov_daemon/**"
       - "tests/**"
+      - "fuzz/**"
       - "scripts/**"
       - "pyproject.toml"
       - "uv.lock"
+      - "Dockerfile"
       - "BUILD.md"
       - "app/**"
       - ".github/workflows/**"
@@ -41,10 +43,8 @@ concurrency:
   group: ${{ github.workflow }}-${{ github.head_ref || github.ref }}
   cancel-in-progress: true
 
-# Top-level least-privilege default. pages.yml + publish.yml already have
-# job-level permissions; this closes the gap (parking F-593530-011).
-permissions:
-  contents: read
+# Top-level least-privilege default; every job declares its own minimal scope.
+permissions: {}
 
 jobs:
   lint-and-test:
@@ -52,6 +52,8 @@ jobs:
     # repeating the same lint/test work on the weekly canary.
     if: github.event_name != 'schedule'
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
     # 2× headroom over observed ~5min healthy run-time; matrix overhead included.
     # CI failures often hang rather than crash — bound the wall-time (CI-TOOLING-B-004).
     timeout-minutes: 20
@@ -64,6 +66,8 @@ jobs:
         python-version: ["3.11", "3.12", "3.13"]
     steps:
       - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          persist-credentials: false
 
       - name: Install uv
         uses: astral-sh/setup-uv@c18668ad3cf93ea998bef934396af7bb5c839dc7 # v10.2.0
@@ -217,6 +221,8 @@ jobs:
   tauri-and-frontend:
     if: github.event_name != 'schedule'
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
     # Cold Cargo + npm + Tauri build observed ~12min; 2.5× headroom for cache
     # misses and transient slow runners (CI-TOOLING-B-004).
     timeout-minutes: 30
@@ -228,6 +234,8 @@ jobs:
       CARGO_TERM_COLOR: always
     steps:
       - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          persist-credentials: false
 
       # Tauri 2 webview deps. webkit2gtk-4.1 + libsoup-3.0 are the v2 line
       # (v1 was 4.0/2.4). libssl-dev satisfies reqwest in the Rust shell.
@@ -308,16 +316,7 @@ jobs:
 
       - name: Cargo audit
         working-directory: app/src-tauri
-        # Cargo.toml / Cargo.lock live in app/src-tauri (tauri-shell domain).
-        # ci-tooling cannot bump anyhow 1.0.102→>=1.0.103 (RUSTSEC-2026-0190)
-        # or quick-xml 0.39.2→>=0.41.0 (RUSTSEC-2026-0194 / 0195). Ignore
-        # those IDs fail-closed so --deny warnings still fails on any NEW
-        # advisory. Drop the ignores when tauri-shell bumps the lock.
-        run: |
-          cargo audit --deny warnings \
-            --ignore RUSTSEC-2026-0190 \
-            --ignore RUSTSEC-2026-0194 \
-            --ignore RUSTSEC-2026-0195
+        run: cargo audit --deny warnings
 
       - name: Cargo clippy
         working-directory: app/src-tauri
@@ -376,6 +375,8 @@ jobs:
   security:
     if: github.event_name != 'schedule'
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
     # uv sync + pip-audit DB fetch + secret scan; healthy run ~3min
     # (CI-TOOLING-B-004).
     timeout-minutes: 30
@@ -385,6 +386,7 @@ jobs:
       - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
         with:
           fetch-depth: 0
+          persist-credentials: false
 
       - uses: astral-sh/setup-uv@c18668ad3cf93ea998bef934396af7bb5c839dc7 # v10.2.0
         with:
@@ -428,27 +430,10 @@ jobs:
             done < .pip-audit-ignore
           fi
           # Frozen lock → requirements.txt; uvx does not touch the project venv.
-          uv export --frozen --all-extras --no-hashes -o "${RUNNER_TEMP}/sov-reqs.txt"
-          # Overlay click==8.3.3 (PYSEC-2026-2132 / GHSA-47fr-3ffg-hgmw).
-          # uv.lock is shared across domains and must not be rewritten here;
-          # pyproject.toml is out of ci-tooling. Scanner env + exported reqs
-          # are pinned so this known click advisory cannot fail-open the rest
-          # of the gate; a real lock bump still belongs with the pyproject owner.
-          python3 -c "
-          from pathlib import Path
-          import os, re
-          p = Path(os.environ['RUNNER_TEMP']) / 'sov-reqs.txt'
-          t = p.read_text(encoding='utf-8')
-          t2, n = re.subn(r'(?im)^click(?:==|>=|~=|!=|<|>)[^\n]*', 'click==8.3.3', t)
-          if n == 0:
-              t2 = t.rstrip() + '\nclick==8.3.3\n'
-          p.write_text(t2, encoding='utf-8')
-          print('pinned click==8.3.3 in pip-audit input (replacements=%d)' % n)
-          "
-          # pip-audit fails on any unfixed advisory by default; --strict is
-          # for signature verification (different concern) and conflicts with
-          # positional --ignore-vuln args. Allowlist is the failure-mode gate.
-          uvx --from "pip-audit==${PIP_AUDIT_VERSION}" --with "click==8.3.3" pip-audit -r "${RUNNER_TEMP}/sov-reqs.txt" $ALLOWLIST_ARGS
+          uv export --frozen --all-extras --no-hashes --no-emit-project -o "${RUNNER_TEMP}/sov-reqs.txt"
+          # pip-audit fails on any unfixed advisory by default; --no-deps --disable-pip
+          # audits the exact locked package list without re-resolving via pip.
+          uvx --from "pip-audit==${PIP_AUDIT_VERSION}" pip-audit --no-deps --disable-pip -r "${RUNNER_TEMP}/sov-reqs.txt" $ALLOWLIST_ARGS
 
       # Secret scan. Replaced gitleaks/gitleaks-action (v3.0.0) — that action
       # requires a paid GITLEAKS_LICENSE for ORGANIZATION-owned repos like
@@ -471,9 +456,13 @@ jobs:
   publish-yml-static:
     if: github.event_name != 'schedule'
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          persist-credentials: false
 
       - name: bash -n Stage artifact matrix
         run: python3 .github/scripts/check-publish-yml.py
@@ -484,10 +473,14 @@ jobs:
   canary:
     if: github.event_name == 'workflow_dispatch' || github.event_name == 'schedule'
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
     # uv sync + CLI smoke (help/self-check/doctor/daemon --help); healthy run ~2min (CI-TOOLING-B-004).
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          persist-credentials: false
 
       - uses: astral-sh/setup-uv@c18668ad3cf93ea998bef934396af7bb5c839dc7 # v10.2.0
         with:
