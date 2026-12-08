@@ -33,6 +33,7 @@
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-blue.svg?style=flat&cacheSeconds=86400" alt="License: MIT"></a>
   <a href="https://mcp-tool-shop-org.github.io/sovereignty/"><img src="https://img.shields.io/badge/Landing_Page-live-blue?style=flat&cacheSeconds=86400" alt="Landing Page"></a>
   <a href="https://scorecard.dev/viewer/?uri=github.com/mcp-tool-shop-org/sovereignty"><img src="https://api.scorecard.dev/projects/github.com/mcp-tool-shop-org/sovereignty/badge" alt="OpenSSF Scorecard"></a>
+  <a href="https://www.bestpractices.dev/projects/17727"><img src="https://www.bestpractices.dev/projects/17727/badge" alt="OpenSSF Best Practices"></a>
 </p>
 
 ## Play tonight
