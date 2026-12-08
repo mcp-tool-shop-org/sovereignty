@@ -10,17 +10,21 @@
 # on /data or nothing survives the container.
 
 ARG PYTHON_IMAGE=python:3.13-slim-trixie@sha256:7c61056e61ac89e852de05f3dc6fa51a6dd2181797bceed46aa725dd7cb2cd3b
+ARG UV_IMAGE=ghcr.io/astral-sh/uv:0.13.13@sha256:b22461f453ec935bce4a4c3f81f6a0b108868936a28d19ba268187a561bb27af
 
-# --- build: produce the wheel from source --------------------------------
+FROM ${UV_IMAGE} AS uv
+
+# --- build: produce the wheel and hash-pinned runtime requirements --------
 FROM ${PYTHON_IMAGE} AS build
 WORKDIR /src
-RUN pip install --no-cache-dir "build==1.3.0"
-COPY pyproject.toml README.md LICENSE ./
+COPY --from=uv /uv /usr/local/bin/uv
+COPY pyproject.toml uv.lock README.md LICENSE ./
 COPY sov_engine/ sov_engine/
 COPY sov_transport/ sov_transport/
 COPY sov_cli/ sov_cli/
 COPY sov_daemon/ sov_daemon/
-RUN python -m build --wheel --outdir /dist
+RUN uv build --wheel --out-dir /dist \
+ && uv export --frozen --no-dev --all-extras --no-emit-project --output-file /dist/requirements.txt
 
 # --- runtime --------------------------------------------------------------
 FROM ${PYTHON_IMAGE}
@@ -41,10 +45,11 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
     SOV_DAEMON_NETWORK=testnet \
     SOV_DAEMON_READONLY=1
 
-COPY --from=build /dist/*.whl /tmp/
-RUN whl="$(ls /tmp/sovereignty_game-*.whl)" \
- && pip install --no-cache-dir "${whl}[xrpl,daemon]" \
- && rm -f /tmp/*.whl \
+COPY --from=uv /uv /tmp/uv
+COPY --from=build /dist/ /tmp/dist/
+RUN pip install --no-cache-dir --require-hashes -r /tmp/dist/requirements.txt \
+ && /tmp/uv pip install --system --no-cache --no-deps /tmp/dist/sovereignty_game-*.whl \
+ && rm -rf /tmp/dist /tmp/uv \
  && useradd --uid 1000 --user-group --home-dir /data --no-create-home --shell /usr/sbin/nologin sov \
  && mkdir -p /data \
  && chown sov:sov /data

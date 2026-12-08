@@ -28,6 +28,8 @@ concurrency:
   group: ${{ github.workflow }}-${{ github.event_name == 'workflow_dispatch' && inputs.tag || github.ref_name }}
   cancel-in-progress: false
 
+permissions: {}
+
 env:
   RELEASE_TAG: ${{ github.event_name == 'workflow_dispatch' && inputs.tag || github.ref_name }}
   IMAGE: ghcr.io/${{ github.repository_owner }}/sovereignty
@@ -52,6 +54,7 @@ jobs:
       - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
         with:
           ref: refs/tags/${{ env.RELEASE_TAG }}
+          persist-credentials: false
 
       - name: Verify version matches tag
         run: |

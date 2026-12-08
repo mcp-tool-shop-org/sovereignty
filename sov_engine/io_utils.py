@@ -53,10 +53,10 @@ logger = logging.getLogger("sov_engine")
 # ---------------------------------------------------------------------------
 
 #: Canonical game-id pattern. Matches ``f"s{seed}"`` where seed is a non-negative
-#: integer up to 19 digits (int64 ceiling). Producers: ``sov_engine.hashing``
+#: ASCII integer up to 19 digits (int64 ceiling). Producers: ``sov_engine.hashing``
 #: (line 53) and ``sov_cli.main`` (the resume / new-game paths). Re-exported so
 #: ``sov_daemon.server`` and ``sov_cli.main`` can validate at their boundaries.
-VALID_GAME_ID_PATTERN = re.compile(r"^s\d{1,19}$")
+VALID_GAME_ID_PATTERN = re.compile(r"^s[0-9]{1,19}$")
 
 
 def _validate_game_id(game_id: str) -> None:

@@ -97,8 +97,11 @@ def verify_proof(proof_path: Path) -> tuple[bool, str]:
     try:
         text = proof_path.read_text(encoding="utf-8")
         proof = json.loads(text)
-    except (OSError, json.JSONDecodeError) as e:
+    except (OSError, UnicodeDecodeError, json.JSONDecodeError) as e:
         raise ProofFormatError(f"Failed to read proof: {e}") from e
+
+    if not isinstance(proof, dict):
+        raise ProofFormatError("Proof file must contain a JSON object.")
 
     version = proof.get("proof_version")
     if version is None or version == 1:

@@ -1,32 +1,43 @@
 # sovereignty: how it works
 
-Mapped at 2026-12-05 from commit eb6c5e6 by Atlas 1.28.0.
+Mapped at 2026-12-08 from commit eb7acc9 by Atlas 1.28.0.
 
 ## What this is
 
-14 parts, mostly Python (125 files), TypeScript (61), JavaScript (21), CSS (19), Rust (6), shell (5), HTML (4) and Astro (2). Work enters through 8 doors; the busiest is CI, which reaches 11 parts. It publishes to PyPI, @mcptoolshop/sovereignty to npm, and a container image. It deploys a site to GitHub Pages. People run sov and sovereignty. People install the sov-tauri-shell desktop app.
+15 parts, mostly Python (130 files), TypeScript (61), JavaScript (21), CSS (19), Rust (6), shell (5), HTML (4) and Astro (2). Work enters through 9 doors; the busiest is CI, which reaches 12 parts. It publishes to PyPI, @mcptoolshop/sovereignty to npm, and a container image. It deploys a site to GitHub Pages. People run sov and sovereignty. People install the sov-tauri-shell desktop app.
 
-## What changed since 2026-11-13 (fc1d042)
+## What changed since 2026-12-05 (eb6c5e6)
 
-- app/package-lock.json is now read by tests/test_tauri_versions_in_step.py.
-- app/src-tauri/Cargo.lock is now also read by tests/test_tauri_versions_in_step.py.
-- 53 files added and 31 changed content, across 8 parts.
+- fuzz now imports sov_cli.
+- fuzz now imports sov_daemon.
+- fuzz now imports sov_engine.
+- And 1 more new import between parts.
+- CI's push trigger now also names `Dockerfile` and `fuzz/**`.
+- CI's schedule trigger now also names `0 14 * * 1` and no longer names `0 14 * * *`.
+- CI now also checks fuzz/.
+- And 5 more changes to doors.
+- .github/scripts/generate-latest-json.py is now also read by .github/workflows/publish.yml.
+- CHANGELOG.md is now also read by .github/workflows/publish.yml.
+- uv.lock is now also read by .github/workflows/publish.yml.
+- fuzz is a new part, drawn from `fuzz/**`.
+- 16 files added and 20 changed content, across 7 parts.
 
 ## What comes in
 
-1. **CI.** On a pull request; on a push touching 12 paths; on a schedule (`0 14 * * *`); or by hand. On a schedule or by hand, it runs sov_daemon/__init__.py. Except on a schedule, it runs .github/scripts/check-publish-yml.py, scripts/check-theme-tokens.sh, scripts/check-voice.sh and 149 more; checks .pip-audit-ignore, sov_cli/, sov_daemon/ and 30 more.
-2. **Container image.** When a release is published; or by hand. Runs docker/entrypoint.sh, sov_cli/main.py and sov_daemon/__main__.py; checks sov_cli/, sov_daemon/, sov_engine/ and 8 more; packs LICENSE, README.md, docker/healthcheck.py and 1 more into an image.
-3. **Release.** When a release is published; or by hand. Runs .github/scripts/generate-latest-json.py, .github/scripts/stage-tauri-artifacts.sh, app/src-tauri/build.rs and 59 more; builds sov_cli/__main__.py and app/src-tauri/src/main.rs; checks sov_cli/, sov_daemon/, sov_engine/ and 9 more.
+1. **CI.** On a pull request; on a push touching 14 paths; on a schedule (`0 14 * * 1`), Monday at 14:00 UTC; or by hand. On a schedule or by hand, it runs sov_daemon/__init__.py. Except on a schedule, it runs .github/scripts/check-publish-yml.py, scripts/check-theme-tokens.sh, scripts/check-voice.sh and 150 more; checks .pip-audit-ignore, sov_cli/, sov_daemon/ and 34 more.
+2. **Container image.** When a release is published; or by hand. Runs docker/entrypoint.sh, sov_cli/main.py and sov_daemon/__main__.py; packs LICENSE, README.md, docker/healthcheck.py and 36 more into an image.
+3. **Release.** When a tag matching `v*` is pushed; or by hand. Runs .github/scripts/stage-tauri-artifacts.sh, app/src-tauri/build.rs, app/src/ and 1 more; builds sov_cli/__main__.py and app/src-tauri/src/main.rs; checks sov_cli/, sov_daemon/, sov_engine/ and 9 more.
 4. **Deploy site to GitHub Pages.** On a pull request touching 2 paths; on a push to main touching 2 paths; or by hand. Runs site/astro.config.mjs and site/src/.
 5. **npm launcher.** When a release is published; or by hand. Runs npm/test/.
-6. **sov** (a command people run). Runs sov_cli/main.py.
-7. **sov-tauri-shell** (the desktop app people install). Runs app/src-tauri/src/main.rs.
-8. **sovereignty** (a command people run). Runs npm/bin/sovereignty.js.
+6. **OpenSSF Scorecard.** On a `branch_protection_rule` event; on a schedule (`19 12 * * 6`), Saturday at 12:19 UTC; or by hand. Runs no file this map can see.
+7. **sov** (a command people run). Runs sov_cli/main.py.
+8. **sov-tauri-shell** (the desktop app people install). Runs app/src-tauri/src/main.rs.
+9. **sovereignty** (a command people run). Runs npm/bin/sovereignty.js.
 
 ## What happens through CI
 
 1. On a schedule or by hand, it runs sov_daemon/__init__.py.
-2. Except on a schedule, it runs .github/scripts/check-publish-yml.py, scripts/check-theme-tokens.sh, scripts/check-voice.sh and 149 more; checks .pip-audit-ignore, sov_cli/, sov_daemon/ and 30 more.
+2. Except on a schedule, it runs .github/scripts/check-publish-yml.py, scripts/check-theme-tokens.sh, scripts/check-voice.sh and 150 more; checks .pip-audit-ignore, sov_cli/, sov_daemon/ and 34 more.
 3. It writes to app/src-tauri/gen/schemas, which is not tracked.
 4. It uploads coverage to Codecov.
 5. It scans for secrets with TruffleHog.
@@ -37,13 +48,15 @@ CI writes only to app/src-tauri/gen/schemas, which is not tracked.
 
 ## The other doors
 
-**Container image** runs docker/entrypoint.sh, sov_cli/main.py and sov_daemon/__main__.py, checks sov_cli/, sov_daemon/, sov_engine/ and 8 more, packs LICENSE, README.md, docker/healthcheck.py and 1 more into an image, and publishes a container image.
+**Container image** runs docker/entrypoint.sh, sov_cli/main.py and sov_daemon/__main__.py, packs LICENSE, README.md, docker/healthcheck.py and 36 more into an image, and publishes a container image.
 
-**Release** runs .github/scripts/generate-latest-json.py, .github/scripts/stage-tauri-artifacts.sh, app/src-tauri/build.rs and 59 more, checks sov_cli/, sov_daemon/, sov_engine/ and 9 more, writes to app/src-tauri/gen/schemas, which is not tracked, publishes to PyPI, and builds app/src-tauri/src/main.rs and sov_cli/__main__.py into binaries for darwin-arm64, darwin-universal, linux-x64 and win-x64 and uploads them to the release.
+**Release** runs .github/scripts/stage-tauri-artifacts.sh, app/src-tauri/build.rs, app/src/ and 1 more, checks sov_cli/, sov_daemon/, sov_engine/ and 9 more, writes to app/src-tauri/gen/schemas, which is not tracked, publishes to PyPI, creates a GitHub release, and builds app/src-tauri/src/main.rs and sov_cli/__main__.py into binaries for darwin-arm64, darwin-universal, linux-x64 and win-x64 and uploads them to the release.
 
 **Deploy site to GitHub Pages** runs site/astro.config.mjs and site/src/, and deploys the site on a push to main or by hand.
 
 **npm launcher** runs npm/test/ and publishes @mcptoolshop/sovereignty to npm.
+
+**OpenSSF Scorecard** runs no file this map can see and uploads a SARIF report to code scanning.
 
 **sov** (a command people run) runs sov_cli/main.py and reaches sov_daemon, sov_engine and sov_transport.
 
@@ -53,10 +66,10 @@ CI writes only to app/src-tauri/gen/schemas, which is not tracked.
 
 ## What breaks what
 
-- **sov_engine** is imported by 3 parts (assets, sov_cli, sov_daemon), and by 1 more only from tests; it sits on the path of 4 doors.
+- **sov_engine** is imported by 4 parts (assets, fuzz, sov_cli, sov_daemon), and by 1 more only from tests; it sits on the path of 4 doors.
+- **sov_cli** is imported by 3 parts (fuzz, sov_daemon, sov_engine), and by 1 more only from tests; it sits on the path of 4 doors.
 - **sov_transport** is imported by 3 parts (sov_cli, sov_daemon, sov_engine), and by 1 more only from tests; it sits on the path of 4 doors.
-- **sov_cli** is imported by 2 parts (sov_daemon, sov_engine), and by 1 more only from tests; it sits on the path of 4 doors.
-- **sov_daemon** is imported by 1 part (sov_cli), and by 1 more only from tests; it sits on the path of 4 doors.
+- **sov_daemon** is imported by 2 parts (fuzz, sov_cli), and by 1 more only from tests; it sits on the path of 4 doors.
 - **app** is imported by no other part and sits on the path of 3 doors.
 - **.github** is imported by no other part and sits on the path of 2 doors.
 - **docker** is imported by no other part and sits on the path of 2 doors.
@@ -110,7 +123,7 @@ Beside the path, sov_engine/io_utils.py also calls sov_engine/schemas.py.
 - 3 imports could not be resolved: `assets/print/source/render.mjs` imports `puppeteer-core`, which is not declared; `assets/print/source/vendor/react-dom.production.min.js` imports `react`, which is not declared; `sov_cli/main.py` imports a path built at run time.
 - 1 write and 35 reads use paths built at run time and are not named here.
 - 1 write goes to places this repository does not track, so it is not listed as generated.
-- 3 writes and 42 reads go to a path their caller passes, not to this repository.
+- 10 writes and 42 reads go to a path their caller passes, not to this repository.
 - 1 write and 4 reads go to the directory the command is run in (.sov/, README.md and docs/), not to this repository.
 - 1 command is built at run time and not followed.
 - There is a compose.yaml that no workflow runs; what deploys from it does so from outside this repository, and is not on this page.

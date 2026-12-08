@@ -90,6 +90,24 @@
         "collapsed": false,
         "confidence": "low",
         "importsAndCoChanges": [],
+        "importsOnly": [
+          "tests"
+        ]
+      },
+      "cohesion": null,
+      "cohesionDropped": false,
+      "confidence": "low",
+      "highWater": null,
+      "name": "fuzz",
+      "qualifyingSourceCommits": 0,
+      "rebaseline": null
+    },
+    {
+      "breakage": {
+        "coChangesOnly": [],
+        "collapsed": false,
+        "confidence": "low",
+        "importsAndCoChanges": [],
         "importsOnly": []
       },
       "cohesion": null,
@@ -157,6 +175,7 @@
         "confidence": "low",
         "importsAndCoChanges": [],
         "importsOnly": [
+          "fuzz",
           "sov_daemon",
           "sov_engine",
           "tests"
@@ -179,6 +198,7 @@
         "confidence": "low",
         "importsAndCoChanges": [],
         "importsOnly": [
+          "fuzz",
           "sov_cli",
           "tests"
         ]
@@ -199,6 +219,7 @@
         "importsAndCoChanges": [],
         "importsOnly": [
           "assets",
+          "fuzz",
           "sov_cli",
           "sov_daemon",
           "tests"
@@ -289,8 +310,8 @@
         "path": ".github/scripts/stage-tauri-artifacts.sh"
       },
       {
-        "commits": 20,
-        "lines": 315,
+        "commits": 23,
+        "lines": 335,
         "path": ".github/workflows/ci.yml"
       },
       {
@@ -304,19 +325,24 @@
         "path": ".github/workflows/npm.yml"
       },
       {
-        "commits": 5,
-        "lines": 18,
+        "commits": 6,
+        "lines": 20,
         "path": ".github/workflows/pages.yml"
       },
       {
-        "commits": 18,
-        "lines": 556,
+        "commits": 19,
+        "lines": 558,
         "path": ".github/workflows/publish.yml"
       },
       {
         "commits": 3,
         "lines": 39,
         "path": ".github/workflows/release.yml"
+      },
+      {
+        "commits": 1,
+        "lines": 57,
+        "path": ".github/workflows/scorecard.yml"
       },
       {
         "commits": 2,
@@ -389,13 +415,13 @@
         "path": "SECURITY.md"
       },
       {
-        "commits": 16,
-        "lines": 2209,
+        "commits": 18,
+        "lines": 2445,
         "path": "app/package-lock.json"
       },
       {
-        "commits": 15,
-        "lines": 49,
+        "commits": 16,
+        "lines": 61,
         "path": "app/package.json"
       },
       {
@@ -404,8 +430,8 @@
         "path": "app/src-tauri/.cargo/audit.toml"
       },
       {
-        "commits": 15,
-        "lines": 1629,
+        "commits": 17,
+        "lines": 2574,
         "path": "app/src-tauri/Cargo.lock"
       },
       {
@@ -824,8 +850,8 @@
         "path": "assets/print/source/vendor/react.production.min.js"
       },
       {
-        "commits": 27,
-        "lines": 568,
+        "commits": 28,
+        "lines": 584,
         "path": "atlas/README.md"
       },
       {
@@ -834,18 +860,18 @@
         "path": "atlas/boundaries.yaml"
       },
       {
-        "commits": 27,
-        "lines": 2266,
+        "commits": 28,
+        "lines": 2314,
         "path": "atlas/page.json"
       },
       {
-        "commits": 27,
-        "lines": 8201,
+        "commits": 28,
+        "lines": 9361,
         "path": "atlas/statistics.json"
       },
       {
-        "commits": 27,
-        "lines": 31717,
+        "commits": 28,
+        "lines": 34758,
         "path": "atlas/structure.json"
       },
       {
@@ -1194,8 +1220,8 @@
         "path": "npm/test/launcher.test.js"
       },
       {
-        "commits": 12,
-        "lines": 37,
+        "commits": 13,
+        "lines": 39,
         "path": "pyproject.toml"
       },
       {
@@ -1209,13 +1235,13 @@
         "path": "site/astro.config.mjs"
       },
       {
-        "commits": 13,
-        "lines": 9195,
+        "commits": 14,
+        "lines": 10522,
         "path": "site/package-lock.json"
       },
       {
-        "commits": 10,
-        "lines": 22,
+        "commits": 11,
+        "lines": 28,
         "path": "site/package.json"
       },
       {
@@ -1524,8 +1550,8 @@
         "path": "tests/test_wallet_keychain.py"
       },
       {
-        "commits": 14,
-        "lines": 483,
+        "commits": 15,
+        "lines": 487,
         "path": "uv.lock"
       }
     ]
@@ -1534,9 +1560,9 @@
     "level": "low",
     "reason": "fewer than 25 source files reach 10 revisions in the window"
   },
-  "generatedAt": "2026-12-05T18:42:10.562Z",
+  "generatedAt": "2026-12-08T00:41:59.535Z",
   "generatedFrom": {
-    "commit": "eb6c5e619b497a9cca5bfa7e078d53496a91150a"
+    "commit": "eb7acc9b888838ac777b58574285fe911b010d2c"
   },
   "packageImports": {
     "filesWithLeftOutImports": 0,
@@ -1928,37 +1954,30 @@
     {
       "a": "app/package-lock.json",
       "b": "app/package.json",
-      "either": 15,
-      "shared": 14,
-      "strength": 0.933333
+      "either": 17,
+      "shared": 15,
+      "strength": 0.882353
     },
     {
       "a": "app/package-lock.json",
+      "b": "app/src-tauri/tauri.conf.json",
+      "either": 17,
+      "shared": 9,
+      "strength": 0.529412
+    },
+    {
+      "a": "app/package.json",
       "b": "app/src-tauri/tauri.conf.json",
       "either": 15,
       "shared": 9,
       "strength": 0.6
     },
     {
-      "a": "app/package-lock.json",
+      "a": "app/package.json",
       "b": "sov_daemon/__init__.py",
       "either": 15,
       "shared": 8,
       "strength": 0.533333
-    },
-    {
-      "a": "app/package.json",
-      "b": "app/src-tauri/tauri.conf.json",
-      "either": 14,
-      "shared": 9,
-      "strength": 0.642857
-    },
-    {
-      "a": "app/package.json",
-      "b": "sov_daemon/__init__.py",
-      "either": 14,
-      "shared": 8,
-      "strength": 0.571429
     },
     {
       "a": "app/src-tauri/tauri.conf.json",
@@ -1984,9 +2003,9 @@
     {
       "a": "app/src-tauri/tauri.conf.json",
       "b": "pyproject.toml",
-      "either": 13,
+      "either": 14,
       "shared": 7,
-      "strength": 0.538462
+      "strength": 0.5
     },
     {
       "a": "app/src-tauri/tauri.conf.json",
@@ -2012,43 +2031,43 @@
     {
       "a": "atlas/README.md",
       "b": "atlas/page.json",
-      "either": 26,
-      "shared": 26,
+      "either": 27,
+      "shared": 27,
       "strength": 1
     },
     {
       "a": "atlas/README.md",
       "b": "atlas/statistics.json",
-      "either": 26,
-      "shared": 26,
+      "either": 27,
+      "shared": 27,
       "strength": 1
     },
     {
       "a": "atlas/README.md",
       "b": "atlas/structure.json",
-      "either": 26,
-      "shared": 26,
+      "either": 27,
+      "shared": 27,
       "strength": 1
     },
     {
       "a": "atlas/page.json",
       "b": "atlas/statistics.json",
-      "either": 26,
-      "shared": 26,
+      "either": 27,
+      "shared": 27,
       "strength": 1
     },
     {
       "a": "atlas/page.json",
       "b": "atlas/structure.json",
-      "either": 26,
-      "shared": 26,
+      "either": 27,
+      "shared": 27,
       "strength": 1
     },
     {
       "a": "atlas/statistics.json",
       "b": "atlas/structure.json",
-      "either": 26,
-      "shared": 26,
+      "either": 27,
+      "shared": 27,
       "strength": 1
     },
     {
@@ -2075,9 +2094,9 @@
     {
       "a": "npm/package-lock.json",
       "b": "pyproject.toml",
-      "either": 11,
+      "either": 12,
       "shared": 6,
-      "strength": 0.545455
+      "strength": 0.5
     },
     {
       "a": "npm/package-lock.json",
@@ -2089,9 +2108,9 @@
     {
       "a": "npm/package.json",
       "b": "pyproject.toml",
-      "either": 11,
+      "either": 12,
       "shared": 6,
-      "strength": 0.545455
+      "strength": 0.5
     },
     {
       "a": "npm/package.json",
@@ -2103,23 +2122,23 @@
     {
       "a": "pyproject.toml",
       "b": "sov_daemon/__init__.py",
-      "either": 12,
+      "either": 13,
       "shared": 7,
-      "strength": 0.583333
+      "strength": 0.538462
     },
     {
       "a": "pyproject.toml",
       "b": "uv.lock",
-      "either": 16,
-      "shared": 8,
-      "strength": 0.5
+      "either": 17,
+      "shared": 9,
+      "strength": 0.529412
     },
     {
       "a": "site/package-lock.json",
       "b": "site/package.json",
-      "either": 12,
-      "shared": 10,
-      "strength": 0.833333
+      "either": 13,
+      "shared": 11,
+      "strength": 0.846154
     },
     {
       "a": "site/src/content/docs/handbook/getting-started.md",
@@ -2134,13 +2153,6 @@
       "either": 10,
       "shared": 6,
       "strength": 0.6
-    },
-    {
-      "a": "sov_daemon/__init__.py",
-      "b": "uv.lock",
-      "either": 14,
-      "shared": 7,
-      "strength": 0.5
     }
   ],
   "parameters": {
@@ -2153,16 +2165,16 @@
     "floor": "fallen",
     "floorHeld": false,
     "floorTrigger": "revision-depth",
-    "headDate": "2026-12-05T13:21:22-05:00",
-    "inScopeFiles": 487,
+    "headDate": "2026-12-07T11:40:00-05:00",
+    "inScopeFiles": 503,
     "pinnedStart": null,
     "priorFloor": "fallen",
-    "qualifyingCommits": 107,
+    "qualifyingCommits": 111,
     "qualifyingMinimum": 30,
     "revisions": 5,
     "shared": 10,
     "sharedFloorUsed": 3,
-    "since": "2026-06-08T18:21:22.000Z",
+    "since": "2026-06-10T16:40:00.000Z",
     "sourceExtensions": [
       ".js",
       ".mjs",
