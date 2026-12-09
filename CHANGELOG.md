@@ -7,7 +7,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
-- Dependency lockfile bump (`Cargo.lock`): `url` 2.5.8 -> 2.5.9 (with `form_urlencoded` 1.2.2 -> 1.2.3) for RUSTSEC-2026-0592, and `cookie` -> 0.18.3 for RUSTSEC-2026-0594.
+## [2.4.2] - 2026-12-08
+
+OpenSSF Scorecard and Best Practices security hardening, supply-chain pinning, fuzzing, and CI fixes.
+
+### Security
+
+- **OpenSSF Scorecard & Best Practices hardening (#126, #127, #128):** Added OpenSSF Scorecard workflow (`scorecard.yml`) and OpenSSF Best Practices badge, hardened release and CI workflows with SHA-pinned GitHub Actions, draft-first immutable release staging (`stage-draft-release`), and non-root/pinned Dockerfile improvements.
+- **Fuzzing & OSV remediation (#127):** Added fuzz targets and seed corpus tests (`fuzz/`, `tests/test_fuzz_corpus.py`) covering auth/schemas, proof/hashing, and share codes/IDs, plus input-validation hardening in `sov_engine`.
+- **Dependency & advisory updates (#106, #117, #122, #124, #125):** Cleared HIGH/CRITICAL lockfile advisories across `uv.lock`, `app/package-lock.json`, `site/package-lock.json`, and `app/src-tauri/Cargo.lock` (including `url` 2.5.8 -> 2.5.9 / `form_urlencoded` 1.2.2 -> 1.2.3 for RUSTSEC-2026-0592, `cookie` -> 0.18.3 for RUSTSEC-2026-0594, `ws` 8.21.3 -> 8.23.1 for GHSA-37g9-w4hg-h9qr, `libc` 0.2.190 -> 0.2.191, and Tauri 2.13/2.14/2.6 alignment).
+
+### Fixed
+
+- **CI & Atlas pin (#123, #125):** Pinned Atlas 1.28.0 and regenerated `atlas/` boundary maps; consolidated Dependabot grouping and version parity checks (`tests/test_tauri_versions_in_step.py`).
 
 ## [2.4.1] - 2026-11-14
 
