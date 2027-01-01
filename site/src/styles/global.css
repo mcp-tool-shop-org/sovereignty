@@ -17,6 +17,21 @@
 @source "../../node_modules/@mcptoolshop/site-theme/**/*.{astro,html,js,ts}";
 
 /*
+ * Reflow & keyboard scroll guard (320px viewport):
+ * Prevent grid-child code cards from expanding past the viewport width and
+ * surface a clear focus ring when keyboard users tab into scrollable <pre>
+ * blocks.
+ */
+[data-copy-card] {
+  min-width: 0;
+}
+
+pre[tabindex="0"]:focus-visible {
+  outline: 2px solid var(--color-accent, #34d399);
+  outline-offset: 2px;
+}
+
+/*
  * F-FE-002 (Wave 9, a11y): skip-to-content link.
  *
  * Off-screen by default (clip path + 1px box keeps it focusable but invisible
