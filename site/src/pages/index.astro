@@ -1,6 +1,6 @@
 ---
 import '../styles/global.css';
-import BaseLayout from '../components/BaseLayout.astro';
+import BaseLayout from '@mcptoolshop/site-theme/components/BaseLayout.astro';
 import Hero from '@mcptoolshop/site-theme/components/Hero.astro';
 import Section from '@mcptoolshop/site-theme/components/Section.astro';
 import FeatureGrid from '@mcptoolshop/site-theme/components/FeatureGrid.astro';
@@ -89,68 +89,49 @@ for (const s of config.sections) {
   logoBadge={config.logoBadge}
   brandName={config.brandName}
   repoUrl={config.repoUrl}
-  npmUrl={config.npmUrl}
+  packageUrl={config.packageUrl}
+  packageLabel={config.packageLabel}
   footerText={config.footerText}
   nav={navItems}
 >
-  {/*
-    HACK: root landing page can't inject OG/Twitter meta — site-theme
-    BaseLayout has no head slot. Tracked upstream:
-    https://github.com/mcp-tool-shop-org/site-theme/issues/5
-    Restore <Fragment slot="head"> with og:* + twitter:* meta tags once
-    site-theme 0.3.0 ships the slot. Handbook subroutes already carry
-    the meta via Starlight's own head config.
-  */}
-  {/*
-    F-FE-002 (Wave 9, a11y): skip-to-content link as the first focusable
-    element of the page. Hidden until focused (sr-only-style off-screen
-    positioning), then anchored top-left and high-contrast for keyboard
-    users. Target is the `#main` div below — site-theme's BaseLayout wraps
-    the slot in its own <main> with no id, and we can't edit that package
-    here, so we add a tabbable `#main` landmark inside the slot instead.
-  */}
-  <a href="#main" class="skip-link">Skip to main content</a>
+  <Hero {...config.hero} />
 
-  <div id="main" tabindex="-1">
-    <Hero {...config.hero} />
+  {/*
+    F-FE-001 (Wave 9): "What's new in v2.0.0" — release highlights.
+    Positioned after Hero, before the existing Features section. Renders
+    via the standard Section + FeatureGrid pair so styling stays
+    consistent with the dispatched sections below; an extra paragraph
+    below the grid carries the migration / release-notes links (the
+    FeatureGrid `desc` field is plain text, so links live here instead).
+  */}
+  <Section id="whats-new" title="What's new in v2.0.0" subtitle="Three things to know about the v2 release.">
+    <FeatureGrid features={whatsNewFeatures} />
+    <p class="mt-6 text-sm text-dim">
+      Migrating from v1? See the
+      {' '}<a class="underline hover:text-heading" href="https://github.com/mcp-tool-shop-org/sovereignty/blob/main/docs/migration-v1-to-v2.md">migration guide</a>.
+      {' '}Or read the
+      {' '}<a class="underline hover:text-heading" href="https://github.com/mcp-tool-shop-org/sovereignty/blob/main/CHANGELOG.md">full release notes</a>.
+    </p>
+  </Section>
 
-    {/*
-      F-FE-001 (Wave 9): "What's new in v2.0.0" — release highlights.
-      Positioned after Hero, before the existing Features section. Renders
-      via the standard Section + FeatureGrid pair so styling stays
-      consistent with the dispatched sections below; an extra paragraph
-      below the grid carries the migration / release-notes links (the
-      FeatureGrid `desc` field is plain text, so links live here instead).
-    */}
-    <Section id="whats-new" title="What's new in v2.0.0" subtitle="Three things to know about the v2 release.">
-      <FeatureGrid features={whatsNewFeatures} />
-      <p class="mt-6 text-sm text-dim">
-        Migrating from v1? See the
-        {' '}<a class="underline hover:text-heading" href="https://github.com/mcp-tool-shop-org/sovereignty/blob/main/docs/migration-v1-to-v2.md">migration guide</a>.
-        {' '}Or read the
-        {' '}<a class="underline hover:text-heading" href="https://github.com/mcp-tool-shop-org/sovereignty/blob/main/CHANGELOG.md">full release notes</a>.
-      </p>
+  {/*
+    DOCS-D-003 (Wave 13 Stage 9-D): the existing `usage` code-cards section
+    below now carries a v2.1 desktop-app entry alongside the CLI
+    install/quick-start cards. The new card runs `npm --prefix app run tauri dev`
+    — see site/src/site-config.ts. Lock from triage: DO NOT add a "what's
+    new in v2.1" landing-page section here — Wave 11 ships that with the
+    v2.1 release announcement.
+  */}
+  {config.sections.map((s) => (
+    <Section id={s.id} title={s.title} subtitle={s.subtitle}>
+      {/*
+        Renderer branches. Keep this list in sync with KNOWN_SECTION_KINDS in
+        the frontmatter — the exhaustiveness loop above enforces that.
+      */}
+      {s.kind === 'features' && <FeatureGrid features={s.features} />}
+      {s.kind === 'data-table' && <DataTable columns={s.columns} rows={s.rows} />}
+      {s.kind === 'code-cards' && <CodeCardGrid cards={s.cards} />}
+      {s.kind === 'api' && <ApiList apis={s.apis} />}
     </Section>
-
-    {/*
-      DOCS-D-003 (Wave 13 Stage 9-D): the existing `usage` code-cards section
-      below now carries a v2.1 desktop-app entry alongside the CLI
-      install/quick-start cards. The new card runs `npm --prefix app run tauri dev`
-      — see site/src/site-config.ts. Lock from triage: DO NOT add a "what's
-      new in v2.1" landing-page section here — Wave 11 ships that with the
-      v2.1 release announcement.
-    */}
-    {config.sections.map((s) => (
-      <Section id={s.id} title={s.title} subtitle={s.subtitle}>
-        {/*
-          Renderer branches. Keep this list in sync with KNOWN_SECTION_KINDS in
-          the frontmatter — the exhaustiveness loop above enforces that.
-        */}
-        {s.kind === 'features' && <FeatureGrid features={s.features} />}
-        {s.kind === 'data-table' && <DataTable columns={s.columns} rows={s.rows} />}
-        {s.kind === 'code-cards' && <CodeCardGrid cards={s.cards} />}
-        {s.kind === 'api' && <ApiList apis={s.apis} />}
-      </Section>
-    ))}
-  </div>
+  ))}
 </BaseLayout>
