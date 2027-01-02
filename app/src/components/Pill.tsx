@@ -18,21 +18,22 @@ export function Pill({ variant = "neutral", live = false, children, title }: Pil
   // pseudo-element renders for sighted users (sibling to the role="status"
   // SR semantic). Reduced-motion handled in CSS.
   const cls = `${styles.pill} ${styles[variant] ?? ""} ${live ? styles.live : ""}`.trim();
-  // WEB-UI-D-027: mirror title into aria-label so screen-reader users hear
-  // the detail copy. `title` alone is hover-only on mouse — the audit-row
-  // failure-detail pill is exactly the user who needs the copy most.
-  const ariaLabel = title;
+  // WEB-UI-D-027 / WCAG 4.1.2: expose `title` copy to screen readers without
+  // placing prohibited `aria-label` on a generic `<span>`. Live pills carry
+  // `role="status"` (where `aria-label` is permitted); non-live pills expose
+  // extra `title` detail via visually-hidden text instead.
   // Spec §1 mandates `<span role="status">` for live-region pills. Biome's
   // useSemanticElements rule prefers `<output>` for role="status"; both have
   // identical screen-reader behavior. Honor the spec.
   return live ? (
     // biome-ignore lint/a11y/useSemanticElements: spec §1 mandates span role="status"
-    <span className={cls} role="status" title={title} aria-label={ariaLabel}>
+    <span className={cls} role="status" title={title} aria-label={title}>
       {children}
     </span>
   ) : (
-    <span className={cls} title={title} aria-label={ariaLabel}>
+    <span className={cls} title={title}>
       {children}
+      {title ? <span className={styles.srOnly}>{` — ${title}`}</span> : null}
     </span>
   );
 }

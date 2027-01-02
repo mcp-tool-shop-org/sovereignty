@@ -64,9 +64,9 @@
 }
 
 .dismiss {
-  background: transparent;
-  color: var(--sov-fg-muted);
-  border: 1px solid transparent;
+  background: var(--sov-bg);
+  color: var(--sov-fg);
+  border: 1px solid var(--sov-border);
   border-radius: var(--sov-radius);
   padding: 0.2rem 0.5rem;
   font-size: 1rem;
@@ -75,6 +75,7 @@
 }
 
 .dismiss:hover {
+  background: var(--sov-bg-elevated);
   color: var(--sov-fg);
-  border-color: var(--sov-border);
+  border-color: var(--sov-accent);
 }

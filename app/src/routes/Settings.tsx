@@ -230,6 +230,9 @@ export default function Settings() {
     return (
       <main className={styles.main}>
         <Nav />
+        <header className={styles.header}>
+          <h1>Settings</h1>
+        </header>
         <EmptyState
           glyph={<DisconnectedPlugGlyph />}
           title="Daemon not running"

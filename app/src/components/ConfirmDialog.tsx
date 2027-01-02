@@ -1,7 +1,7 @@
 // Confirm dialog — wraps native <dialog> with showModal()/close().
 // Spec §1: must use <dialog>, NOT <div role="dialog">.
 
-import { useEffect, useRef } from "react";
+import { useEffect, useId, useRef } from "react";
 import styles from "./ConfirmDialog.module.css";
 
 export interface ConfirmDialogProps {
@@ -27,6 +27,7 @@ export function ConfirmDialog({
   onCancel,
 }: ConfirmDialogProps) {
   const dialogRef = useRef<HTMLDialogElement>(null);
+  const titleId = useId();
 
   useEffect(() => {
     const dialog = dialogRef.current;
@@ -44,8 +45,15 @@ export function ConfirmDialog({
   };
 
   return (
-    <dialog ref={dialogRef} className={styles.dialog} onClose={handleClose}>
-      <h2 className={styles.title}>{title}</h2>
+    <dialog
+      ref={dialogRef}
+      className={styles.dialog}
+      onClose={handleClose}
+      aria-labelledby={titleId}
+    >
+      <h2 id={titleId} className={styles.title}>
+        {title}
+      </h2>
       <div className={styles.body}>{body}</div>
       <div className={styles.actions}>
         <button type="button" onClick={onCancel}>

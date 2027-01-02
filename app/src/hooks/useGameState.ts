@@ -26,10 +26,11 @@ export interface UseGameStateResult {
 /** Pick the most-recently-modified non-game-over game from a games list.
  * Exported for testing. */
 export function pickActiveGame(games: GameSummary[]): string | null {
-  if (games.length === 0) return null;
-  // GameSummary doesn't carry game_over — daemon already filters in /games.
-  // Sort by last_modified_iso descending and pick first.
-  const sorted = [...games].sort((a, b) => b.last_modified_iso.localeCompare(a.last_modified_iso));
+  const candidates = games.filter((g) => g.game_over !== true);
+  if (candidates.length === 0) return null;
+  const sorted = [...candidates].sort((a, b) =>
+    b.last_modified_iso.localeCompare(a.last_modified_iso),
+  );
   return sorted[0]?.game_id ?? null;
 }
 
@@ -62,7 +63,8 @@ export function useGameState(): UseGameStateResult {
       let resolvedId: string | null = null;
       let resolvedState: GameState | null = null;
       for (const g of sorted) {
-        const s = await client.game(g.game_id);
+        if (g.game_over === true) continue;
+        const s = await client.game(g.game_id, { summary: true });
         if (!s.game_over) {
           resolvedId = g.game_id;
           resolvedState = s;
@@ -89,17 +91,41 @@ export function useGameState(): UseGameStateResult {
     void refresh();
   }, [status, config, refresh]);
 
-  // SSE: re-fetch on game.state_changed for active game (single fetch per spec §8).
-  // Other events are payload-driven; do NOT re-fetch on anchor.batch_complete.
+  // SSE: fetch only the compact summary for the active game on
+  // game.state_changed (no full /games list scan). Fall back to refresh()
+  // only if the active game finishes so the view transitions cleanly.
+  const refreshActiveOnly = useCallback(
+    async (gameId: string) => {
+      const client = clientRef.current;
+      if (!client) return;
+      try {
+        const next = await client.game(gameId, { summary: true });
+        if (next.game_over) {
+          await refresh();
+          return;
+        }
+        setState(next);
+        setError(null);
+      } catch (e) {
+        setError(String(e));
+      }
+    },
+    [refresh],
+  );
+
   const handler = useCallback(
     (event: SSEEvent) => {
       if (event.type !== "game.state_changed") return;
       const data = event.data as { game_id?: string } | undefined;
       if (!data?.game_id) return;
+      if (!activeGameId) {
+        void refresh();
+        return;
+      }
       if (data.game_id !== activeGameId) return;
-      void refresh();
+      void refreshActiveOnly(activeGameId);
     },
-    [activeGameId, refresh],
+    [activeGameId, refresh, refreshActiveOnly],
   );
   useDaemonEvents(handler);
 

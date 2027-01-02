@@ -168,6 +168,7 @@ export interface GameSummary {
   max_rounds: number;
   players: string[];
   last_modified_iso: string;
+  game_over?: boolean;
 }
 
 // GET /games/{id}/pending-anchors entry shape.
@@ -193,6 +194,10 @@ export interface ProofMeta {
   envelope_hash: string;
   final: boolean;
   path: string;
+  /** Additive local anchor state emitted by GET /games/{id}/proofs to avoid
+   *  N+1 /anchor-status/{round} round-trips on Audit expansion. */
+  anchor_status?: AnchorStatus;
+  txid?: string;
 }
 
 // Per-round anchor status response (GET /games/{id}/anchor-status/{round}).

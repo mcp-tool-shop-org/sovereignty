@@ -117,16 +117,21 @@ def _now_iso() -> str:
 def _pid_alive(pid: int) -> bool:
     """Return True if a process with ``pid`` is alive on this OS.
 
+    Windows: calls ``_pid_alive_windows(pid)`` (``OpenProcess`` +
+    ``GetExitCodeProcess`` == ``STILL_ACTIVE``) directly. Never calls
+    ``os.kill(pid, 0)`` on Windows because ``signal.CTRL_C_EVENT == 0`` on
+    Win32, causing ``os.kill(pid, 0)`` to invoke
+    ``GenerateConsoleCtrlEvent(CTRL_C_EVENT, pid)`` and broadcast a real
+    Ctrl-C interrupt into the caller's console session.
+
     POSIX: ``os.kill(pid, 0)`` raises ``ProcessLookupError`` if the pid is
     dead, ``PermissionError`` if it's alive but owned by a different user
     (treat as alive — we only care about liveness, not ownership).
-
-    Windows: ``os.kill`` doesn't support signal 0 in a portable way;
-    fall back to ``OpenProcess``-style probe via the ``ctypes`` stdlib
-    bindings only if the simple ``os.kill(pid, 0)`` raises ``OSError``.
     """
     if pid <= 0:
         return False
+    if sys.platform == "win32":
+        return _pid_alive_windows(pid)
     try:
         os.kill(pid, 0)
     except ProcessLookupError:
@@ -136,19 +141,15 @@ def _pid_alive(pid: int) -> bool:
         # for our "is something there" check.
         return True
     except OSError:
-        # Windows / other quirks. Fall back to a best-effort import probe.
-        if sys.platform == "win32":
-            return _pid_alive_windows(pid)
         return False
     return True
 
 
 def _pid_alive_windows(pid: int) -> bool:  # pragma: no cover - windows only
-    """Windows-specific liveness probe via ``ctypes`` ``OpenProcess``.
+    """Windows liveness probe via ``ctypes`` ``OpenProcess``.
 
-    ``os.kill(pid, 0)`` is implemented on Windows in modern CPython but
-    its semantics differ; this fallback exists so we can be explicit
-    about what "alive" means on Windows: a process handle can be opened
+    Primary liveness check on Windows (avoiding ``os.kill(pid, 0)``, which
+    broadcasts ``CTRL_C_EVENT`` on Win32): a process handle can be opened
     with ``PROCESS_QUERY_LIMITED_INFORMATION`` and its exit code is
     ``STILL_ACTIVE`` (259).
     """
@@ -595,14 +596,14 @@ def stop_daemon() -> bool:
 
     try:
         if sys.platform == "win32":
-            # SIGTERM is not delivered cleanly on Windows console
-            # processes; CTRL_BREAK_EVENT to the new process group is
-            # the spec-aligned signal. Fall back to terminate() if the
-            # break event raises (e.g. detached without a console).
-            try:  # pragma: no cover - windows only
-                os.kill(pid, signal.CTRL_BREAK_EVENT)
-            except (OSError, AttributeError):
-                _terminate_windows(pid)
+            # _spawn_detached() launches the daemon with DETACHED_PROCESS |
+            # CREATE_NEW_PROCESS_GROUP (no console). Calling
+            # os.kill(pid, signal.CTRL_BREAK_EVENT) invokes
+            # GenerateConsoleCtrlEvent, which can broadcast CTRL_BREAK_EVENT
+            # into the caller's own console group instead of a detached child.
+            # DAEMON-004 above already verified `pid` belongs to sov_daemon,
+            # so terminate only that verified process handle directly.
+            _terminate_windows(pid)
         else:
             os.kill(pid, signal.SIGTERM)
     except ProcessLookupError:
@@ -803,9 +804,10 @@ def _is_sov_daemon_pid(pid: int) -> bool:
 
 
 def _terminate_windows(pid: int) -> None:  # pragma: no cover - windows only
-    """Windows fallback: ``TerminateProcess`` via ``ctypes``.
+    """Windows stop path: ``TerminateProcess`` via ``ctypes``.
 
-    Used when ``CTRL_BREAK_EVENT`` cannot reach the detached daemon.
+    Terminates only the verified daemon PID handle directly without
+    broadcasting ``CTRL_BREAK_EVENT`` into the caller's console session.
     """
     try:
         import ctypes

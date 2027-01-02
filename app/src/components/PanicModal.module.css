@@ -43,6 +43,10 @@
   overflow-y: auto;
 }
 
+.payload dl {
+  margin: 0;
+}
+
 .payload dt {
   color: var(--sov-fg-muted);
   font-size: 0.75rem;

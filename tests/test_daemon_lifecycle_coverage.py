@@ -102,6 +102,7 @@ def test_pid_alive_maps_kill_errors(
         raise raised
 
     monkeypatch.setattr(os, "kill", fake_kill)
+    _use_platform(monkeypatch, "linux")
     assert lifecycle._pid_alive(4321) is expected
 
 
@@ -114,11 +115,11 @@ def test_pid_alive_other_oserror_on_posix_is_dead(monkeypatch: pytest.MonkeyPatc
     assert lifecycle._pid_alive(4321) is False
 
 
-def test_pid_alive_other_oserror_on_windows_falls_back_to_probe(
+def test_pid_alive_windows_uses_openprocess_probe_never_os_kill(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    def fake_kill(pid: int, sig: int) -> None:
-        raise OSError("weird")
+    def forbidden_kill(pid: int, sig: int) -> None:
+        raise AssertionError(f"os.kill({pid}, {sig}) must not be called on win32")
 
     probed: list[int] = []
 
@@ -126,7 +127,7 @@ def test_pid_alive_other_oserror_on_windows_falls_back_to_probe(
         probed.append(pid)
         return True
 
-    monkeypatch.setattr(os, "kill", fake_kill)
+    monkeypatch.setattr(os, "kill", forbidden_kill)
     monkeypatch.setattr(lifecycle, "_pid_alive_windows", fake_probe)
     _use_platform(monkeypatch, "win32")
     assert lifecycle._pid_alive(4321) is True
@@ -702,8 +703,9 @@ def test_stop_daemon_posix_timeout_reports_kill_9_and_keeps_handshake(
 
 
 def test_stop_daemon_windows_timeout_reports_taskkill(monkeypatch: pytest.MonkeyPatch) -> None:
-    _arm_live_daemon(monkeypatch, "win32", [True] * 50)
-    monkeypatch.setattr(signal, "CTRL_BREAK_EVENT", 1, raising=False)
+    signalled = _arm_live_daemon(monkeypatch, "win32", [True] * 50)
+    terminated: list[int] = []
+    monkeypatch.setattr(lifecycle, "_terminate_windows", terminated.append)
     _use_fake_time(monkeypatch)
 
     with pytest.raises(RuntimeError) as excinfo:
@@ -712,39 +714,43 @@ def test_stop_daemon_windows_timeout_reports_taskkill(monkeypatch: pytest.Monkey
     message = str(excinfo.value)
     assert "taskkill /F /PID 4242" in message
     assert "kill -9" not in message
+    assert signalled == []
+    assert terminated == [4242]
 
 
-def test_stop_daemon_windows_sends_ctrl_break(monkeypatch: pytest.MonkeyPatch) -> None:
+def test_stop_daemon_windows_terminates_pid_directly_without_ctrl_break(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
     signalled = _arm_live_daemon(monkeypatch, "win32", [])
-    monkeypatch.setattr(signal, "CTRL_BREAK_EVENT", 1, raising=False)
     terminated: list[int] = []
     monkeypatch.setattr(lifecycle, "_terminate_windows", terminated.append)
     _use_fake_time(monkeypatch, step=0.01)
 
     assert lifecycle.stop_daemon() is True
 
-    assert signalled == [(4242, 1)]
-    assert terminated == []
+    assert signalled == []
+    assert terminated == [4242]
     assert not lifecycle.daemon_file_path().exists()
 
 
-@pytest.mark.parametrize("error", [OSError("no console"), ProcessLookupError()])
-def test_stop_daemon_windows_falls_back_to_terminate_when_break_fails(
-    monkeypatch: pytest.MonkeyPatch, error: OSError
+def test_stop_daemon_windows_never_calls_os_kill_and_handles_gone_pid(
+    monkeypatch: pytest.MonkeyPatch,
 ) -> None:
     _arm_live_daemon(monkeypatch, "win32", [])
-    monkeypatch.setattr(signal, "CTRL_BREAK_EVENT", 1, raising=False)
 
-    def failing_kill(pid: int, sig: int) -> None:
-        raise error
+    def forbidden_kill(pid: int, sig: int) -> None:
+        raise AssertionError(f"os.kill({pid}, {sig}) must not be called on win32")
 
-    monkeypatch.setattr(os, "kill", failing_kill)
-    terminated: list[int] = []
-    monkeypatch.setattr(lifecycle, "_terminate_windows", terminated.append)
+    monkeypatch.setattr(os, "kill", forbidden_kill)
+
+    def gone(_pid: int) -> None:
+        raise ProcessLookupError
+
+    monkeypatch.setattr(lifecycle, "_terminate_windows", gone)
     _use_fake_time(monkeypatch, step=0.01)
 
     assert lifecycle.stop_daemon() is True
-    assert terminated == [4242]
+    assert not lifecycle.daemon_file_path().exists()
 
 
 # --------------------------------------------------------------------------- identity checks

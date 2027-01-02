@@ -1,7 +1,11 @@
 import { act, renderHook, waitFor } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import type { GameSummary } from "../types/daemon";
+import type { GameSummary, SSEEvent } from "../types/daemon";
 import type { GameState } from "../types/game";
+
+const sseHolder = vi.hoisted(() => ({
+  handler: null as ((event: SSEEvent) => void) | null,
+}));
 
 const mockConfig = {
   pid: 1,
@@ -25,7 +29,9 @@ vi.mock("./useDaemon", () => ({
 }));
 
 vi.mock("./useDaemonEvents", () => ({
-  useDaemonEvents: () => {},
+  useDaemonEvents: (fn: (event: SSEEvent) => void) => {
+    sseHolder.handler = fn;
+  },
 }));
 
 import { pickActiveGame, useGameState } from "./useGameState";
@@ -63,6 +69,14 @@ describe("pickActiveGame", () => {
     const games = [summary("s2", "10:00:00Z"), summary("s1", "10:00:00Z")];
     const result = pickActiveGame(games);
     expect(["s1", "s2"]).toContain(result);
+  });
+
+  it("skips finished games when game_over is true", () => {
+    const games = [
+      { ...summary("old_active", "01:00:00Z"), game_over: false },
+      { ...summary("newest_over", "12:00:00Z"), game_over: true },
+    ];
+    expect(pickActiveGame(games)).toBe("old_active");
   });
 });
 
@@ -124,10 +138,10 @@ describe("useGameState.refresh (F-1098ef9e)", () => {
     ];
     fetchMock.mockImplementation((url: string) => {
       if (url.endsWith("/games")) return Promise.resolve(jsonResponse(games));
-      if (url.endsWith("/games/s_newest_over")) return Promise.resolve(jsonResponse(state(true)));
-      if (url.endsWith("/games/s_newer_in_progress"))
+      if (url.includes("/games/s_newest_over")) return Promise.resolve(jsonResponse(state(true)));
+      if (url.includes("/games/s_newer_in_progress"))
         return Promise.resolve(jsonResponse(state(false)));
-      if (url.endsWith("/games/s_old_in_progress"))
+      if (url.includes("/games/s_old_in_progress"))
         return Promise.resolve(jsonResponse(state(false)));
       return Promise.reject(new Error(`unhandled ${url}`));
     });
@@ -140,5 +154,43 @@ describe("useGameState.refresh (F-1098ef9e)", () => {
       expect(result.current.activeGameId).toBe("s_newer_in_progress");
     });
     expect(result.current.state?.game_over).toBe(false);
+  });
+
+  it("skips game_over summaries without probing them and fetches only ?view=summary on SSE", async () => {
+    const games: GameSummary[] = [
+      { ...listing("s_over_1", "2026-05-02T12:00:00Z"), game_over: true },
+      { ...listing("s_over_2", "2026-05-02T11:00:00Z"), game_over: true },
+      { ...listing("s_active", "2026-05-02T10:00:00Z"), game_over: false },
+    ];
+    let round = 1;
+    fetchMock.mockImplementation((url: string) => {
+      if (url.endsWith("/games")) return Promise.resolve(jsonResponse(games));
+      if (url.endsWith("/games/s_active?view=summary")) {
+        return Promise.resolve(jsonResponse({ ...state(false), current_round: round }));
+      }
+      return Promise.reject(new Error(`unexpected fetch ${url}`));
+    });
+
+    const { result } = renderHook(() => useGameState());
+    await waitFor(() => {
+      expect(result.current.activeGameId).toBe("s_active");
+    });
+    expect(result.current.state?.current_round).toBe(1);
+
+    // Zero probes to finished games.
+    const urlsBeforeSse = fetchMock.mock.calls.map(([u]) => String(u));
+    expect(urlsBeforeSse.some((u) => u.includes("s_over_"))).toBe(false);
+
+    // Live SSE update for active game fetches ONLY /games/s_active?view=summary (no /games scan).
+    fetchMock.mockClear();
+    round = 2;
+    await act(async () => {
+      sseHolder.handler?.({ type: "game.state_changed", data: { game_id: "s_active" } });
+    });
+    await waitFor(() => {
+      expect(result.current.state?.current_round).toBe(2);
+    });
+    const sseUrls = fetchMock.mock.calls.map(([u]) => String(u));
+    expect(sseUrls).toEqual(["http://127.0.0.1:47823/games/s_active?view=summary"]);
   });
 });

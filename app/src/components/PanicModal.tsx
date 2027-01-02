@@ -93,14 +93,21 @@ export function PanicModal() {
             The desktop shell hit an unrecoverable error. Dismiss this dialog and relaunch the app
             to continue. If the error recurs, file an issue with the details below.
           </p>
-          <dl className={styles.payload}>
-            <dt>Message</dt>
-            <dd>{panic.message}</dd>
-            <dt>Location</dt>
-            <dd>{panic.location}</dd>
-            <dt>Timestamp</dt>
-            <dd>{panic.timestamp_iso}</dd>
-          </dl>
+          <section
+            className={styles.payload}
+            aria-label="Fatal error details"
+            // biome-ignore lint/a11y/noNoninteractiveTabindex: scrollable error payload must be keyboard-focusable (WCAG 2.1.1)
+            tabIndex={0}
+          >
+            <dl>
+              <dt>Message</dt>
+              <dd>{panic.message}</dd>
+              <dt>Location</dt>
+              <dd>{panic.location}</dd>
+              <dt>Timestamp</dt>
+              <dd>{panic.timestamp_iso}</dd>
+            </dl>
+          </section>
           <div className={styles.actions}>
             <button type="button" className={styles.dismiss} onClick={onDismiss}>
               Dismiss

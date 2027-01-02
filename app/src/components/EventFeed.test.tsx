@@ -8,7 +8,7 @@ describe("EventFeed", () => {
     expect(screen.getByText("(nothing)")).toBeTruthy();
   });
 
-  it("renders ul with aria-live='polite' (spec §1)", () => {
+  it("renders keyboard-scrollable ul with aria-live='polite' and label (spec §1)", () => {
     const entries: FeedEntry[] = [
       {
         ts: Date.parse("2026-05-02T12:34:56Z"),
@@ -18,6 +18,8 @@ describe("EventFeed", () => {
     const { container } = render(<EventFeed events={entries} />);
     const ul = container.querySelector("ul");
     expect(ul?.getAttribute("aria-live")).toBe("polite");
+    expect(ul?.getAttribute("tabindex")).toBe("0");
+    expect(ul?.getAttribute("aria-label")).toBe("Recent events");
   });
 
   it("limits visible items to last N", () => {
