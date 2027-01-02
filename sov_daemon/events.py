@@ -91,6 +91,7 @@ class EventBroadcaster:
         # under free-threaded CPython too.
         self._lock = threading.Lock()
         self._poll_task: asyncio.Task[None] | None = None
+        self._initial_poll_done: asyncio.Event | None = None
         # Track per-game state.json mtimes so we can detect changes.
         # Empty dict means "never polled yet" — the first poll seeds
         # the dict and only emits events on subsequent changes.
@@ -121,8 +122,16 @@ class EventBroadcaster:
             # makes the discipline visible.
             with self._lock:
                 if self._poll_task is None or self._poll_task.done():
+                    self._initial_poll_done = asyncio.Event()
                     self._poll_task = asyncio.create_task(self._poll_state_changes())
         return queue
+
+    async def wait_initial_poll(self) -> None:
+        """Wait until the active poller has completed its initial mtime baseline."""
+        with self._lock:
+            ready = self._initial_poll_done
+        if ready is not None:
+            await ready.wait()
 
     def subscribers_count(self) -> int:
         """Return the current number of active SSE subscribers.
@@ -138,15 +147,20 @@ class EventBroadcaster:
     async def unsubscribe(self, queue: asyncio.Queue[tuple[str, dict[str, Any]]]) -> None:
         """Drop a listener. Stops the poll task when the last one leaves."""
         task_to_cancel: asyncio.Task[None] | None = None
+        ready_to_release: asyncio.Event | None = None
         with self._lock:
             self._subscribers.discard(queue)
             if not self._subscribers and self._poll_task is not None:
                 task_to_cancel = self._poll_task
                 self._poll_task = None
+                ready_to_release = self._initial_poll_done
+                self._initial_poll_done = None
                 # Re-seed mtimes on next subscribe — a long idle gap
                 # would otherwise dump every changed state.json as a
                 # single burst when polling resumes.
                 self._last_mtimes = {}
+        if ready_to_release is not None:
+            ready_to_release.set()
         if task_to_cancel is not None:
             task_to_cancel.cancel()
 
@@ -190,6 +204,8 @@ class EventBroadcaster:
         evicted from the tracking dict silently — the daemon doesn't
         emit a ``game.removed`` event in v2.1.
         """
+        with self._lock:
+            initial_done = self._initial_poll_done
         try:
             while True:
                 try:
@@ -216,11 +232,17 @@ class EventBroadcaster:
                             "exception_detail": str(exc),
                         },
                     )
+                finally:
+                    if initial_done is not None and not initial_done.is_set():
+                        initial_done.set()
                 await asyncio.sleep(_STATE_POLL_INTERVAL_SECONDS)
         except asyncio.CancelledError:
             # Clean cancellation on last-unsubscribe. Re-raise so the
             # task transitions to CANCELLED rather than DONE.
             raise
+        finally:
+            if initial_done is not None and not initial_done.is_set():
+                initial_done.set()
 
     def _scan_state_mtimes(self) -> dict[str, float] | None:
         """Read per-game state.json mtimes from disk (safe to run in a worker thread)."""
@@ -473,8 +495,12 @@ async def sse_stream(app: Starlette, *, network: str, readonly: bool) -> AsyncIt
     logger.debug("sse.stream.starting")
     broadcaster = get_broadcaster(app)
     queue = await broadcaster.subscribe()
-    logger.debug("sse.stream.subscribed")
     try:
+        # Ensure the initial off-loop mtime snapshot finishes before emitting
+        # daemon.ready so immediate post-ready writes are never swallowed into
+        # the initial baseline.
+        await broadcaster.wait_initial_poll()
+        logger.debug("sse.stream.subscribed")
         ready_payload = {
             "network": network,
             "readonly": readonly,
