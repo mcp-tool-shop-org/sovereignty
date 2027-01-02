@@ -386,3 +386,199 @@ async def test_async_transport_fetch_tx_memos_offline(monkeypatch: pytest.Monkey
     assert await t.fetch_tx_memos("TX_NET_ERR") == (None, [])
     assert await t.tx_exists("TX_OK") is True
     assert await t.tx_exists("TX_NOT_FOUND") is False
+
+
+async def test_async_transport_fetch_tx_memos_defensive_branches(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    from sov_transport.xrpl_async import AsyncXRPLTransport
+    from sov_transport.xrpl_internals import XRPLNetwork
+
+    t = AsyncXRPLTransport(network=XRPLNetwork.TESTNET)
+    with pytest.raises(ValueError, match="txid must be non-empty"):
+        await t.fetch_tx_memos("")
+
+    memo_hex = f"sov|sha256:{'c' * 64}".encode().hex().upper()
+
+    class _ExplodingOkResp:
+        result: dict[str, Any] = {}
+
+        def is_successful(self) -> bool:
+            raise RuntimeError("bad status")
+
+    class _MixedMemosResp:
+        result: dict[str, Any] = {
+            "Memos": [
+                "not-a-dict",
+                {"Memo": "not-a-dict"},
+                {"Memo": {"MemoData": memo_hex}},
+            ]
+        }
+
+        def is_successful(self) -> bool:
+            return True
+
+    class _FakeClient:
+        def __init__(self, url: str) -> None:
+            self.url = url
+
+        async def request(self, req: Any) -> Any:
+            if req.transaction == "TX_BOOM_OK":
+                return _ExplodingOkResp()
+            return _MixedMemosResp()
+
+        async def aclose(self) -> None:
+            return None
+
+    class _FakeTx:
+        def __init__(self, transaction: str) -> None:
+            self.transaction = transaction
+
+    xrpl_mod = types.ModuleType("xrpl")
+    xrpl_asyncio = types.ModuleType("xrpl.asyncio")
+    xrpl_clients = types.ModuleType("xrpl.asyncio.clients")
+    xrpl_models = types.ModuleType("xrpl.models")
+    xrpl_clients.AsyncJsonRpcClient = _FakeClient  # type: ignore[attr-defined]
+    xrpl_models.Tx = _FakeTx  # type: ignore[attr-defined]
+    monkeypatch.setitem(sys.modules, "xrpl", xrpl_mod)
+    monkeypatch.setitem(sys.modules, "xrpl.asyncio", xrpl_asyncio)
+    monkeypatch.setitem(sys.modules, "xrpl.asyncio.clients", xrpl_clients)
+    monkeypatch.setitem(sys.modules, "xrpl.models", xrpl_models)
+
+    assert await t.fetch_tx_memos("TX_BOOM_OK") == (None, [])
+    assert await t.fetch_tx_memos("TX_MIXED") == (True, [f"sov|sha256:{'c' * 64}"])
+
+    monkeypatch.setitem(sys.modules, "xrpl.asyncio.clients", None)
+    with pytest.raises(RuntimeError, match="xrpl-py is not installed"):
+        await t.fetch_tx_memos("TX_ANY")
+
+
+def test_project_game_summary_defensive_branches() -> None:
+    from sov_daemon.server import _compact_id_items, _project_game_summary
+
+    assert _compact_id_items("not-a-list") == []
+    assert _compact_id_items(["raw", {"other": 1}, {"id": "v1"}]) == [
+        {"id": 0},
+        {"id": 1},
+        {"id": "v1"},
+    ]
+
+    summary = _project_game_summary(
+        {
+            "config": {},
+            "players": [
+                "skip-non-dict",
+                {
+                    "name": "Alice",
+                    "vouchers_held": "bad",
+                    "active_deals": ["d-raw"],
+                    "active_treaties": None,
+                    "resources": "bad",
+                },
+            ],
+        }
+    )
+    assert len(summary["players"]) == 1
+    assert summary["players"][0]["vouchers_held"] == []
+    assert summary["players"][0]["active_deals"] == [{"id": 0}]
+    assert summary["players"][0]["active_treaties"] == []
+    assert summary["players"][0]["resources"] == {}
+
+
+async def test_verify_round_edge_branches_async_and_legacy(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    from sov_engine.proof import record_anchors
+
+    app = _build_app(tmp_path, monkeypatch)
+    _seed_batched_game(tmp_path, "s107", rounds=4)
+    record_anchors(
+        "s107",
+        {
+            "1": "TX_INDET",
+            "2": "TX_WRONG_HASH",
+            "3": "TX_NO_RESET",
+            "4": "TX_LEGACY",
+        },
+    )
+
+    monkeypatch.setattr(
+        "sov_transport.resets._now",
+        lambda: datetime(2026, 4, 1, tzinfo=UTC),
+    )
+    fake_async = _FakeAsyncTransport(
+        {
+            "TX_INDET": (None, []),
+            "TX_WRONG_HASH": (True, ["sov|sha256:" + "f" * 64]),
+            "TX_NO_RESET": (False, []),
+        }
+    )
+    monkeypatch.setattr("sov_daemon.server.get_verify_transport", lambda network: fake_async)
+
+    transport = httpx.ASGITransport(app=app)
+    async with httpx.AsyncClient(transport=transport, base_url="http://test") as client:
+        r1 = await client.get("/games/s107/verify/1", headers=_AUTH)
+        r2 = await client.get("/games/s107/verify/2", headers=_AUTH)
+        r3 = await client.get("/games/s107/verify/3", headers=_AUTH)
+
+    assert r1.json()["chain_lookup"] == "lookup_failed"
+    assert r2.json()["chain_lookup"] == "not_found"
+    assert r3.json()["chain_lookup"] == "not_found"
+
+    class _AsyncLegacyTransport:
+        def __init__(self, verdict: str, exists: bool | None) -> None:
+            self._verdict = verdict
+            self._exists = exists
+
+        async def is_anchored_on_chain(self, txid: str, expected_hash: str) -> str:
+            return self._verdict
+
+        async def tx_exists(self, txid: str) -> bool | None:
+            return self._exists
+
+    class _SyncLegacyTransport:
+        def is_anchored_on_chain(self, txid: str, expected_hash: str) -> str:
+            return "not_found"
+
+        def tx_exists(self, txid: str) -> bool | None:
+            return False
+
+    monkeypatch.setattr(
+        "sov_transport.resets._now",
+        lambda: datetime(2026, 12, 1, tzinfo=UTC),
+    )
+    async with httpx.AsyncClient(transport=transport, base_url="http://test") as client:
+        monkeypatch.setattr(
+            "sov_daemon.server.get_verify_transport",
+            lambda network: _AsyncLegacyTransport("found", True),
+        )
+        r_found = await client.get("/games/s107/verify/4", headers=_AUTH)
+        assert r_found.json()["chain_lookup"] == "found"
+
+        monkeypatch.setattr(
+            "sov_daemon.server.get_verify_transport",
+            lambda network: _AsyncLegacyTransport("not_found", False),
+        )
+        r_reset = await client.get("/games/s107/verify/4", headers=_AUTH)
+        assert r_reset.json()["chain_lookup"] == "reset"
+
+        monkeypatch.setattr(
+            "sov_daemon.server.get_verify_transport",
+            lambda network: _AsyncLegacyTransport("not_found", True),
+        )
+        r_nf = await client.get("/games/s107/verify/4", headers=_AUTH)
+        assert r_nf.json()["chain_lookup"] == "not_found"
+
+        monkeypatch.setattr(
+            "sov_daemon.server.get_verify_transport",
+            lambda network: _AsyncLegacyTransport("unexpected", True),
+        )
+        r_unk = await client.get("/games/s107/verify/4", headers=_AUTH)
+        assert r_unk.json()["chain_lookup"] == "lookup_failed"
+
+        monkeypatch.setattr(
+            "sov_daemon.server.get_verify_transport",
+            lambda network: _SyncLegacyTransport(),
+        )
+        r_sync_reset = await client.get("/games/s107/verify/4", headers=_AUTH)
+        assert r_sync_reset.json()["chain_lookup"] == "reset"
