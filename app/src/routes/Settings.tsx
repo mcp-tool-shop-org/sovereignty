@@ -56,44 +56,15 @@ function daemonLogPathHint(): string {
 }
 
 export default function Settings() {
-  const { status, config, error, stopDaemon, startDaemon } = useDaemon();
+  const { status, config, error, startedByShell, stopDaemon, startDaemon } = useDaemon();
   const [busy, setBusy] = useState(false);
   const [targetNetwork, setTargetNetwork] = useState<XRPLNetwork | null>(null);
   // null = not yet probed. Empty Map is a successful probe with zero pending.
   const [pendingByGame, setPendingByGame] = useState<Map<string, number> | null>(null);
   const [pendingProbeError, setPendingProbeError] = useState<string | null>(null);
-  // null = not yet probed; once probed we have a definite boolean. Field-
-  // missing on the wire is normalized to `false` (fail-closed) below.
-  const [startedByShell, setStartedByShell] = useState<boolean | null>(null);
   const [confirmOpen, setConfirmOpen] = useState(false);
   const [pendingMode, setPendingMode] = useState<"network" | "mode" | null>(null);
   const [restartError, setRestartError] = useState<string | null>(null);
-
-  // Read started_by_shell directly off the daemon-status response. Spec §4
-  // pins this as the source of truth for Guardrail #1; no `?? true` fallback
-  // — that was the audit finding (WEB-UI-002, dead-code guardrail).
-  useEffect(() => {
-    if (status !== "running") {
-      setStartedByShell(null);
-      return;
-    }
-    let cancelled = false;
-    (async () => {
-      try {
-        const s = await daemonStatus();
-        if (!cancelled) {
-          // Fail closed: an old shell binary that doesn't ship the field
-          // (undefined) is treated as externally-started. Stricter, safer.
-          setStartedByShell(s.started_by_shell === true);
-        }
-      } catch {
-        if (!cancelled) setStartedByShell(false);
-      }
-    })();
-    return () => {
-      cancelled = true;
-    };
-  }, [status]);
 
   // Probe pending-anchors via GET /health's pending_anchors_summary (single
   // HTTP request instead of an N+1 /games -> /pending-anchors waterfall —
