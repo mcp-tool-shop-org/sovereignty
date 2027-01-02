@@ -1983,3 +1983,78 @@ def test_json_formatter_keeps_explicit_exception_fields() -> None:
     payload = json.loads(JsonLineFormatter().format(record))
     assert payload["exception_type"] == "Custom"
     assert "exception_detail" not in payload
+
+
+async def test_games_and_poll_offload_blocking_io_off_event_loop(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """27d62b78: GET /games and SSE mtime polling offload blocking filesystem
+    scans via asyncio.to_thread so concurrent event-loop tasks stay responsive."""
+    import threading
+    import time as _time
+
+    from sov_daemon import events as events_mod
+    from sov_daemon import server as srv
+
+    _seed_game(tmp_path, "s1")
+    main_tid = threading.get_ident()
+    games_tids: list[int] = []
+    poll_tids: list[int] = []
+
+    real_list_saved = srv.list_saved_games
+
+    def _slow_list_saved() -> Any:
+        games_tids.append(threading.get_ident())
+        _time.sleep(0.05)
+        return real_list_saved()
+
+    monkeypatch.setattr(srv, "list_saved_games", _slow_list_saved)
+
+    ticks = 0
+
+    async def _loop_heartbeat(done: asyncio.Event) -> None:
+        nonlocal ticks
+        while not done.is_set():
+            ticks += 1
+            await asyncio.sleep(0.005)
+
+    done = asyncio.Event()
+    hb = asyncio.create_task(_loop_heartbeat(done))
+    try:
+        async with _client(_make_app()) as c:
+            r = await c.get("/games", headers=_AUTH)
+    finally:
+        done.set()
+        await hb
+
+    assert r.status_code == 200
+    assert games_tids and games_tids[0] != main_tid
+    assert ticks >= 2, "event loop must stay responsive while GET /games reads disk"
+
+    # Also verify EventBroadcaster._poll_state_changes runs _scan_state_mtimes off-loop
+    monkeypatch.setattr(events_mod, "_STATE_POLL_INTERVAL_SECONDS", 0)
+    broadcaster = events_mod.EventBroadcaster()
+    scanned = asyncio.Event()
+    real_scan = broadcaster._scan_state_mtimes
+
+    def _tracking_scan() -> dict[str, float] | None:
+        poll_tids.append(threading.get_ident())
+        res = real_scan()
+        return res
+
+    monkeypatch.setattr(broadcaster, "_scan_state_mtimes", _tracking_scan)
+    orig_apply = broadcaster._apply_state_mtimes
+
+    def _tracking_apply(seen: dict[str, float]) -> None:
+        orig_apply(seen)
+        scanned.set()
+
+    monkeypatch.setattr(broadcaster, "_apply_state_mtimes", _tracking_apply)
+    task = asyncio.create_task(broadcaster._poll_state_changes())
+    try:
+        await asyncio.wait_for(scanned.wait(), timeout=5)
+    finally:
+        task.cancel()
+        with pytest.raises(asyncio.CancelledError):
+            await task
+    assert poll_tids and poll_tids[0] != main_tid

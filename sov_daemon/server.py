@@ -353,27 +353,8 @@ def _proof_path_for_round(game_id: str, round_key: str) -> Path | None:
 # ---------------------------------------------------------------------------
 
 
-async def health_handler(request: Request) -> JSONResponse:
-    """``GET /health`` — liveness, version, network, readonly, uptime.
-
-    Spec §4 shape::
-
-        {"status":"ok","version":"2.1.0","network":"testnet",
-         "readonly":false,"ipc_version":1,"uptime_seconds":142,
-         "pending_anchors_summary": {"<game_id>": {"pending_count": N,
-            "oldest_added_iso": "..."}}}
-
-    DAEMON-B-012 (Wave 9): the ``pending_anchors_summary`` field is a
-    cheap rollup that ``sov doctor`` and the audit-viewer can consume to
-    surface "N rounds queued, oldest from <iso>" without each consumer
-    walking the games dir themselves. Per-game counts only — no
-    per-round detail; that lives at ``/games/{id}/pending-anchors``.
-    Empty when no game has any pending row.
-    """
-    state = request.app.state
-    started_monotonic: float = state.started_monotonic
-    uptime_seconds = max(0, int(time.monotonic() - started_monotonic))
-
+def _collect_health_pending_summary() -> dict[str, dict[str, Any]]:
+    """Scan saved games for pending anchor counts (offloaded to worker thread — 27d62b78)."""
     pending_summary: dict[str, dict[str, Any]] = {}
     try:
         from sov_engine.io_utils import games_dir as _games_dir
@@ -401,6 +382,30 @@ async def health_handler(request: Request) -> JSONResponse:
     except Exception:  # noqa: BLE001
         # /health must not fail on a games-dir hiccup — fall back to empty.
         pending_summary = {}
+    return pending_summary
+
+
+async def health_handler(request: Request) -> JSONResponse:
+    """``GET /health`` — liveness, version, network, readonly, uptime.
+
+    Spec §4 shape::
+
+        {"status":"ok","version":"2.1.0","network":"testnet",
+         "readonly":false,"ipc_version":1,"uptime_seconds":142,
+         "pending_anchors_summary": {"<game_id>": {"pending_count": N,
+            "oldest_added_iso": "..."}}}
+
+    DAEMON-B-012 (Wave 9): the ``pending_anchors_summary`` field is a
+    cheap rollup that ``sov doctor`` and the audit-viewer can consume to
+    surface "N rounds queued, oldest from <iso>" without each consumer
+    walking the games dir themselves. Per-game counts only — no
+    per-round detail; that lives at ``/games/{id}/pending-anchors``.
+    Empty when no game has any pending row.
+    """
+    state = request.app.state
+    started_monotonic: float = state.started_monotonic
+    uptime_seconds = max(0, int(time.monotonic() - started_monotonic))
+    pending_summary = await asyncio.to_thread(_collect_health_pending_summary)
 
     payload: dict[str, Any] = {
         "status": "ok",
@@ -414,21 +419,8 @@ async def health_handler(request: Request) -> JSONResponse:
     return _json_response(payload)
 
 
-async def games_handler(_request: Request) -> JSONResponse:
-    """``GET /games`` — mirrors ``sov games --json``.
-
-    Returns a JSON array of saved-game summaries (game_id, ruleset,
-    current_round, max_rounds, players, last_modified_iso). The CLI
-    additionally annotates ``active`` from ``.sov/active-game``; the
-    daemon does too so audit viewers can highlight the current game
-    without separately reading the pointer file.
-
-    Falls back to a direct scan of ``.sov/games/`` when the engine's
-    summarizer crashes on an unfamiliar ``players`` shape — daemon
-    consumers (test fixtures, audit viewers) sometimes hand-roll a
-    minimal state.json that doesn't match the engine's full schema,
-    and the audit endpoint should still surface those games.
-    """
+def _collect_games_payload() -> list[dict[str, Any]]:
+    """Collect saved game summaries from disk (offloaded to worker thread — 27d62b78)."""
     from sov_engine.io_utils import get_active_game_id
 
     active = get_active_game_id()
@@ -452,7 +444,7 @@ async def games_handler(_request: Request) -> JSONResponse:
                     "game_over": s.game_over,
                 }
             )
-        return _json_response(payload)
+        return payload
 
     # Fallback scan — minimal state.json files that don't match the
     # engine's schema still surface as game entries with whatever fields
@@ -490,6 +482,25 @@ async def games_handler(_request: Request) -> JSONResponse:
                     "game_over": bool(data.get("game_over", False)),
                 }
             )
+    return payload
+
+
+async def games_handler(_request: Request) -> JSONResponse:
+    """``GET /games`` — mirrors ``sov games --json``.
+
+    Returns a JSON array of saved-game summaries (game_id, ruleset,
+    current_round, max_rounds, players, last_modified_iso). The CLI
+    additionally annotates ``active`` from ``.sov/active-game``; the
+    daemon does too so audit viewers can highlight the current game
+    without separately reading the pointer file.
+
+    Falls back to a direct scan of ``.sov/games/`` when the engine's
+    summarizer crashes on an unfamiliar ``players`` shape — daemon
+    consumers (test fixtures, audit viewers) sometimes hand-roll a
+    minimal state.json that doesn't match the engine's full schema,
+    and the audit endpoint should still surface those games.
+    """
+    payload = await asyncio.to_thread(_collect_games_payload)
     return _json_response(payload)
 
 
@@ -557,7 +568,7 @@ async def game_detail_handler(request: Request) -> JSONResponse:
     err = _validate_game_id(game_id)
     if err is not None:
         return err
-    data = _read_state(game_id)
+    data = await asyncio.to_thread(_read_state, game_id)
     if data is None:
         from sov_cli.errors import daemon_game_not_found_error
 
@@ -567,26 +578,13 @@ async def game_detail_handler(request: Request) -> JSONResponse:
     return _json_response(data)
 
 
-async def proofs_list_handler(request: Request) -> JSONResponse:
-    """``GET /games/{game_id}/proofs`` — list of proof metadata + local anchor status.
-
-    Returns ``[{round, envelope_hash, final, path, anchor_status, txid?}, ...]``.
-    Reads ``pending-anchors.json`` and ``anchors.json`` once per request so the
-    Audit Viewer can render all round statuses in one HTTP round-trip without
-    N sequential ``/anchor-status/{round}`` calls.
-    """
-    game_id = request.path_params["game_id"]
-    err = _validate_game_id(game_id)
-    if err is not None:
-        return err
+def _collect_proofs_list(game_id: str) -> list[dict[str, Any]] | None:
+    """Read proof files and local anchor status off the event loop (27d62b78)."""
     pdir = proofs_dir(game_id)
     if not pdir.exists():
-        # Distinguish "no game" from "game with no proofs yet".
         if not game_dir(game_id).exists():
-            from sov_cli.errors import daemon_game_not_found_error
-
-            return _sov_error_response(daemon_game_not_found_error(game_id), status_code=404)
-        return _json_response([])
+            return None
+        return []
 
     pending, anchors = _heal_stale_pending_against_anchors(game_id)
 
@@ -614,7 +612,39 @@ async def proofs_list_handler(request: Request) -> JSONResponse:
         if txid is not None:
             entry["txid"] = txid
         entries.append(entry)
+    return entries
+
+
+async def proofs_list_handler(request: Request) -> JSONResponse:
+    """``GET /games/{game_id}/proofs`` — list of proof metadata + local anchor status.
+
+    Returns ``[{round, envelope_hash, final, path, anchor_status, txid?}, ...]``.
+    Reads ``pending-anchors.json`` and ``anchors.json`` once per request so the
+    Audit Viewer can render all round statuses in one HTTP round-trip without
+    N sequential ``/anchor-status/{round}`` calls.
+    """
+    game_id = request.path_params["game_id"]
+    err = _validate_game_id(game_id)
+    if err is not None:
+        return err
+    entries = await asyncio.to_thread(_collect_proofs_list, game_id)
+    if entries is None:
+        from sov_cli.errors import daemon_game_not_found_error
+
+        return _sov_error_response(daemon_game_not_found_error(game_id), status_code=404)
     return _json_response(entries)
+
+
+def _read_proof_detail(game_id: str, round_key: str) -> tuple[str, Any]:
+    """Locate and parse one proof JSON file off the event loop (27d62b78)."""
+    path = _proof_path_for_round(game_id, round_key)
+    if path is None:
+        return ("not_found", None)
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError) as exc:
+        return ("unreadable", type(exc).__name__)
+    return ("ok", data)
 
 
 async def proof_detail_handler(request: Request) -> JSONResponse:
@@ -633,22 +663,37 @@ async def proof_detail_handler(request: Request) -> JSONResponse:
     err = _validate_round_key(round_key)
     if err is not None:
         return err
-    path = _proof_path_for_round(game_id, round_key)
-    if path is None:
+    status, data = await asyncio.to_thread(_read_proof_detail, game_id, round_key)
+    if status == "not_found":
         from sov_cli.errors import daemon_proof_not_found_error
 
         return _sov_error_response(
             daemon_proof_not_found_error(game_id, round_key), status_code=404
         )
-    try:
-        data = json.loads(path.read_text(encoding="utf-8"))
-    except (OSError, json.JSONDecodeError) as exc:
+    if status == "unreadable":
         from sov_cli.errors import daemon_proof_unreadable_error
 
-        return _sov_error_response(
-            daemon_proof_unreadable_error(type(exc).__name__), status_code=500
-        )
+        return _sov_error_response(daemon_proof_unreadable_error(str(data)), status_code=500)
     return _json_response(data)
+
+
+def _collect_local_round_anchor_info(
+    game_id: str, round_key: str
+) -> tuple[dict[str, Any], str, str | None, str | None] | None:
+    """Read local proof metadata + anchor/pending verdict off the event loop (27d62b78)."""
+    proof_path = _proof_path_for_round(game_id, round_key)
+    if proof_path is None:
+        return None
+    try:
+        proof_data = json.loads(proof_path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        proof_data = {}
+    if not isinstance(proof_data, dict):
+        proof_data = {}
+    envelope_hash = proof_data.get("envelope_hash")
+    pending, anchors = _heal_stale_pending_against_anchors(game_id)
+    anchor_status, txid = _local_anchor_verdict(round_key, pending, anchors)
+    return (proof_data, anchor_status, txid, envelope_hash)
 
 
 async def anchor_status_handler(request: Request) -> JSONResponse:
@@ -670,21 +715,14 @@ async def anchor_status_handler(request: Request) -> JSONResponse:
     if err is not None:
         return err
 
-    proof_path = _proof_path_for_round(game_id, round_key)
-    if proof_path is None:
+    info = await asyncio.to_thread(_collect_local_round_anchor_info, game_id, round_key)
+    if info is None:
         from sov_cli.errors import daemon_proof_not_found_error
 
         return _sov_error_response(
             daemon_proof_not_found_error(game_id, round_key), status_code=404
         )
-    try:
-        proof_data = json.loads(proof_path.read_text(encoding="utf-8"))
-    except (OSError, json.JSONDecodeError):
-        proof_data = {}
-    envelope_hash = proof_data.get("envelope_hash") if isinstance(proof_data, dict) else None
-
-    pending, anchors = _heal_stale_pending_against_anchors(game_id)
-    anchor_status, txid = _local_anchor_verdict(round_key, pending, anchors)
+    _proof_data, anchor_status, txid, envelope_hash = info
 
     payload: dict[str, Any] = {
         "round": round_key,
@@ -785,21 +823,14 @@ async def verify_round_handler(request: Request) -> JSONResponse:
     if err is not None:
         return err
 
-    proof_path = _proof_path_for_round(game_id, round_key)
-    if proof_path is None:
+    info = await asyncio.to_thread(_collect_local_round_anchor_info, game_id, round_key)
+    if info is None:
         from sov_cli.errors import daemon_proof_not_found_error
 
         return _sov_error_response(
             daemon_proof_not_found_error(game_id, round_key), status_code=404
         )
-    try:
-        proof_data = json.loads(proof_path.read_text(encoding="utf-8"))
-    except (OSError, json.JSONDecodeError):
-        proof_data = {}
-    envelope_hash = proof_data.get("envelope_hash") if isinstance(proof_data, dict) else None
-
-    pending, anchors = _heal_stale_pending_against_anchors(game_id)
-    anchor_status, txid = _local_anchor_verdict(round_key, pending, anchors)
+    proof_data, anchor_status, txid, envelope_hash = info
 
     payload: dict[str, Any] = {
         "round": round_key,
@@ -887,6 +918,17 @@ async def verify_round_handler(request: Request) -> JSONResponse:
     return _json_response(payload)
 
 
+def _collect_pending_anchors_payload(game_id: str) -> dict[str, Any] | None:
+    """Read and heal pending anchors for one game off the event loop (27d62b78)."""
+    if not game_dir(game_id).exists():
+        return None
+    pending, _anchors = _heal_stale_pending_against_anchors(game_id)
+    return {
+        "pending": sorted(pending.keys(), key=_round_sort_key),
+        "entries": pending,
+    }
+
+
 async def pending_anchors_handler(request: Request) -> JSONResponse:
     """``GET /games/{game_id}/pending-anchors`` — current pending index.
 
@@ -905,15 +947,11 @@ async def pending_anchors_handler(request: Request) -> JSONResponse:
     err = _validate_game_id(game_id)
     if err is not None:
         return err
-    if not game_dir(game_id).exists():
+    payload = await asyncio.to_thread(_collect_pending_anchors_payload, game_id)
+    if payload is None:
         from sov_cli.errors import daemon_game_not_found_error
 
         return _sov_error_response(daemon_game_not_found_error(game_id), status_code=404)
-    pending, _anchors = _heal_stale_pending_against_anchors(game_id)
-    payload = {
-        "pending": sorted(pending.keys(), key=_round_sort_key),
-        "entries": pending,
-    }
     return _json_response(payload)
 
 
