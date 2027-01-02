@@ -17,7 +17,9 @@ and started-time all bound at startup rather than mutable globals.
 
 from __future__ import annotations
 
+import asyncio
 import contextlib
+import inspect
 import json
 import logging
 import re
@@ -447,6 +449,7 @@ async def games_handler(_request: Request) -> JSONResponse:
                     "players": list(s.players),
                     "last_modified_iso": s.last_modified_iso,
                     "active": s.game_id == active,
+                    "game_over": s.game_over,
                 }
             )
         return _json_response(payload)
@@ -484,18 +487,71 @@ async def games_handler(_request: Request) -> JSONResponse:
                     "players": data.get("players", []),
                     "last_modified_iso": "",
                     "active": entry.name == active,
+                    "game_over": bool(data.get("game_over", False)),
                 }
             )
     return _json_response(payload)
 
 
-async def game_detail_handler(request: Request) -> JSONResponse:
-    """``GET /games/{game_id}`` — full state.json for a single game.
+def _compact_id_items(raw: Any) -> list[dict[str, Any]]:
+    """Project voucher/deal/treaty arrays to minimal ``[{"id": ...}]`` stubs."""
+    if not isinstance(raw, list):
+        return []
+    out: list[dict[str, Any]] = []
+    for idx, item in enumerate(raw):
+        if isinstance(item, dict) and "id" in item:
+            out.append({"id": item["id"]})
+        else:
+            out.append({"id": idx})
+    return out
 
-    Returns the entire state document so audit viewers can render
-    per-player coins / reputation / upgrades without a second round
-    trip. The state document already includes ``schema_version`` so
-    consumers can detect format drift.
+
+def _project_game_summary(data: dict[str, Any]) -> dict[str, Any]:
+    """Return the compact UI-consumed ``GameState`` projection without unbounded logs."""
+    raw_cfg = data.get("config")
+    cfg: dict[str, Any] = raw_cfg if isinstance(raw_cfg, dict) else {}
+    raw_players = data.get("players")
+    players_out: list[dict[str, Any]] = []
+    if isinstance(raw_players, list):
+        for p in raw_players:
+            if not isinstance(p, dict):
+                continue
+            raw_res = p.get("resources")
+            players_out.append(
+                {
+                    "name": p.get("name", ""),
+                    "coins": p.get("coins", 0),
+                    "reputation": p.get("reputation", 0),
+                    "upgrades": p.get("upgrades", 0),
+                    "vouchers_held": _compact_id_items(p.get("vouchers_held")),
+                    "active_deals": _compact_id_items(p.get("active_deals")),
+                    "active_treaties": _compact_id_items(p.get("active_treaties")),
+                    "resources": raw_res if isinstance(raw_res, dict) else {},
+                }
+            )
+    projected: dict[str, Any] = {
+        "schema_version": data.get("schema_version", 1),
+        "config": {
+            "seed": cfg.get("seed", 0),
+            "ruleset": cfg.get("ruleset", "unknown"),
+            "max_players": cfg.get("max_players", len(players_out)),
+            "max_rounds": cfg.get("max_rounds", 0),
+            "board_size": cfg.get("board_size", 0),
+        },
+        "players": players_out,
+        "current_round": data.get("current_round", 0),
+        "game_over": bool(data.get("game_over", False)),
+        "winner": data.get("winner"),
+    }
+    return projected
+
+
+async def game_detail_handler(request: Request) -> JSONResponse:
+    """``GET /games/{game_id}`` — state.json for a single game.
+
+    Supports additive ``?view=summary`` so the live Game view fetches only
+    scalar stats and counts instead of unbounded turn logs and nested records.
+    Default (no query param) preserves the full ``state.json`` document.
     """
     game_id = request.path_params["game_id"]
     err = _validate_game_id(game_id)
@@ -506,20 +562,18 @@ async def game_detail_handler(request: Request) -> JSONResponse:
         from sov_cli.errors import daemon_game_not_found_error
 
         return _sov_error_response(daemon_game_not_found_error(game_id), status_code=404)
+    if request.query_params.get("view") == "summary" and isinstance(data.get("config"), dict):
+        return _json_response(_project_game_summary(data))
     return _json_response(data)
 
 
 async def proofs_list_handler(request: Request) -> JSONResponse:
-    """``GET /games/{game_id}/proofs`` — list of proof file metadata.
+    """``GET /games/{game_id}/proofs`` — list of proof metadata + local anchor status.
 
-    Returns ``[{round, envelope_hash, final, path}, ...]``. ``path`` is
-    the relative path from the project root so consumers can correlate
-    with file-watch events (``game.state_changed`` is per-game; proof
-    additions ride on state.json being re-written by the engine).
-
-    Scans every ``*.json`` in the proofs dir (rather than only
-    ``*.proof.json``) so test fixtures that use the shorter
-    ``round-N.json`` / ``FINAL.json`` form surface as well.
+    Returns ``[{round, envelope_hash, final, path, anchor_status, txid?}, ...]``.
+    Reads ``pending-anchors.json`` and ``anchors.json`` once per request so the
+    Audit Viewer can render all round statuses in one HTTP round-trip without
+    N sequential ``/anchor-status/{round}`` calls.
     """
     game_id = request.path_params["game_id"]
     err = _validate_game_id(game_id)
@@ -534,6 +588,8 @@ async def proofs_list_handler(request: Request) -> JSONResponse:
             return _sov_error_response(daemon_game_not_found_error(game_id), status_code=404)
         return _json_response([])
 
+    pending, anchors = _heal_stale_pending_against_anchors(game_id)
+
     entries: list[dict[str, Any]] = []
     for path in sorted(pdir.glob("*.json")):
         if path.name == "anchors.json":
@@ -544,14 +600,20 @@ async def proofs_list_handler(request: Request) -> JSONResponse:
             continue
         if not isinstance(data, dict):
             continue
-        entries.append(
-            {
-                "round": data.get("round"),
-                "envelope_hash": data.get("envelope_hash"),
-                "final": bool(data.get("final", False)),
-                "path": str(path),
-            }
-        )
+        round_val = data.get("round")
+        is_final = bool(data.get("final", False)) or str(round_val) == "FINAL"
+        round_key = "FINAL" if is_final else str(round_val)
+        anchor_status, txid = _local_anchor_verdict(round_key, pending, anchors)
+        entry: dict[str, Any] = {
+            "round": round_val,
+            "envelope_hash": data.get("envelope_hash"),
+            "final": is_final,
+            "path": str(path),
+            "anchor_status": anchor_status,
+        }
+        if txid is not None:
+            entry["txid"] = txid
+        entries.append(entry)
     return _json_response(entries)
 
 
@@ -634,28 +696,85 @@ async def anchor_status_handler(request: Request) -> JSONResponse:
     return _json_response(payload)
 
 
-def get_verify_transport(network: str) -> Any:
-    """LedgerTransport used by GET /verify/{round}. Tests may patch this.
+_VERIFY_CACHE_TTL_SECONDS = 30.0
 
-    Production uses ``XRPLTransport``. Import/construct failures become
+
+def get_verify_transport(network: str) -> Any:
+    """Async XRPL transport used by GET /verify/{round}. Tests may patch this.
+
+    Production uses ``AsyncXRPLTransport`` so round verification never blocks
+    the daemon asyncio event loop. Import/construct failures become
     ``LOOKUP_FAILED`` at the handler (never collapsed to missing).
     """
-    from sov_transport.xrpl import XRPLNetwork, XRPLTransport
+    from sov_transport.xrpl_async import AsyncXRPLTransport
+    from sov_transport.xrpl_internals import XRPLNetwork
 
-    return XRPLTransport(network=XRPLNetwork(network))
+    return AsyncXRPLTransport(network=XRPLNetwork(network))
+
+
+def _extract_sha256_hashes(memos: list[str]) -> frozenset[str]:
+    """Extract all ``sha256:<hex>`` digests from decoded XRPL memo strings."""
+    hashes: set[str] = set()
+    for memo in memos:
+        for part in memo.split("|"):
+            if part.startswith("sha256:"):
+                hashes.add(part[len("sha256:") :])
+    return frozenset(hashes)
+
+
+async def _lookup_tx_memos_cached(
+    app_state: Any,
+    transport: Any,
+    network: str,
+    txid: str,
+) -> tuple[bool | None, frozenset[str]]:
+    """Fetch and cache ``(tx_exists, sha256_hashes)`` per ``(network, txid)``.
+
+    Uses per-key single-flight locking + short TTL cache so verifying a
+    16-round batched game anchored across 2 transactions performs at most
+    2 non-blocking async XRPL RPCs (and zero duplicate reset probes).
+    """
+    cache: dict[tuple[str, str], tuple[float, bool | None, frozenset[str]]] | None = getattr(
+        app_state, "_verify_tx_cache", None
+    )
+    if cache is None:
+        cache = {}
+        app_state._verify_tx_cache = cache
+
+    locks: dict[tuple[str, str], asyncio.Lock] | None = getattr(app_state, "_verify_tx_locks", None)
+    if locks is None:
+        locks = {}
+        app_state._verify_tx_locks = locks
+
+    key = (network, txid)
+    now = time.monotonic()
+    cached = cache.get(key)
+    if cached is not None and (now - cached[0]) < _VERIFY_CACHE_TTL_SECONDS:
+        return cached[1], cached[2]
+
+    lock = locks.setdefault(key, asyncio.Lock())
+    async with lock:
+        now = time.monotonic()
+        cached = cache.get(key)
+        if cached is not None and (now - cached[0]) < _VERIFY_CACHE_TTL_SECONDS:
+            return cached[1], cached[2]
+        exists, memos = await transport.fetch_tx_memos(txid)
+        hashes = _extract_sha256_hashes(memos) if exists is True else frozenset()
+        # Cache definitive answers (tx found or txnNotFound); do not pin
+        # transient RPC failures so operators can retry immediately.
+        if exists is not None:
+            cache[key] = (time.monotonic(), exists, hashes)
+        return exists, hashes
 
 
 async def verify_round_handler(request: Request) -> JSONResponse:
-    """``GET /games/{game_id}/verify/{round}`` — additive chain lookup.
+    """``GET /games/{game_id}/verify/{round}`` — non-blocking additive chain lookup.
 
     Same local ``anchor_status`` keys as ``/anchor-status``. When a txid
-    is recorded, calls ``transport.is_anchored_on_chain`` and emits
-    ``chain_lookup``: ``found`` / ``not_found`` / ``lookup_failed`` /
-    ``reset``. ``reset`` means the tx is absent and an announced reset of the
-    network covers the proof's time; it comes with ``reset_signal`` and
-    ``reset_note``, and is never a pass.
-    Omits ``chain_lookup`` when pending or no txid (no XRPL round-trip).
-    Does not bump ``ipc_version``. Browse ``/anchor-status`` stays local.
+    is recorded, performs an async cached lookup (or offloads sync test
+    transports via ``asyncio.to_thread``) so SSE streams and health checks
+    stay responsive. Emits ``chain_lookup``: ``found`` / ``not_found`` /
+    ``lookup_failed`` / ``reset``.
     """
     game_id = request.path_params["game_id"]
     err = _validate_game_id(game_id)
@@ -694,37 +813,69 @@ async def verify_round_handler(request: Request) -> JSONResponse:
     # omit chain_lookup so browse-style clients don't pay an RPC.
     if txid and envelope_hash:
         network = str(getattr(request.app.state, "network", "testnet"))
+        proof_time = proof_data.get("timestamp_utc") if isinstance(proof_data, dict) else None
         try:
             transport = get_verify_transport(network)
-            result = transport.is_anchored_on_chain(str(txid), str(envelope_hash))
-            lookup = getattr(result, "value", result)
-            lookup_s = str(lookup)
-            if lookup_s == "not_found":
-                # Before reporting a miss: was the network reset after this
-                # proof was made, with the tx now absent? Then the anchor
-                # can no longer be checked, which is not a pass and not a
-                # contradiction.
-                from sov_transport.resets import (
-                    RESET_SIGNAL_ANNOUNCED,
-                    reset_explains_missing_anchor,
+            fetch_memos = getattr(transport, "fetch_tx_memos", None)
+            if callable(fetch_memos) and inspect.iscoroutinefunction(fetch_memos):
+                exists, hashes = await _lookup_tx_memos_cached(
+                    request.app.state, transport, network, str(txid)
                 )
-
-                proof_time = (
-                    proof_data.get("timestamp_utc") if isinstance(proof_data, dict) else None
-                )
-                reset = reset_explains_missing_anchor(transport, network, str(txid), proof_time)
-                if reset is not None:
-                    payload["chain_lookup"] = "reset"
-                    payload["reset_signal"] = RESET_SIGNAL_ANNOUNCED
-                    payload["reset_note"] = f"{reset.label()} ({reset.source})"
+                if exists is None:
+                    payload["chain_lookup"] = "lookup_failed"
+                elif exists is True:
+                    payload["chain_lookup"] = (
+                        "found" if str(envelope_hash) in hashes else "not_found"
+                    )
                 else:
-                    payload["chain_lookup"] = "not_found"
-            elif lookup_s in ("found", "lookup_failed"):
-                payload["chain_lookup"] = lookup_s
+                    # Transaction explicitly absent (txnNotFound) — check
+                    # announced reset without a second XRPL RPC.
+                    from sov_transport.resets import (
+                        RESET_SIGNAL_ANNOUNCED,
+                        announced_reset_after,
+                        parse_time,
+                    )
+
+                    reset = announced_reset_after(network, parse_time(proof_time))
+                    if reset is not None:
+                        payload["chain_lookup"] = "reset"
+                        payload["reset_signal"] = RESET_SIGNAL_ANNOUNCED
+                        payload["reset_note"] = f"{reset.label()} ({reset.source})"
+                    else:
+                        payload["chain_lookup"] = "not_found"
             else:
-                # Unknown transport result: fail open as lookup_failed,
-                # never collapse into missing.
-                payload["chain_lookup"] = "lookup_failed"
+                lookup_fn = transport.is_anchored_on_chain
+                if inspect.iscoroutinefunction(lookup_fn):
+                    result = await lookup_fn(str(txid), str(envelope_hash))
+                else:
+                    result = await asyncio.to_thread(lookup_fn, str(txid), str(envelope_hash))
+                lookup = getattr(result, "value", result)
+                lookup_s = str(lookup)
+                if lookup_s == "not_found":
+                    from sov_transport.resets import (
+                        RESET_SIGNAL_ANNOUNCED,
+                        announced_reset_after,
+                        parse_time,
+                    )
+
+                    reset = announced_reset_after(network, parse_time(proof_time))
+                    probe = getattr(transport, "tx_exists", None)
+                    tx_present: bool | None = None
+                    if reset is not None and callable(probe):
+                        if inspect.iscoroutinefunction(probe):
+                            tx_present = await probe(str(txid))
+                        else:
+                            tx_present = await asyncio.to_thread(probe, str(txid))
+                    if reset is not None and tx_present is False:
+                        payload["chain_lookup"] = "reset"
+                        payload["reset_signal"] = RESET_SIGNAL_ANNOUNCED
+                        payload["reset_note"] = f"{reset.label()} ({reset.source})"
+                    else:
+                        payload["chain_lookup"] = "not_found"
+                elif lookup_s in ("found", "lookup_failed"):
+                    payload["chain_lookup"] = lookup_s
+                else:
+                    payload["chain_lookup"] = "lookup_failed"
         except Exception as exc:  # noqa: BLE001
             logger.info(
                 "verify.chain_lookup_failed round=%s exc=%s",
@@ -1491,6 +1642,8 @@ def build_app(
     app.state.seed_env = resolved_seed_env
     app.state.signer_file = resolved_signer_file
     app.state.started_monotonic = resolved_started_monotonic
+    app.state._verify_tx_cache = {}
+    app.state._verify_tx_locks = {}
 
     app.add_middleware(BearerAuthMiddleware, expected_token=resolved_token)
 

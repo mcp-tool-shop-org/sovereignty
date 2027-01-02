@@ -417,6 +417,7 @@ async def test_games_handler_fallback_scan_surfaces_hand_rolled_states(
         "players": ["X"],
         "last_modified_iso": "",
         "active": True,
+        "game_over": False,
     }
 
 
@@ -460,6 +461,7 @@ async def test_proofs_list_skips_anchors_malformed_and_non_dict_files(tmp_path: 
         "envelope_hash": _HASH,
         "final": False,
         "path": rows[good.name]["path"],
+        "anchor_status": "missing",
     }
     assert _same(Path(rows[good.name]["path"]), good)
     assert rows[fin.name]["final"] is True
@@ -620,10 +622,10 @@ async def test_verify_round_transport_exception_becomes_lookup_failed(
 
 def test_get_verify_transport_builds_xrpl_transport_for_network() -> None:
     from sov_daemon.server import get_verify_transport
-    from sov_transport.xrpl import XRPLTransport
+    from sov_transport.xrpl_async import AsyncXRPLTransport
 
     transport = get_verify_transport("testnet")
-    assert isinstance(transport, XRPLTransport)
+    assert isinstance(transport, AsyncXRPLTransport)
     with pytest.raises(ValueError, match="bogus"):
         get_verify_transport("bogus")
 

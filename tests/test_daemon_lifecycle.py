@@ -47,12 +47,13 @@ def _spawn_sleeper(seconds: float = 60.0) -> subprocess.Popen[bytes]:
 
 
 def _pid_alive(pid: int) -> bool:
-    """Cross-platform pid-alive probe matching the daemon's own check."""
-    try:
-        os.kill(pid, 0)
-    except (ProcessLookupError, OSError):
-        return False
-    return True
+    """Cross-platform pid-alive probe delegating to ``sov_daemon.lifecycle``.
+
+    Avoids calling ``os.kill(pid, 0)`` on Windows where ``signal.CTRL_C_EVENT == 0``.
+    """
+    from sov_daemon.lifecycle import _pid_alive as daemon_pid_alive
+
+    return daemon_pid_alive(pid)
 
 
 def _get_health_once(info: dict[str, Any], *, timeout: float = 2.0) -> int:

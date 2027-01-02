@@ -19,10 +19,12 @@ describe("Pill", () => {
     expect(screen.queryByRole("status")).toBeNull();
   });
 
-  it("applies title attribute", () => {
-    render(<Pill title="hover text">x</Pill>);
-    const el = screen.getByText("x");
-    expect(el.getAttribute("title")).toBe("hover text");
+  it("applies title attribute without prohibited aria-label on generic span", () => {
+    const { container } = render(<Pill title="hover text">x</Pill>);
+    const el = container.querySelector("span");
+    expect(el?.getAttribute("title")).toBe("hover text");
+    expect(el?.getAttribute("aria-label")).toBeNull();
+    expect(el?.textContent).toContain("x");
   });
 
   // ── Stage 9-D Theme 2 (WEB-UI-D-002 .. D-005) ─────────────────────────
@@ -50,10 +52,21 @@ describe("Pill", () => {
     expect(screen.getByText("accent").className).toMatch(/accent/);
   });
 
-  it("WEB-UI-D-027: title is mirrored into aria-label for SR accessibility", () => {
-    render(<Pill title="verification failed: not on chain">x</Pill>);
-    const el = screen.getByText("x");
-    expect(el.getAttribute("aria-label")).toBe("verification failed: not on chain");
+  it("WEB-UI-D-027: exposes title to SR via visually-hidden text for non-live pill and aria-label for live role='status'", () => {
+    const { container, rerender } = render(
+      <Pill title="verification failed: not on chain">x</Pill>,
+    );
+    const nonLive = container.querySelector("span");
+    expect(nonLive?.getAttribute("aria-label")).toBeNull();
+    expect(nonLive?.textContent).toContain("verification failed: not on chain");
+
+    rerender(
+      <Pill live title="daemon connected">
+        live
+      </Pill>,
+    );
+    const liveEl = screen.getByRole("status");
+    expect(liveEl.getAttribute("aria-label")).toBe("daemon connected");
   });
 });
 

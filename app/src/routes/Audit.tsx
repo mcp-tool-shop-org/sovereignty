@@ -108,35 +108,57 @@ export default function Audit() {
     if (!client) return;
     setGames(
       (prev) =>
-        prev?.map((g) => (g.summary.game_id === gameId ? { ...g, loading: true } : g)) ?? null,
+        prev?.map((g) =>
+          g.summary.game_id === gameId && g.rounds === null ? { ...g, loading: true } : g,
+        ) ?? null,
     );
     try {
-      // proofs() returns ProofMeta[] — extract `round` for the URL path-param
-      // and the row key. Coerce to string defensively: daemon emits int-or-str
-      // per `data.get("round")` from the proof envelope, where round is an int
-      // for normal rounds and the string "FINAL" for the closing round.
+      // proofs() returns ProofMeta[] — extract `round` for display and URL
+      // keys. When the daemon emits inline `anchor_status` on ProofMeta,
+      // build rows directly in one HTTP round-trip (zero N+1 /anchor-status
+      // waterfall). For older daemons/mocks omitting `anchor_status`, fetch
+      // missing rows concurrently via Promise.all.
       const proofs = await client.proofs(gameId);
-      const rounds: RoundRow[] = [];
-      for (const meta of proofs) {
-        const round = String(meta.round);
-        try {
-          const status = await client.anchorStatus(gameId, round);
-          rounds.push({ round, status });
-        } catch (e) {
-          // F-39ed55c9: do not write missing — a 5xx/401/timeout is not a
-          // local-index miss.
-          const { message } = formatError(e);
-          rounds.push({
-            round,
-            status: null,
-            loadError: message,
-          });
-        }
-      }
+      const rounds: RoundRow[] = await Promise.all(
+        proofs.map(async (meta): Promise<RoundRow> => {
+          const round = String(meta.round);
+          if (meta.anchor_status !== undefined) {
+            const status: AnchorStatusResponse = {
+              round,
+              anchor_status: meta.anchor_status,
+              envelope_hash: meta.envelope_hash,
+              ...(meta.txid ? { txid: meta.txid } : {}),
+            };
+            return { round, status };
+          }
+          try {
+            const status = await client.anchorStatus(gameId, round);
+            return { round, status };
+          } catch (e) {
+            // F-39ed55c9: do not write missing — a 5xx/401/timeout is not a
+            // local-index miss.
+            const { message } = formatError(e);
+            return {
+              round,
+              status: null,
+              loadError: message,
+            };
+          }
+        }),
+      );
       setGames(
         (prev) =>
-          prev?.map((g) => (g.summary.game_id === gameId ? { ...g, rounds, loading: false } : g)) ??
-          null,
+          prev?.map((g) => {
+            if (g.summary.game_id !== gameId) return g;
+            const prevExplorer = new Map(
+              (g.rounds ?? []).filter((r) => r.explorerUrl).map((r) => [r.round, r.explorerUrl]),
+            );
+            const merged = rounds.map((r) => {
+              const explorerUrl = prevExplorer.get(r.round);
+              return explorerUrl ? { ...r, explorerUrl } : r;
+            });
+            return { ...g, rounds: merged, loading: false };
+          }) ?? null,
       );
     } catch {
       setGames(
@@ -273,6 +295,9 @@ export default function Audit() {
     return (
       <main className={styles.main}>
         <Nav />
+        <header className={styles.header}>
+          <h1>Audit Viewer</h1>
+        </header>
         <LoadingSpinner label="Loading audit view" />
       </main>
     );
@@ -285,6 +310,9 @@ export default function Audit() {
     return (
       <main className={styles.main}>
         <Nav />
+        <header className={styles.header}>
+          <h1>Audit Viewer</h1>
+        </header>
         <EmptyState
           glyph={<DisconnectedPlugGlyph />}
           title="Daemon not running"
@@ -307,6 +335,9 @@ export default function Audit() {
     return (
       <main className={styles.main}>
         <Nav />
+        <header className={styles.header}>
+          <h1>Audit Viewer</h1>
+        </header>
         <EmptyState
           glyph={<DisconnectedPlugGlyph />}
           title="Could not load games"
@@ -324,6 +355,9 @@ export default function Audit() {
     return (
       <main className={styles.main}>
         <Nav />
+        <header className={styles.header}>
+          <h1>Audit Viewer</h1>
+        </header>
         <LoadingSpinner label="Loading audit view" />
       </main>
     );
@@ -556,7 +590,8 @@ function RoundRowView({
         <td>{row.round}</td>
         <td>
           <Pill variant="warn" title={row.loadError ?? unreachable.detail}>
-            <span aria-label="anchor status: unreachable">⊘ unreachable</span>
+            <span className={styles.srOnly}>anchor status: </span>
+            <span aria-hidden="true">⊘ </span>unreachable
           </Pill>{" "}
           <button type="button" onClick={onRetry}>
             Retry
@@ -576,10 +611,10 @@ function RoundRowView({
     <tr>
       <td>{row.round}</td>
       <td>
-        <Pill variant={parts.variant} title={parts.label}>
-          <span aria-label={`anchor status: ${parts.label}`}>
-            {parts.icon} {parts.label}
-          </span>
+        <Pill variant={parts.variant}>
+          <span className={styles.srOnly}>anchor status: </span>
+          <span aria-hidden="true">{parts.icon} </span>
+          {parts.label}
         </Pill>
       </td>
       <td>

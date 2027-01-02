@@ -221,8 +221,13 @@ describe("Audit /audit route", () => {
       fireEvent(details, new Event("toggle"));
     });
     await waitFor(() => {
-      expect(screen.getByLabelText("anchor status: unreachable")).toBeTruthy();
+      expect(screen.getAllByText(/unreachable/i).length).toBeGreaterThanOrEqual(2);
     });
+    expect(screen.getByText(/anchor status:/i)).toBeTruthy();
+    expect(container.querySelector("tbody td")?.nextElementSibling?.textContent).toMatch(
+      /anchor status:\s*⊘\s*unreachable/i,
+    );
+    expect(container.querySelector("span[aria-label]:not([role])")).toBeNull();
     expect(screen.queryByText(/Not on chain/i)).toBeNull();
     expect(screen.queryByText(/No local anchor/i)).toBeNull();
     expect(screen.getByRole("button", { name: /Retry/i })).toBeTruthy();
@@ -265,5 +270,70 @@ describe("Audit /audit route", () => {
     await waitFor(() => {
       expect(screen.getByText(/Verify all rounds/i)).toBeTruthy();
     });
+  });
+
+  it("uses inline anchor_status from /proofs with zero /anchor-status round-trips", async () => {
+    const fetchSpy = fetchMockFor(
+      [
+        {
+          game_id: "s42",
+          ruleset: "campfire_v1",
+          current_round: 2,
+          max_rounds: 15,
+          players: [],
+          last_modified_iso: "2026-05-02T00:00:00Z",
+        },
+      ],
+      {
+        "/games/s42/proofs": [
+          {
+            round: 1,
+            envelope_hash: "a".repeat(64),
+            final: false,
+            path: "/tmp/r1.json",
+            anchor_status: "anchored",
+            txid: "ABCDEF1234567890",
+          },
+          {
+            round: 2,
+            envelope_hash: "b".repeat(64),
+            final: false,
+            path: "/tmp/r2.json",
+            anchor_status: "pending",
+          },
+        ],
+      },
+    );
+    vi.stubGlobal("fetch", fetchSpy);
+    const { container } = renderAudit();
+    await waitFor(() => {
+      expect(screen.getByText("s42")).toBeTruthy();
+    });
+    const details = container.querySelector("details") as HTMLDetailsElement;
+    act(() => {
+      details.open = true;
+      fireEvent(details, new Event("toggle"));
+    });
+
+    await waitFor(() => {
+      expect(screen.getByText(/Verify all rounds/i)).toBeTruthy();
+    });
+    const anchorStatusCalls = fetchSpy.mock.calls.filter(([input]) =>
+      String(input).includes("/anchor-status/"),
+    );
+    expect(anchorStatusCalls).toHaveLength(0);
+    expect(screen.getByText(/ABCDEF…7890/)).toBeTruthy();
+    expect(container.querySelector("span[aria-label]:not([role])")).toBeNull();
+  });
+
+  it("renders a level-one heading on daemon-down screens", async () => {
+    mocks.daemonStatus.mockResolvedValue({ state: "none" });
+    mocks.daemonStart.mockRejectedValue(new Error("daemon start failed"));
+    vi.stubGlobal("fetch", fetchMockFor([]));
+    renderAudit();
+    await waitFor(() => {
+      expect(screen.getByText("Daemon not running")).toBeTruthy();
+    });
+    expect(screen.getByRole("heading", { level: 1, name: "Audit Viewer" })).toBeTruthy();
   });
 });

@@ -84,6 +84,8 @@ describe("PanicModal — shell-panic event consumer", () => {
     expect(screen.getByText("index out of bounds")).toBeTruthy();
     expect(screen.getByText("src/commands.rs:128:9")).toBeTruthy();
     expect(screen.getByText("2026-05-02T12:34:56Z")).toBeTruthy();
+    const detailsRegion = screen.getByRole("region", { name: "Fatal error details" });
+    expect(detailsRegion.getAttribute("tabindex")).toBe("0");
   });
 
   it("dismiss button closes the modal", async () => {

@@ -40,6 +40,6 @@
 
 .warn {
   border-color: var(--sov-error);
-  color: var(--sov-error);
-  background: color-mix(in srgb, var(--sov-error) 12%, var(--sov-bg-elevated));
+  color: var(--sov-fg);
+  background: color-mix(in srgb, var(--sov-error) 16%, var(--sov-bg-elevated));
 }

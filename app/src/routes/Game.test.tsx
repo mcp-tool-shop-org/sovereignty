@@ -127,7 +127,7 @@ describe("Game /game route", () => {
     expect(screen.queryByText("food")).toBeNull();
   });
 
-  it("daemon-down empty state names `sov daemon start` (WEB-UI-C-002)", async () => {
+  it("daemon-down empty state names `sov daemon start` and renders h1 (WEB-UI-C-002)", async () => {
     mocks.daemonStatus.mockResolvedValue({ state: "none" });
     mocks.daemonStart.mockRejectedValue(new Error("daemon start failed"));
     vi.stubGlobal("fetch", makeFetch({ games: [] }));
@@ -135,6 +135,7 @@ describe("Game /game route", () => {
     await waitFor(() => {
       expect(screen.getByText("Daemon not running")).toBeTruthy();
     });
+    expect(screen.getByRole("heading", { level: 1, name: "Active Game" })).toBeTruthy();
     expect(screen.getByText("sov daemon start")).toBeTruthy();
   });
 

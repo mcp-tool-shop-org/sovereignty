@@ -44,8 +44,9 @@ export class DaemonClient {
     return (await r.json()) as GameSummary[];
   }
 
-  async game(gameId: string): Promise<GameState> {
-    const r = await fetch(this.url(`/games/${encodeURIComponent(gameId)}`), {
+  async game(gameId: string, opts?: { summary?: boolean }): Promise<GameState> {
+    const query = opts?.summary ? "?view=summary" : "";
+    const r = await fetch(this.url(`/games/${encodeURIComponent(gameId)}${query}`), {
       headers: this.headers(),
     });
     if (!r.ok) throw new Error(`game ${gameId}: ${r.status}`);

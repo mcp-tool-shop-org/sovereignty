@@ -34,7 +34,7 @@ export function PlayerCard({ player, ruleset }: PlayerCardProps) {
         <dd>{player.active_treaties.length}</dd>
       </dl>
       {showResources ? (
-        <div className={styles.resources} aria-label="resources">
+        <section className={styles.resources} aria-label="resources">
           <h4 className={styles.resourcesTitle}>resources</h4>
           <dl className={styles.grid}>
             {Object.entries(player.resources)
@@ -43,7 +43,7 @@ export function PlayerCard({ player, ruleset }: PlayerCardProps) {
                 <ResourceRow key={name} name={name} count={count} />
               ))}
           </dl>
-        </div>
+        </section>
       ) : null}
     </article>
   );

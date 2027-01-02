@@ -57,5 +57,24 @@ describe("theme.css — Stage 9-D token additions", () => {
     // theme.css MAY have hex literals — that's its purpose. Just assert it
     // didn't accidentally lose --sov-radius or --sov-radius-sm.
     expect(css).toContain("--sov-radius");
+    // WCAG 1.4.3 / 1.4.11 upgraded error and border tokens.
+    expect(css).toContain("--sov-border: #768499");
+    expect(css).toContain("--sov-error: #e0828b");
+  });
+
+  it("WCAG 2.2 contrast and 320px reflow rules are present across shared controls", () => {
+    const confirmCss = readCss(resolve(__dirname, "../components/ConfirmDialog.module.css"));
+    expect(confirmCss).toMatch(/\.warn\s*\{[^}]*color:\s*var\(--sov-fg\)/s);
+
+    const bannerCss = readCss(
+      resolve(__dirname, "../components/DaemonDisconnectedBanner.module.css"),
+    );
+    expect(bannerCss).toMatch(/\.dismiss\s*\{[^}]*color:\s*var\(--sov-fg\)/s);
+    expect(bannerCss).toMatch(/\.dismiss\s*\{[^}]*border:\s*1px solid var\(--sov-border\)/s);
+
+    const settingsCss = readCss(resolve(__dirname, "../routes/Settings.module.css"));
+    expect(settingsCss).toMatch(/@media\s*\(max-width:\s*480px\)/);
+    expect(settingsCss).toContain("overflow-wrap: anywhere");
+    expect(settingsCss).toContain("min-width: 0");
   });
 });

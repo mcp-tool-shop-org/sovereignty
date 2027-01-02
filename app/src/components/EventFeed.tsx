@@ -57,7 +57,14 @@ export function EventFeed({ events, limit = 20, emptyText = "No events yet." }: 
     return <p className={styles.empty}>{emptyText}</p>;
   }
   return (
-    <ul className={styles.feed} aria-live="polite" aria-relevant="additions">
+    <ul
+      className={styles.feed}
+      // biome-ignore lint/a11y/noNoninteractiveTabindex: scrollable region must be keyboard-focusable (WCAG 2.1.1)
+      tabIndex={0}
+      aria-label="Recent events"
+      aria-live="polite"
+      aria-relevant="additions"
+    >
       {items.map((entry, idx) => {
         const isError = entry.event.type === "error";
         return (

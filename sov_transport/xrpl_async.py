@@ -435,6 +435,86 @@ class AsyncXRPLTransport:
             wallet = None
             signer = ""  # noqa: F841 — intentional scrub of caller's seed
 
+    async def fetch_tx_memos(self, txid: str) -> tuple[bool | None, list[str]]:
+        """Async fetch a transaction once, returning ``(tx_exists, decoded_memos)``.
+
+        * ``(True, memos)`` — transaction exists on chain; ``memos`` lists all
+          decodable UTF-8 ``MemoData`` strings (may be empty).
+        * ``(False, [])`` — ledger explicitly answered ``txnNotFound``.
+        * ``(None, [])`` — network/RPC/response failure (indeterminate).
+
+        Combines existence and memo extraction into one non-blocking RPC so
+        batched-round verification and reset checks do not query the same
+        transaction multiple times.
+        """
+        if not txid:
+            raise ValueError("txid must be non-empty")
+
+        try:
+            from xrpl.asyncio.clients import AsyncJsonRpcClient
+            from xrpl.models import Tx
+        except ImportError as e:
+            raise RuntimeError(
+                "xrpl-py is not installed. Install with: pip install 'sovereignty-game[xrpl]'"
+            ) from e
+
+        client = AsyncJsonRpcClient(self.url)
+        try:
+            try:
+                response = await client.request(Tx(transaction=txid))
+            except Exception as e:
+                logger.warning(
+                    "fetch_tx_memos.lookup_failed txid=%s "
+                    "category=network_unreachable exc=%s detail=%s",
+                    txid,
+                    type(e).__name__,
+                    str(e) or "no detail",
+                )
+                return (None, [])
+
+            check = getattr(response, "is_successful", None)
+            if callable(check):
+                try:
+                    ok = bool(check())
+                except Exception:
+                    return (None, [])
+                if not ok:
+                    result_for_err = getattr(response, "result", None)
+                    err_token = (
+                        result_for_err.get("error") if isinstance(result_for_err, dict) else None
+                    )
+                    if err_token == "txnNotFound":
+                        return (False, [])
+                    category = "rpc_error" if err_token else "malformed_response"
+                    logger.warning(
+                        "fetch_tx_memos.lookup_failed txid=%s category=%s error=%s",
+                        txid,
+                        category,
+                        err_token or "none",
+                    )
+                    return (None, [])
+
+            raw_result = getattr(response, "result", None)
+            memos = _extract_memos(raw_result) if isinstance(raw_result, dict) else []
+            decoded: list[str] = []
+            for m in memos:
+                if not isinstance(m, dict):
+                    continue
+                memo_obj = m.get("Memo", {})
+                if not isinstance(memo_obj, dict):
+                    continue
+                data = _from_hex(memo_obj.get("MemoData", ""))
+                if data:
+                    decoded.append(data)
+            return (True, decoded)
+        finally:
+            await _maybe_aclose(client)
+
+    async def tx_exists(self, txid: str) -> bool | None:
+        """Async probe whether ``txid`` exists on the ledger (True / False / None)."""
+        exists, _memos = await self.fetch_tx_memos(txid)
+        return exists
+
     async def is_anchored_on_chain(self, txid: str, expected_hash: str) -> ChainLookupResult:
         """Async 3-state on-chain lookup. Mirrors the sync sibling exactly.
 

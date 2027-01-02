@@ -50,6 +50,9 @@ export default function Game() {
     return (
       <main className={styles.main}>
         <Nav />
+        <header className={styles.header}>
+          <h1>Active Game</h1>
+        </header>
         <LoadingSpinner label="Loading game state" />
       </main>
     );
@@ -59,6 +62,9 @@ export default function Game() {
     return (
       <main className={styles.main}>
         <Nav />
+        <header className={styles.header}>
+          <h1>Active Game</h1>
+        </header>
         <EmptyState
           glyph={<DisconnectedPlugGlyph />}
           title="Daemon not running"
@@ -82,6 +88,9 @@ export default function Game() {
     return (
       <main className={styles.main}>
         <Nav />
+        <header className={styles.header}>
+          <h1>Active Game</h1>
+        </header>
         <EmptyState
           glyph={<PausedGameGlyph />}
           title="No active game"

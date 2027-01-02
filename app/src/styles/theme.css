@@ -8,8 +8,8 @@
   --sov-accent: #e0af68;
   --sov-success: #88c0d0;
   --sov-warn: #ebcb8b;
-  --sov-error: #bf616a;
-  --sov-border: #2a323d;
+  --sov-error: #e0828b;
+  --sov-border: #768499;
   --sov-radius: 4px;
   --sov-radius-sm: 4px;
   /* Modal / dialog backdrop. Single source of truth — consumers reference

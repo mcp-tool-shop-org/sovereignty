@@ -173,6 +173,7 @@ class GameSummary:
     max_rounds: int
     players: tuple[str, ...]
     last_modified_iso: str
+    game_over: bool = False
 
 
 def save_root() -> Path:
@@ -297,6 +298,7 @@ def _summarize_game(game_id: str, sf: Path) -> GameSummary | None:
         current_round = int(data.get("current_round", 0))
         players_raw = data.get("players", [])
         players = tuple(str(p.get("name", "?")) for p in players_raw)
+        game_over = bool(data.get("game_over", False))
         mtime = sf.stat().st_mtime
         last_modified = datetime.fromtimestamp(mtime, tz=UTC).strftime("%Y-%m-%dT%H:%M:%SZ")
     except (OSError, json.JSONDecodeError, KeyError, ValueError, TypeError) as exc:
@@ -314,6 +316,7 @@ def _summarize_game(game_id: str, sf: Path) -> GameSummary | None:
         max_rounds=max_rounds,
         players=players,
         last_modified_iso=last_modified,
+        game_over=game_over,
     )
 
 

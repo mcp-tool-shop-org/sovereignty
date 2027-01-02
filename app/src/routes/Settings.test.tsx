@@ -100,7 +100,7 @@ describe("Settings — network switcher guardrails (spec §4)", () => {
     vi.clearAllMocks();
   });
 
-  it("daemon-down empty state names `sov daemon start` (WEB-UI-C-003)", async () => {
+  it("daemon-down empty state names `sov daemon start` and renders h1 (WEB-UI-C-003)", async () => {
     mocks.daemonStatus.mockResolvedValue({ state: "none" });
     mocks.daemonStart.mockRejectedValue(new Error("daemon start failed"));
     vi.stubGlobal("fetch", makeFetchMock());
@@ -108,6 +108,7 @@ describe("Settings — network switcher guardrails (spec §4)", () => {
     await waitFor(() => {
       expect(screen.getByText("Daemon not running")).toBeTruthy();
     });
+    expect(screen.getByRole("heading", { level: 1, name: "Settings" })).toBeTruthy();
     expect(screen.getByText("sov daemon start")).toBeTruthy();
     // The fieldsets-disabled-only path is gone — empty state replaces it
     // entirely. No "Switch XRPL network" legend rendered when daemon is down.

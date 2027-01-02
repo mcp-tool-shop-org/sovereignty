@@ -17,12 +17,22 @@ describe("ConfirmDialog", () => {
     expect(screen.getByText("Are you sure?")).toBeTruthy();
   });
 
-  it("uses native <dialog> element (spec §1)", () => {
+  it("uses native <dialog> element with accessible name via aria-labelledby (spec §1)", () => {
     const { container } = render(
-      <ConfirmDialog open={true} title="t" body="b" onConfirm={() => {}} onCancel={() => {}} />,
+      <ConfirmDialog
+        open={true}
+        title="Mainnet switch"
+        body="b"
+        onConfirm={() => {}}
+        onCancel={() => {}}
+      />,
     );
     const dialog = container.querySelector("dialog");
     expect(dialog).not.toBeNull();
+    const labelledBy = dialog?.getAttribute("aria-labelledby");
+    expect(labelledBy).toBeTruthy();
+    const heading = container.querySelector("h2");
+    expect(heading?.getAttribute("id")).toBe(labelledBy);
   });
 
   it("invokes onConfirm when confirm button clicked", () => {
