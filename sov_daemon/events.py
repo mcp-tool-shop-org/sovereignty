@@ -193,7 +193,18 @@ class EventBroadcaster:
         try:
             while True:
                 try:
-                    self._poll_once()
+                    # 27d62b78: offload blocking filesystem dir/stat walks off the
+                    # asyncio event loop thread while preserving direct _poll_once
+                    # overrides in tests.
+                    if (
+                        type(self)._poll_once is EventBroadcaster._poll_once
+                        and "_poll_once" not in self.__dict__
+                    ):
+                        seen_now = await asyncio.to_thread(self._scan_state_mtimes)
+                        if seen_now is not None:
+                            self._apply_state_mtimes(seen_now)
+                    else:
+                        self._poll_once()
                 except Exception as exc:  # noqa: BLE001
                     # Keep polling alive even if a single iteration
                     # blew up (e.g. a game dir was deleted mid-scan).
@@ -211,11 +222,11 @@ class EventBroadcaster:
             # task transitions to CANCELLED rather than DONE.
             raise
 
-    def _poll_once(self) -> None:
-        """One pass over the games dir. Emit on mtime changes."""
+    def _scan_state_mtimes(self) -> dict[str, float] | None:
+        """Read per-game state.json mtimes from disk (safe to run in a worker thread)."""
         root = games_dir()
         if not root.exists():
-            return
+            return None
         seen_now: dict[str, float] = {}
         for entry in root.iterdir():
             if not entry.is_dir():
@@ -228,7 +239,12 @@ class EventBroadcaster:
             except OSError:
                 continue
             seen_now[entry.name] = mtime
-            previous = self._last_mtimes.get(entry.name)
+        return seen_now
+
+    def _apply_state_mtimes(self, seen_now: dict[str, float]) -> None:
+        """Diff scanned mtimes against ``_last_mtimes`` and broadcast on the event loop."""
+        for name, mtime in seen_now.items():
+            previous = self._last_mtimes.get(name)
             if previous is None:
                 # Newly-tracked game on first poll: don't emit, just
                 # seed. Subsequent polls report changes from here.
@@ -236,10 +252,17 @@ class EventBroadcaster:
                 # there before, it's a new save — emit so consumers
                 # refresh their game list.
                 if self._last_mtimes:
-                    self.broadcast("game.state_changed", {"game_id": entry.name})
+                    self.broadcast("game.state_changed", {"game_id": name})
             elif mtime != previous:
-                self.broadcast("game.state_changed", {"game_id": entry.name})
+                self.broadcast("game.state_changed", {"game_id": name})
         self._last_mtimes = seen_now
+
+    def _poll_once(self) -> None:
+        """One pass over the games dir. Emit on mtime changes."""
+        seen_now = self._scan_state_mtimes()
+        if seen_now is None:
+            return
+        self._apply_state_mtimes(seen_now)
 
 
 class ChainLookupCache:

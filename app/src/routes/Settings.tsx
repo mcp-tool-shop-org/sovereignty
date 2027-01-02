@@ -95,10 +95,11 @@ export default function Settings() {
     };
   }, [status]);
 
-  // Probe pending-anchors for each game. Re-runs after restart (busy) so the
-  // freshly-restarted daemon's pending state is reflected.
-  // Fail closed: unknown (null) and any /games or pending-anchors error
-  // leave Apply disabled. F-695769d8.
+  // Probe pending-anchors via GET /health's pending_anchors_summary (single
+  // HTTP request instead of an N+1 /games -> /pending-anchors waterfall —
+  // d7f1c766). Falls back to parallel /games + /pending-anchors only when a
+  // legacy daemon omits pending_anchors_summary.
+  // Fail closed: unknown (null) and any probe error leave Apply disabled. F-695769d8.
   // biome-ignore lint/correctness/useExhaustiveDependencies: busy is intentional reload trigger
   useEffect(() => {
     if (status !== "running" || !config) return;
@@ -106,12 +107,25 @@ export default function Settings() {
     let cancelled = false;
     (async () => {
       try {
-        const games: GameSummary[] = await client.games();
+        const health = await client.health();
         const out = new Map<string, number>();
-        for (const g of games) {
-          const pending = await client.pendingAnchors(g.game_id);
-          const count = Object.keys(pending).length;
-          if (count > 0) out.set(g.game_id, count);
+        if (health?.pending_anchors_summary && typeof health.pending_anchors_summary === "object") {
+          for (const [gameId, summary] of Object.entries(health.pending_anchors_summary)) {
+            if (summary && typeof summary.pending_count === "number" && summary.pending_count > 0) {
+              out.set(gameId, summary.pending_count);
+            }
+          }
+        } else {
+          const games: GameSummary[] = await client.games();
+          const counts = await Promise.all(
+            games.map(async (g) => {
+              const pending = await client.pendingAnchors(g.game_id);
+              return [g.game_id, Object.keys(pending).length] as const;
+            }),
+          );
+          for (const [gameId, count] of counts) {
+            if (count > 0) out.set(gameId, count);
+          }
         }
         if (!cancelled) {
           setPendingByGame(out);

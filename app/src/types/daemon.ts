@@ -45,6 +45,11 @@ export interface DaemonStatus {
   started_by_shell: boolean;
 }
 
+export interface PendingAnchorSummaryEntry {
+  pending_count: number;
+  oldest_added_iso: string;
+}
+
 // GET /health response — daemon liveness endpoint.
 export interface HealthResponse {
   status: "ok";
@@ -53,6 +58,7 @@ export interface HealthResponse {
   readonly: boolean;
   ipc_version: number;
   uptime_seconds: number;
+  pending_anchors_summary?: Record<string, PendingAnchorSummaryEntry>;
 }
 
 // SSE event types — UNION literal must be exhaustive. Pinned by docs agent's

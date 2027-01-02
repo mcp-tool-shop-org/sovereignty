@@ -30,11 +30,44 @@ const runningConfig = {
   started_iso: "2026-05-02T00:00:00Z",
 };
 
-function makeFetchMock(opts: { pendingByGame?: Record<string, number> } = {}) {
+function makeFetchMock(
+  opts: { pendingByGame?: Record<string, number>; omitHealthSummary?: boolean } = {},
+) {
   return vi.fn((url: string) => {
     if (typeof url !== "string") {
       // Could be a Request — we ignore.
       return Promise.reject(new Error("non-string url"));
+    }
+    if (url.endsWith("/health")) {
+      const pending_anchors_summary: Record<
+        string,
+        { pending_count: number; oldest_added_iso: string }
+      > = {};
+      for (const [gid, count] of Object.entries(opts.pendingByGame ?? {})) {
+        if (count > 0) {
+          pending_anchors_summary[gid] = {
+            pending_count: count,
+            oldest_added_iso: "2026-05-02T00:00:00Z",
+          };
+        }
+      }
+      const body: Record<string, unknown> = {
+        status: "ok",
+        version: "2.4.2",
+        network: "testnet",
+        readonly: true,
+        ipc_version: 1,
+        uptime_seconds: 12,
+      };
+      if (!opts.omitHealthSummary) {
+        body.pending_anchors_summary = pending_anchors_summary;
+      }
+      return Promise.resolve(
+        new Response(JSON.stringify(body), {
+          status: 200,
+          headers: { "content-type": "application/json" },
+        }),
+      );
     }
     if (url.endsWith("/games")) {
       return Promise.resolve(
@@ -250,7 +283,7 @@ describe("Settings — network switcher guardrails (spec §4)", () => {
     vi.stubGlobal(
       "fetch",
       vi.fn((url: string) => {
-        if (typeof url === "string" && url.endsWith("/games")) {
+        if (typeof url === "string" && url.endsWith("/health")) {
           return new Promise(() => {});
         }
         return Promise.reject(new Error(`unhandled ${url}`));
@@ -279,6 +312,22 @@ describe("Settings — network switcher guardrails (spec §4)", () => {
     vi.stubGlobal(
       "fetch",
       vi.fn((url: string) => {
+        if (typeof url === "string" && url.endsWith("/health")) {
+          // Legacy daemon omitting pending_anchors_summary triggers fallback path
+          return Promise.resolve(
+            new Response(
+              JSON.stringify({
+                status: "ok",
+                version: "2.0.0",
+                network: "testnet",
+                readonly: true,
+                ipc_version: 1,
+                uptime_seconds: 5,
+              }),
+              { status: 200, headers: { "content-type": "application/json" } },
+            ),
+          );
+        }
         if (typeof url === "string" && url.endsWith("/games")) {
           return Promise.resolve(
             new Response(
@@ -313,6 +362,28 @@ describe("Settings — network switcher guardrails (spec §4)", () => {
       }) as HTMLButtonElement;
     });
     expect(modeApply.disabled).toBe(true);
+  });
+
+  it("reads pending_anchors_summary from a single GET /health without N+1 /games waterfall (d7f1c766)", async () => {
+    mocks.daemonStatus.mockResolvedValue({
+      state: "running",
+      config: runningConfig,
+      started_by_shell: true,
+    });
+    mocks.getDaemonConfig.mockResolvedValue(runningConfig);
+    const fetchSpy = makeFetchMock({ pendingByGame: { g1: 2, g2: 1 } });
+    vi.stubGlobal("fetch", fetchSpy);
+
+    renderSettings();
+
+    await waitFor(() => {
+      expect(screen.getByText(/Pending anchors target/i)).toBeTruthy();
+    });
+
+    const calledUrls = fetchSpy.mock.calls.map((c) => String(c[0]));
+    expect(calledUrls.filter((u) => u.endsWith("/health"))).toHaveLength(1);
+    expect(calledUrls.some((u) => u.endsWith("/games"))).toBe(false);
+    expect(calledUrls.some((u) => u.includes("/pending-anchors"))).toBe(false);
   });
 
   it("started_by_shell still null cannot stop an external daemon (F-695769d8)", async () => {
