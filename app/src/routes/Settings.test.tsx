@@ -387,30 +387,41 @@ describe("Settings — network switcher guardrails (spec §4)", () => {
   });
 
   it("started_by_shell still null cannot stop an external daemon (F-695769d8)", async () => {
-    mocks.daemonStatus
-      .mockResolvedValueOnce({
-        state: "running",
-        config: runningConfig,
-        started_by_shell: true,
-      })
-      .mockResolvedValueOnce({
-        state: "running",
-        config: runningConfig,
-        started_by_shell: true,
-      })
-      .mockImplementation(() => new Promise(() => {}));
+    mocks.daemonStatus.mockImplementation(() => new Promise(() => {}));
     mocks.getDaemonConfig.mockResolvedValue(runningConfig);
     vi.stubGlobal("fetch", makeFetchMock());
 
     renderSettings();
     await waitFor(() => {
-      expect(screen.getByRole("button", { name: /Switch to full mode/i })).toBeTruthy();
+      expect(
+        screen.getByRole("button", { name: /Switch to full mode|Switch to readonly/i }),
+      ).toBeTruthy();
+    });
+    const modeApply = screen.getByRole("button", {
+      name: /Switch to full mode|Switch to readonly/i,
+    }) as HTMLButtonElement;
+    expect(modeApply.disabled).toBe(true);
+    fireEvent.click(modeApply);
+    expect(mocks.daemonStop).not.toHaveBeenCalled();
+  });
+
+  it("reuses DaemonProvider startedByShell with a single daemonStatus call and fails closed when omitted (5cd19aa7)", async () => {
+    mocks.daemonStatus.mockResolvedValue({
+      state: "running",
+      config: runningConfig,
+    });
+    mocks.getDaemonConfig.mockResolvedValue(runningConfig);
+    vi.stubGlobal("fetch", makeFetchMock());
+
+    renderSettings();
+
+    await waitFor(() => {
+      expect(screen.getByText(/started outside the desktop app/i)).toBeTruthy();
     });
     const modeApply = screen.getByRole("button", {
       name: /Switch to full mode/i,
     }) as HTMLButtonElement;
     expect(modeApply.disabled).toBe(true);
-    fireEvent.click(modeApply);
-    expect(mocks.daemonStop).not.toHaveBeenCalled();
+    expect(mocks.daemonStatus).toHaveBeenCalledTimes(1);
   });
 });

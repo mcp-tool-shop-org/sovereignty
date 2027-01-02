@@ -19,11 +19,12 @@ vi.mock("../lib/invoke", () => ({
 import { DaemonProvider, useDaemon } from "./useDaemon";
 
 function StatusProbe() {
-  const { status, config, error } = useDaemon();
+  const { status, config, startedByShell, error } = useDaemon();
   return (
     <div>
       <span data-testid="status">{status}</span>
       <span data-testid="port">{config?.port ?? ""}</span>
+      <span data-testid="started-by-shell">{String(startedByShell)}</span>
       <span data-testid="error">{error ?? ""}</span>
     </div>
   );
@@ -51,7 +52,30 @@ describe("DaemonProvider + useDaemon", () => {
     vi.clearAllMocks();
   });
 
-  it("attaches when daemon is already running", async () => {
+  it("attaches when daemon is already running and calls daemonStatus only once (5cd19aa7)", async () => {
+    mocks.daemonStatus.mockResolvedValue({
+      state: "running",
+      config: runningConfig,
+      started_by_shell: true,
+    });
+    mocks.getDaemonConfig.mockResolvedValue(runningConfig);
+
+    render(
+      <DaemonProvider>
+        <StatusProbe />
+      </DaemonProvider>,
+    );
+
+    await waitFor(() => {
+      expect(screen.getByTestId("status").textContent).toBe("running");
+    });
+    expect(screen.getByTestId("port").textContent).toBe("47823");
+    expect(screen.getByTestId("started-by-shell").textContent).toBe("true");
+    expect(mocks.daemonStart).not.toHaveBeenCalled();
+    expect(mocks.daemonStatus).toHaveBeenCalledTimes(1);
+  });
+
+  it("fails closed on startedByShell when running status omits started_by_shell (5cd19aa7)", async () => {
     mocks.daemonStatus.mockResolvedValue({
       state: "running",
       config: runningConfig,
@@ -67,11 +91,11 @@ describe("DaemonProvider + useDaemon", () => {
     await waitFor(() => {
       expect(screen.getByTestId("status").textContent).toBe("running");
     });
-    expect(screen.getByTestId("port").textContent).toBe("47823");
-    expect(mocks.daemonStart).not.toHaveBeenCalled();
+    expect(screen.getByTestId("started-by-shell").textContent).toBe("false");
+    expect(mocks.daemonStatus).toHaveBeenCalledTimes(1);
   });
 
-  it("auto-starts with --readonly when state is 'none'", async () => {
+  it("auto-starts with --readonly when state is 'none' using one daemonStatus call", async () => {
     mocks.daemonStatus.mockResolvedValue({ state: "none" });
     mocks.daemonStart.mockResolvedValue(runningConfig);
 
@@ -87,6 +111,8 @@ describe("DaemonProvider + useDaemon", () => {
     await waitFor(() => {
       expect(screen.getByTestId("status").textContent).toBe("running");
     });
+    expect(screen.getByTestId("started-by-shell").textContent).toBe("true");
+    expect(mocks.daemonStatus).toHaveBeenCalledTimes(1);
   });
 
   it("auto-starts when state is 'stale'", async () => {
